@@ -160,8 +160,11 @@
       const { site, projects } = window.LUMA;
       const UI = window.LumaUI;
       const rows = [];
+      const listed = new Set();
       projects.forEach((p) => {
-        if (!p.pack) return;
+        // A pack can sit on two pages (the DQ XI pack page and the patch page); list each file once.
+        if (!p.pack || listed.has(p.pack.file)) return;
+        listed.add(p.pack.file);
         const name = p.category === "app" ? p.title.replace(" English Patch", "") + " HD pack" : p.title;
         rows.push([name, p.pack, p.id, p.images.icon]);
         if (p.pack.addon) rows.push([name + ": title screen add-on", Object.assign({ system: p.pack.system, code: p.pack.code, open: p.pack.open }, p.pack.addon), p.id, p.images.icon]);

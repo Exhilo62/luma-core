@@ -264,7 +264,7 @@ window.LUMA = {
       platform: "Nintendo 3DS · 4K texture pack",
       tagline: ["Erdrea in 4K,", "in English."],
       status: "complete",
-      version: "v3",
+      version: "v0.1.2",
       progress: 100,
       note: "Installs from the Luma Shop inside Luma Core. Made for the English-patched game.",
       description:
@@ -279,13 +279,13 @@ window.LUMA = {
       sections: [
         { h: "Needs the English patch", p: "The pack's textures are made from the English-patched game, so they only match a game patched with our Dragon Quest XI English Patch. In Luma Core, set up the patch from the Luma Shop's Extras first, then install the pack." },
         { h: "Title add-on 0.1.47 (November 23, 2026)", p: "The title screen picture for patch 0.1.47, so the HD label shows, plus HD versions of the banners changed in patches 0.1.36 to 0.1.38. The Luma Shop installs it with the pack, and updates it for anyone who already has the pack." },
-        { h: "Version 3 (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have version 2 installed, the Luma Shop offers an Update." },
+        { h: "HD texture pack v0.1.2: grass fix (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have an older version installed, the Luma Shop offers an Update. The title screen now reads \"HD texture pack v0.1.2\"." },
         { h: "Version 2 (November 16, 2026)", p: "The 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI." },
         { h: "For the 3D mode", p: "Made for the game's 3D mode, and still a work in progress. It is for emulators only and does nothing on a real 3DS." }
       ],
       guide: [["Luma Shop", "luma-shop"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47.zip", size: "31 MB", sha256: "4c8fa51d2f50d613c81eed4a24ab5a949bae6604aa5367f7e32c264e007157e8" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.47-hd0.1.2.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", logo: "img/art/dqxi-logo.png", after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
       links: { download: "", source: "project.html?id=dqxi-english-patch" }
@@ -997,7 +997,7 @@ window.LUMA = {
           "More than 15,000 of the game's textures upscaled 4x, made from the English-patched game so the English menus and banners are sharp too.",
           "Download and install it from the Luma Shop inside Luma Core, like the other texture packs.",
           "Optional, and for emulators only: it is not needed for the English patch and does nothing on a real 3DS.",
-          "Version 3 (November 26, 2026): 568 grass, bush and ground textures are back to the game's original look.",
+          "HD texture pack v0.1.2 (November 26, 2026): 568 grass, bush and ground textures are back to the game's original look.",
           "Version 2 (November 16, 2026): the 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI.",
           "For the game's 3D mode, and still a work in progress."
         ] },
@@ -1005,7 +1005,7 @@ window.LUMA = {
       ],
       guide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47.zip", size: "31 MB", sha256: "4c8fa51d2f50d613c81eed4a24ab5a949bae6604aa5367f7e32c264e007157e8" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.47-hd0.1.2.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
       github: "Exhilo62/DQXI-3DS-English-Patch", // the page reads the latest release from here
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", feature: "img/art/dqxi-logo.png", featureWide: true, after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },

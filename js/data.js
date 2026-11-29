@@ -51,9 +51,9 @@ window.LUMA = {
     about:
       "Luma Core turns a dual-screen handheld into a game console with a 3DS-style Home. Game Boy, Game Boy Color, Game Boy Advance, DS and 3DS games share one shelf, and both screens are used everywhere. It is written for the AYN Thor. Alongside it we build 4K texture packs for 3DS games, delivered through the Luma Shop.",
     facts: [
-      ["13", "4K texture packs"],
-      ["241,912", "files across all packs"],
-      ["79 GB", "of upscaled textures"],
+      ["12", "4K texture packs"],
+      ["234,976", "files across all packs"],
+      ["73 GB", "of upscaled textures"],
       ["43", "Luma achievements to earn"]
     ],
     /* THE SWITCH FOR PACK DOWNLOADS.
@@ -411,28 +411,6 @@ window.LUMA = {
       pack: { file: "everoasis-00040000001A4800-v2.zip", size: "2.98 GB", system: "3DS", code: "00040000001A4800", sha256: "24c4864d3c7064a9847973a0fc449efb5f670fbf2dcf390a8a21379a405770e0" },
       colors: ["#f2c14e", "#c2552d"],
       images: { icon: "img/icon-everoasis.png", art: "img/art/everoasis-art.jpg", artPos: "center 40%", logo: "img/art/everoasis-logo.png", after: "img/everoasis-after.jpg", before: "img/everoasis-before.jpg", aspect: "1 / 1", gallery: ["img/art/everoasis-art.jpg", "img/art/everoasis-art2.jpg"] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "street-fighter-iv-3d",
-      category: "texture",
-      title: "Super Street Fighter IV 3D",
-      platform: "Nintendo 3DS · 4K texture pack",
-      tagline: ["Every fighter. Every stage.", "Ready for a bigger screen."],
-      status: "complete",
-      version: "v2",
-      progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core. Menu text is not covered yet.",
-      description:
-        "A 4x texture pack for Super Street Fighter IV 3D Edition. Fighter models, character portraits and stage textures are all upscaled.",
-      features: ["5,444 unique textures upscaled 4x", "Fighters, portraits and stages", "For Azahar / Citra-based emulators"],
-      stats: [["Files", "6,936"], ["Size", "6.36 GB"], ["Upscale", "4x"]],
-      sections: [
-        { h: "Version 2 (November 16, 2026)", p: "Cleaner edges on the flames and trees, where the upscale had left dark fringes." }
-      ],
-      pack: { file: "ssf4-0004000000032D00-v2.zip", size: "6.36 GB", system: "3DS", code: "0004000000032D00", sha256: "e5245a3fc11a07e76227fa828c29caa8c1e388373c72d4564774afdd34e64d00" },
-      colors: ["#d94a3a", "#2b2f4f"],
-      images: { icon: "img/icon-ssf4.png", art: "img/art/ssf4-art.jpg", artPos: "85% 30%", logo: "img/art/ssf4-logo.png", after: "img/ssf4-after.jpg", before: "img/ssf4-before.jpg", aspect: "1 / 1", gallery: ["img/pack-ssf4.jpg", "img/art/ssf4-art.jpg", "img/art/ssf4-art2.jpg"] },
       links: { download: "", source: "" }
     },
 

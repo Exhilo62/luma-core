@@ -84,7 +84,6 @@ window.LUMA_CREDITS = {
         ["7th Dragon III Code: VFD", "Sega", "", ""],
         ["Code Name: S.T.E.A.M.", "Intelligent Systems and Nintendo", "", ""],
         ["Ever Oasis", "Grezzo and Nintendo", "", ""],
-        ["Super Street Fighter IV: 3D Edition", "Capcom", "", ""],
         ["Pokémon HeartGold and SoulSilver", "Game Freak, Nintendo and The Pokémon Company", "", ""],
         ["Mario Kart DS", "Nintendo", "", ""]
       ]

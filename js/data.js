@@ -285,7 +285,7 @@ window.LUMA = {
       ],
       guide: [["Luma Shop", "luma-shop"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47-hd0.1.2.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.47.1.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", logo: "img/art/dqxi-logo.png", after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
       links: { download: "", source: "project.html?id=dqxi-english-patch" }
@@ -1005,7 +1005,7 @@ window.LUMA = {
       ],
       guide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47-hd0.1.2.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.47.1.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
       github: "Exhilo62/DQXI-3DS-English-Patch", // the page reads the latest release from here
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", feature: "img/art/dqxi-logo.png", featureWide: true, after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },

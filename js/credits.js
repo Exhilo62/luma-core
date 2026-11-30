@@ -69,8 +69,8 @@ window.LUMA_CREDITS = {
       intro: "Luma Core only contacts these when you use the feature that needs them.",
       items: [
         ["RetroAchievements", "RetroAchievements.org", "Achievements and badges", "https://retroachievements.org"],
-        ["libretro-thumbnails", "the libretro community", "Box art", "https://github.com/libretro-thumbnails"],
-        ["GameTDB", "GameTDB.com", "Game information", "https://www.gametdb.com"],
+        ["libretro-thumbnails", "the libretro community", "Box art, logos and screenshots", "https://github.com/libretro-thumbnails"],
+        ["GameTDB", "GameTDB.com", "Game information, and DS and 3DS covers and cartridge labels", "https://www.gametdb.com"],
         ["ScreenScraper", "ScreenScraper.fr", "Game information, box art, logos and screenshots", "https://www.screenscraper.fr"],
         ["SteamGridDB", "SteamGridDB and its artists", "Covers, backgrounds, logos and icons", "https://www.steamgriddb.com"]
       ]

@@ -112,6 +112,7 @@ window.LUMA = {
     /* "Latest updates" on the home page, newest first: [date, title, text, link]
        An entry whose link is a project with a "github" repo follows that repo's latest release. */
     news: [
+      ["Dec 10, 2026", "DQXI English Patch v0.1.48", "Crash fix: 0.1.47 crashed on a real 3DS after the prison break, under Heliodor Castle. Please update if you're on 0.1.47; your save is fine.", "project.html?id=dqxi-english-patch"],
       ["Nov 23, 2026", "DQXI English Patch v0.1.47", "Map label fixes, a few more small text fixes, and Repair old save now also fixes Vince's old name. Still a beta.", "project.html?id=dqxi-english-patch"],
       ["Nov 18, 2026", "Pokémon Platinum: HD pack and full-width boxes", "A new HD texture pack for Platinum covers every town, route and building, with every overworld character redrawn. In widescreen, battle and dialogue boxes now stretch to the full width in Platinum, HeartGold and SoulSilver.", "project.html?id=pokemon-platinum"],
       ["Nov 17, 2026", "DQXI English Patch v0.1.46", "Layout fixes for the Magic list, the Stats screen, battle skill lists and a map label. Still a beta.", "project.html?id=dqxi-english-patch"],
@@ -278,6 +279,7 @@ window.LUMA = {
       stats: [["Files", "15,460"], ["Size", "5.93 GB"], ["Upscale", "4x"]],
       sections: [
         { h: "Needs the English patch", p: "The pack's textures are made from the English-patched game, so they only match a game patched with our Dragon Quest XI English Patch. In Luma Core, set up the patch from the Luma Shop's Extras first, then install the pack." },
+        { h: "Title add-on 0.1.48 (December 10, 2026)", p: "The title screen picture for patch 0.1.48, so the HD label shows above the new version number. The Luma Shop updates it for anyone who already has the pack." },
         { h: "Title add-on 0.1.47 (November 23, 2026)", p: "The title screen picture for patch 0.1.47, so the HD label shows, plus HD versions of the banners changed in patches 0.1.36 to 0.1.38. The Luma Shop installs it with the pack, and updates it for anyone who already has the pack." },
         { h: "HD texture pack v0.1.2: grass fix (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have an older version installed, the Luma Shop offers an Update. The title screen now reads \"HD texture pack v0.1.2\"." },
         { h: "Version 2 (November 16, 2026)", p: "The 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI." },
@@ -285,7 +287,7 @@ window.LUMA = {
       ],
       guide: [["Luma Shop", "luma-shop"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47.1.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.48.zip", size: "33 MB", sha256: "2c7eb9dc265d371d8ad01444debdb10cd83b34968fb7e8a173ac5366b384c0e3" } },
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", logo: "img/art/dqxi-logo.png", after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
       links: { download: "", source: "project.html?id=dqxi-english-patch" }
@@ -904,7 +906,7 @@ window.LUMA = {
       platform: "Nintendo 3DS · translation patch",
       tagline: ["The 3DS version, in English.", "Beta: translation in progress."],
       status: "beta",
-      version: "v0.1.47",
+      version: "v0.1.48",
       progress: null,
       note: "Beta: the English translation is still being worked on. Patchers for Windows, Linux, Steam Deck, macOS and Android; also built into Luma Core.",
       notice: "This is a beta. We are still working on the English translation, so some text is unfinished and will change between versions.",
@@ -917,7 +919,7 @@ window.LUMA = {
         "Optional HD texture pack, downloadable from the Luma Shop",
         "Patchers for Windows, Linux, Steam Deck and macOS"
       ],
-      stats: [["Patch", "v0.1.47"], ["HD pack files", "15,460"], ["HD pack size", "5.93 GB"]],
+      stats: [["Patch", "v0.1.48"], ["HD pack files", "15,460"], ["HD pack size", "5.93 GB"]],
       /* Our own video files, played on the page: [file, poster picture, title, line underneath] */
       clips: [
         ["video/dqxi-english-patch-v0.1.44.mp4", "video/dqxi-english-patch-v0.1.44-poster.jpg", "The journey so far: v0.1.44", "Two minutes through all three acts in English. The music is an original piece made for the video."]
@@ -927,6 +929,11 @@ window.LUMA = {
         ["I9z172vRZDI", "Patching on an Android device"]
       ],
       sections: [
+        { h: "New in v0.1.48 (December 10, 2026)", list: [
+          "Crash fix, please update: 0.1.47 crashed on a real 3DS after the prison break, when Erik and the hero walk on from the water under Heliodor Castle. Two map pictures had been damaged by a tool bug; both are repaired, the tool is fixed, and every picture, layout and animation in the patch was checked.",
+          "Emulators weren't affected, but the fix is in every version. Patch again with v0.1.48; your save is fine.",
+          "HD texture pack v0.1.2 (the grass fix) is now in the GitHub release too. The pack itself is unchanged; the title-screen file for v0.1.48 is in the release and in the Luma Shop's add-on."
+        ] },
         { h: "New in v0.1.47 (November 23, 2026)", list: [
           "Map labels: \"Heliodorian Foothills\" no longer wraps or looks cut off, and a few other long labels are smaller so they fit.",
           "A full scan turned up three more small fixes: Banish, Door of Departure, and the width of some 2D labels.",
@@ -983,7 +990,7 @@ window.LUMA = {
       ],
       guide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"]],
       pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
-        addon: { file: "dqxi-title-0004000000199200-v0.1.47.1.zip", size: "31 MB", sha256: "36297d6f241e6b94f981f358e97a415ab9681042146a4a5f828cb25d8ddccd1c" } },
+        addon: { file: "dqxi-title-0004000000199200-v0.1.48.zip", size: "33 MB", sha256: "2c7eb9dc265d371d8ad01444debdb10cd83b34968fb7e8a173ac5366b384c0e3" } },
       github: "Exhilo62/DQXI-3DS-English-Patch", // the page reads the latest release from here
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", feature: "img/art/dqxi-logo.png", featureWide: true, after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },

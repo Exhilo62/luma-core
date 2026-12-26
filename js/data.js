@@ -112,6 +112,8 @@ window.LUMA = {
     /* "Latest updates" on the home page, newest first: [date, title, text, link]
        An entry whose link is a project with a "github" repo follows that repo's latest release. */
     news: [
+      ["Dec 26, 2026", "Dragon Quest XI HD pack, version 4", "2D mode has its grass, stone and leaves back, the world map and battle grounds are redrawn, and the download is more than 1 GB smaller.", "project.html?id=dqxi-texture-pack"],
+      ["Dec 26, 2026", "Repaired DS packs", "HeartGold and SoulSilver v7, Platinum v4 and Mario Kart DS v6: shadows, windows, water and glows have their own colors back.", "project.html?id=pokemon-heartgold"],
       ["Dec 25, 2026", "DQXI English Patch v0.1.51", "The Draconian Quest plates (No flee, Can't buy, No Armor, Shy) are English again, and the 2D battle Link menu is easy to read. Still a beta.", "project.html?id=dqxi-english-patch"],
       ["Dec 21, 2026", "DQXI English Patch v0.1.50", "Crash fix: buying or selling in a shop could crash the game when you moved down to Bag. Please update; your save is fine.", "project.html?id=dqxi-english-patch"],
       ["Dec 20, 2026", "DQXI English Patch v0.1.49", "The last pictures with Japanese lettering are redrawn: tutorial pictures, the second JACKPOT banner and the opening credits. Still a beta.", "project.html?id=dqxi-english-patch"],
@@ -268,7 +270,7 @@ window.LUMA = {
       platform: "Nintendo 3DS · 4K texture pack",
       tagline: ["Erdrea in 4K,", "in English."],
       status: "complete",
-      version: "v0.1.2",
+      version: "v4",
       progress: 100,
       note: "Installs from the Luma Shop inside Luma Core. Made for the English-patched game.",
       description:
@@ -279,18 +281,19 @@ window.LUMA = {
         "The 961 small character sprites redrawn pixel-sharp",
         "A small title add-on for each patch version, so the title screen always matches"
       ],
-      stats: [["Files", "15,460"], ["Size", "5.93 GB"], ["Upscale", "4x"]],
+      stats: [["Files", "15,460"], ["Size", "4.77 GB"], ["Upscale", "4x"]],
       sections: [
         { h: "Needs the English patch", p: "The pack's textures are made from the English-patched game, so they only match a game patched with our Dragon Quest XI English Patch. In Luma Core, set up the patch from the Luma Shop's Extras first, then install the pack." },
+        { h: "Version 4 (December 26, 2026)", p: "Grass, stone, leaves and sand in 2D mode have their fine patterns back; the upscaler had painted them flat. The ground in 2D battles, the world map and the area maps are redrawn from the game's own pictures, and attack effects have clean edges. Skies and glows stay smooth. 3,015 of the 15,460 images are new, and the download is smaller. The title screen still reads \"HD texture pack v0.1.2\". The GitHub release gets this version with the next game patch." },
         { h: "Title add-on 0.1.51 (December 25, 2026)", p: "The title screen picture for patch 0.1.51. It also holds the pictures for every earlier patch version, so the title screen matches whichever one you play." },
         { h: "Title add-on 0.1.48 (December 10, 2026)", p: "The title screen picture for patch 0.1.48, so the HD label shows above the new version number. The Luma Shop updates it for anyone who already has the pack." },
         { h: "Title add-on 0.1.47 (November 23, 2026)", p: "The title screen picture for patch 0.1.47, so the HD label shows, plus HD versions of the banners changed in patches 0.1.36 to 0.1.38. The Luma Shop installs it with the pack, and updates it for anyone who already has the pack." },
         { h: "HD texture pack v0.1.2: grass fix (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have an older version installed, the Luma Shop offers an Update. The title screen now reads \"HD texture pack v0.1.2\"." },
         { h: "Version 2 (November 16, 2026)", p: "The 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI." },
-        { h: "For the 3D mode", p: "Made for the game's 3D mode, and still a work in progress. It is for emulators only and does nothing on a real 3DS." }
+        { h: "3D mode and 2D mode", p: "Made mainly for the game's 3D mode; version 4 brings the 2D mode closer to it. Still a work in progress. It is for emulators only and does nothing on a real 3DS." }
       ],
       guide: [["Luma Shop", "luma-shop"]],
-      pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
+      pack: { open: true, file: "dqxi-0004000000199200-v4.zip", size: "4.77 GB", system: "3DS", code: "0004000000199200", sha256: "5a0fb69175c0bba902f74853b5ab17ca14edcfbbc538d2f2cab5500c2788b34d",
         addon: { file: "dqxi-title-0004000000199200-v0.1.51.zip", size: "41 MB", sha256: "0f3d6ee7a2aef4140d7ccbd8e46e34d52310c1bd7b16b3384fa9cc037330f980" } },
       colors: ["#4a8fe8", "#243a8f"],
       images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", logo: "img/art/dqxi-logo.png", after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
@@ -428,7 +431,7 @@ window.LUMA = {
       platform: "Nintendo DS · optimized for Luma Core",
       tagline: ["Johto in widescreen,", "with HD textures."],
       status: "complete",
-      version: "v6",
+      version: "v7",
       progress: 100,
       note: "The HD pack installs from the Luma Shop inside Luma Core.",
       description:
@@ -436,13 +439,14 @@ window.LUMA = {
       features: ["HD texture pack with 60,110 files", "One set of images shared with SoulSilver", "Widescreen in the 3D world and on 2D screens", "Tuned for the AYN Thor's two screens"],
       stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "3D and 2D"]],
       sections: [
+        { h: "Version 7 (December 26, 2026)", p: "55 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged. The clearest one is the wind turbine's shadow in New Bark Town." },
         { h: "Version 6 (November 17, 2026)", p: "Every overworld character and following Pokémon is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original. Maps, menus and text are unchanged. Checked in the desktop build." },
         { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more map, building and object textures, read straight from the game. Every overworld character and following Pokémon is in too, 11,402 sprites in normal and shiny colors, redrawn with a pixel-art scaler so they keep their sprite style. Version 3 images are unchanged. Checked in the desktop build; the AYN Thor test is still to come." },
         { h: "Version 3 (November 16, 2026)", p: "365 small sprites redrawn pixel-sharp, the see-through effects (like the opening's flames) soft again, and the party screen's \"HP\" label back to the original pixels. Tested on the AYN Thor." },
         { h: "Version 2: one pack for both games", p: "HeartGold and SoulSilver now share one merged HD pack, with every image from both games' packs. HeartGold's pack grew from 14,612 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
         { h: "Tested on the AYN Thor", p: "On November 15, 2026 the Luma Shop offered the update to version 2 over an installed version 1 on an AYN Thor, and it installed all 45,743 files. The game starts to its title screen with the pack. Updating keeps the old pack working until the new one is in place. The last step, clearing out the old files, took several minutes on the Thor (about 30 minutes for SoulSilver's 45,000 files), and the game stays playable while it runs." }
       ],
-      pack: { file: "heartgold-IPKE-v6.zip", size: "189 MB", system: "DS", code: "IPKE", sha256: "b154f72fe8f94a03623f6976440fdc9550d1828c619882c543ee469d2c2b80e3" },
+      pack: { file: "heartgold-IPKE-v7.zip", size: "189 MB", system: "DS", code: "IPKE", sha256: "b0ff2b8edcc94a8b6667ae649c000d0f1068676a70bbad4d4771dba5ad7f4a06" },
       colors: ["#e0a832", "#7a4a12"],
       images: { icon: "img/icon-heartgold.png", art: "img/ds-hg-wide.jpg", artPos: "center", after: "img/ds-hg-wide.jpg", before: "img/ds-hg-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: ["img/ds-hg-battle.jpg"] },
       links: { download: "", source: "" }
@@ -454,7 +458,7 @@ window.LUMA = {
       platform: "Nintendo DS · optimized for Luma Core",
       tagline: ["Johto in widescreen,", "with HD textures."],
       status: "complete",
-      version: "v6",
+      version: "v7",
       progress: 100,
       note: "The HD pack installs from the Luma Shop inside Luma Core.",
       description:
@@ -462,13 +466,14 @@ window.LUMA = {
       features: ["HD texture pack with 60,110 files", "One set of images shared with HeartGold, including SoulSilver's own 1,868", "Widescreen in the 3D world and on 2D screens", "Tuned for the AYN Thor's two screens"],
       stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "3D and 2D"]],
       sections: [
+        { h: "Version 7 (December 26, 2026)", p: "The same repair as HeartGold's version 7, since the two games share one pack. 55 images: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
         { h: "Version 6 (November 17, 2026)", p: "Every overworld character and following Pokémon is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original. Maps, menus and text are unchanged. Checked in the desktop build." },
         { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more map, building and object textures, read straight from the game. Every overworld character and following Pokémon is in too, 11,402 sprites in normal and shiny colors, redrawn with a pixel-art scaler so they keep their sprite style. Version 3 images are unchanged. Checked in the desktop build; the AYN Thor test is still to come." },
         { h: "Version 3 (November 16, 2026)", p: "The same fixes as HeartGold's version 3, since the two games share one pack: 365 small sprites redrawn pixel-sharp, the see-through effects soft again, and the party screen's \"HP\" label back to the original pixels." },
         { h: "Version 2: one pack for both games", p: "Version 2 is the same set of images as HeartGold's pack. Eleven leftover slivers of text were dropped from version 1, taking it from 45,754 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
         { h: "Tested on the AYN Thor", p: "On November 15, 2026 version 1 was downloaded and installed from the Luma Shop on an AYN Thor, and the opening, New Bark Town in widescreen, a battle and the party screen all looked right, with the game's text staying as pixel art. Later the same day the Shop offered the update to version 2, which installed all 45,743 files; New Bark Town in widescreen with the HD pack and a battle looked right. Updating keeps the old pack working until the new one is in place. The last step, clearing out the old files, took several minutes on the Thor (about 30 minutes for SoulSilver's 45,000 files), and the game stays playable while it runs." }
       ],
-      pack: { file: "soulsilver-IPGE-v6.zip", size: "189 MB", system: "DS", code: "IPGE", sha256: "6acbc27c0d554b4d1574fc13bb34b6349ddca7fb08f1de3bf2e936acd24efbd8" },
+      pack: { file: "soulsilver-IPGE-v7.zip", size: "189 MB", system: "DS", code: "IPGE", sha256: "11629eebf5f51835bd0de1beb4241154486c6be870587226aa98a3b194ec0f00" },
       colors: ["#aab4c8", "#48506a"],
       images: { icon: "img/icon-soulsilver.png", art: "img/ds-ss-wide.jpg", artPos: "center", after: "img/ds-ss-wide.jpg", before: "img/ds-ss-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: [] },
       links: { download: "", source: "" }
@@ -480,7 +485,7 @@ window.LUMA = {
       platform: "Nintendo DS · optimized for Luma Core",
       tagline: ["Sinnoh in widescreen,", "with HD textures."],
       status: "complete",
-      version: "v3",
+      version: "v4",
       progress: 100,
       note: "The HD pack installs from the Luma Shop inside Luma Core.",
       description:
@@ -488,12 +493,13 @@ window.LUMA = {
       features: ["HD texture pack with 28,998 files", "Every town, route and building, read straight from the game", "Widescreen with full-width message boxes", "Tuned for the AYN Thor's two screens"],
       stats: [["Pack files", "28,998"], ["Pack size", "183 MB"], ["Widescreen", "3D and boxes"]],
       sections: [
+        { h: "Version 4 (December 26, 2026)", p: "46 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
         { h: "Full-width message boxes (November 18, 2026)", p: "In widescreen, the battle message box and the dialogue box stretch to the edges of the screen, with the text kept where it belongs. In rooms the game draws at 4:3, the box stays 4:3 to match. Checked on the AYN Thor, with the bottom screen extended." },
         { h: "Version 3 (November 17, 2026)", p: "Every overworld character is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original." },
         { h: "Version 2 (November 17, 2026)", p: "All 2,451 overworld people and player sprites, read straight from the game, so every town's characters are in HD, not just the ones seen while playing." },
         { h: "Version 1 (November 17, 2026)", p: "Every map, building and animated tile in Sinnoh, read straight from the game, plus menus and battle screens. Text stays as the game's own crisp pixels. Battle Pokémon and trainer art are built while the game runs, so they cover what has been played so far." }
       ],
-      pack: { file: "platinum-CPUE-v3.zip", size: "183 MB", system: "DS", code: "CPUE", sha256: "db71af92fec1135522675d820c91bffe32955c71b2aec6b9f41abb6a6efba617" },
+      pack: { file: "platinum-CPUE-v4.zip", size: "184 MB", system: "DS", code: "CPUE", sha256: "3152a54a72420d9650f7be16d0cec534caf4ed06e5322e85d79ee5b951ae6440" },
       colors: ["#8a96a8", "#2f3a52"],
       images: { icon: "img/icon-platinum.png", art: "img/ds-plat-wide.jpg", artPos: "center", after: "img/ds-plat-after.jpg", before: "img/ds-plat-before.jpg", labels: ["Original", "HD pack"], aspect: "761 / 571", gallery: ["img/ds-plat-wide.jpg", "img/ds-plat-battle.jpg"] },
       links: { download: "", source: "" }
@@ -505,7 +511,7 @@ window.LUMA = {
       platform: "Nintendo DS · optimized for Luma Core",
       tagline: ["A wider view", "of every track."],
       status: "complete",
-      version: "v5",
+      version: "v6",
       progress: 100,
       note: "The HD pack installs from the Luma Shop inside Luma Core.",
       description:
@@ -513,12 +519,13 @@ window.LUMA = {
       features: ["HD texture pack with 15,737 files, covering every course and battle stage", "Widescreen racing", "Tuned for the AYN Thor's two screens"],
       stats: [["Pack files", "15,737"], ["Pack size", "180 MB"]],
       sections: [
+        { h: "Version 6 (December 26, 2026)", p: "30 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
         { h: "Version 5 (November 17, 2026)", p: "Six textures that the upscale had smoothed flat, including the Peach Gardens start-line pavement, get their fine grain back. Checked in the desktop build." },
         { h: "Version 4 (November 17, 2026)", p: "Three tiny course textures go back to the original pixels, so their edges no longer smear. Checked in the desktop build." },
         { h: "Version 3 (November 17, 2026)", p: "Every course in HD: all 32 Grand Prix courses, the 7 battle stages and the mission stages, with their textures read straight from the game and upscaled the same way as version 2. Rainbow Road, Bowser Castle, Tick-Tock Clock, Airship Fortress and the rest are in HD for the first time." },
         { h: "Version 2 (November 16, 2026)", p: "Eight more courses in HD (Mario Circuit, Delfino Square, Cheep Cheep Beach, Peach Gardens and four retro courses), plus Figure-8 Circuit's missing art. Small sprites and the course maps are redrawn pixel-sharp, so a flower bed keeps one style. Tested on the AYN Thor." }
       ],
-      pack: { file: "mariokartds-AMCE-v5.zip", size: "180 MB", system: "DS", code: "AMCE", sha256: "47be6a82905b47a7fc354dd1a79057b13199de3abd12f746bf2db07348ed176f" },
+      pack: { file: "mariokartds-AMCE-v6.zip", size: "180 MB", system: "DS", code: "AMCE", sha256: "8fdf679df495419285df9a1b525912adeee06a312b5e67499e40e15d0cbe74f5" },
       colors: ["#e04a3a", "#1f4fa8"],
       images: { icon: "img/icon-mariokartds.png", art: "img/ds-mk-wide.jpg", artPos: "center 40%", after: "img/ds-mk-wide.jpg", before: "img/ds-mk-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: ["img/ds-mk-select.jpg"] },
       links: { download: "", source: "" }
@@ -923,7 +930,7 @@ window.LUMA = {
         "Optional HD texture pack, downloadable from the Luma Shop",
         "Patchers for Windows, Linux, Steam Deck and macOS"
       ],
-      stats: [["Patch", "v0.1.51"], ["HD pack files", "15,460"], ["HD pack size", "5.93 GB"]],
+      stats: [["Patch", "v0.1.51"], ["HD pack files", "15,460"], ["HD pack size", "4.77 GB"]],
       /* Our own video files, played on the page: [file, poster picture, title, line underneath] */
       clips: [
         ["video/dqxi-english-patch-v0.1.44.mp4", "video/dqxi-english-patch-v0.1.44-poster.jpg", "The journey so far: v0.1.44", "Two minutes through all three acts in English. The music is an original piece made for the video."]
@@ -1003,14 +1010,15 @@ window.LUMA = {
           "More than 15,000 of the game's textures upscaled 4x, made from the English-patched game so the English menus and banners are sharp too.",
           "Download and install it from the Luma Shop inside Luma Core, like the other texture packs.",
           "Optional, and for emulators only: it is not needed for the English patch and does nothing on a real 3DS.",
+          "Version 4 (December 26, 2026): grass, stone, leaves and sand in 2D mode have their fine patterns back, and the 2D battle grounds and maps are redrawn. Download it here; the GitHub release gets it with the next game patch.",
           "HD texture pack v0.1.2 (November 26, 2026): 568 grass, bush and ground textures are back to the game's original look.",
           "Version 2 (November 16, 2026): the 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI.",
-          "For the game's 3D mode, and still a work in progress."
+          "Mainly for the game's 3D mode; version 4 brings the 2D mode closer to it. Still a work in progress."
         ] },
         { h: "What you need", p: "Your own decrypted Japanese copy of the game. The patch contains no game data. Keep about twice the game's size free while patching." }
       ],
       guide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"]],
-      pack: { open: true, file: "dqxi-0004000000199200-v3.zip", size: "5.93 GB", system: "3DS", code: "0004000000199200", sha256: "8e30db405e8cdea3924e7e5388965186a3d0d5add1c56a8f4fdf1eef0c835f7b",
+      pack: { open: true, file: "dqxi-0004000000199200-v4.zip", size: "4.77 GB", system: "3DS", code: "0004000000199200", sha256: "5a0fb69175c0bba902f74853b5ab17ca14edcfbbc538d2f2cab5500c2788b34d",
         addon: { file: "dqxi-title-0004000000199200-v0.1.51.zip", size: "41 MB", sha256: "0f3d6ee7a2aef4140d7ccbd8e46e34d52310c1bd7b16b3384fa9cc037330f980" } },
       github: "Exhilo62/DQXI-3DS-English-Patch", // the page reads the latest release from here
       colors: ["#4a8fe8", "#243a8f"],

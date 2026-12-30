@@ -1,0 +1,839 @@
+{
+ "sorts": {
+  "PACK": [
+   "Texture pack",
+   "texture",
+   "#7A4FD0"
+  ],
+  "COMPANION": [
+   "Companion",
+   "screens",
+   "#1D79CC"
+  ],
+  "MOD": [
+   "Mod",
+   "gauge",
+   "#B55F09"
+  ],
+  "TRANSLATION": [
+   "Translation",
+   "globe",
+   "#0C8665"
+  ],
+  "HOMEBREW": [
+   "Homebrew",
+   "app_homebrew",
+   "#C2407E"
+  ],
+  "APP": [
+   "Luma app",
+   "apps",
+   "#4A6A8A"
+  ],
+  "THEME": [
+   "Home theme",
+   "theme",
+   "#9A5B4F"
+  ],
+  "ICONS": [
+   "Icon pack",
+   "grid",
+   "#6B7280"
+  ],
+  "DRIVER": [
+   "Graphics driver",
+   "chip",
+   "#4F7A4A"
+  ]
+ },
+ "companions": {
+  "total": 147,
+  "games": [
+   [
+    "Advance Wars",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Advance Wars 2: Black Hole Rising",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Animal Crossing: New Horizons",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Apotris",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Baldur's Gate: Dark Alliance",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "The Binding of Isaac: Afterbirth+",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Boktai: The Sun Is in Your Hand",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Breath of Fire",
+    "GBA",
+    "Ress"
+   ],
+   [
+    "Breath of Fire II",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Castlevania: Aria of Sorrow",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Castlevania: Aria of Sorrow (Russian fan translation, Shedevr)",
+    "GBA",
+    "glinkoviv"
+   ],
+   [
+    "Castlevania: Belmont's Curse",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Castlevania: Circle of the Moon",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Castlevania: Harmony of Dissonance",
+    "GBA",
+    "khumam and Ress"
+   ],
+   [
+    "Chained Echoes",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Crash Team Racing Nitro-Fueled",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Cult of the Lamb",
+    "Switch",
+    "AlterDigga and igawa6"
+   ],
+   [
+    "Dave the Diver",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Diablo III: Eternal Collection",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Digimon Story Time Stranger",
+    "Switch",
+    "TorchicIsla and igawa6"
+   ],
+   [
+    "Disney Dreamlight Valley",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Donkey Kong Country",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Donkey Kong Country 2",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Donkey Kong Country: Tropical Freeze",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Dragon Ball Z: Buu's Fury",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Dragon Ball Z: The Legacy of Goku",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Dragon Ball Z: The Legacy of Goku II",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Dragon Ball: Sparking! Zero",
+    "Switch",
+    "bitesnake3 and igawa6"
+   ],
+   [
+    "Dragon Quest Builders",
+    "Switch",
+    "mrsnicoleahall and igawa6"
+   ],
+   [
+    "Dragon Quest Builders 2",
+    "Switch",
+    "mrsnicoleahall and igawa6"
+   ],
+   [
+    "Dragon Quest III HD-2D Remake",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Drill Dozer",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Fantasy Life i: The Girl Who Steals Time",
+    "Switch",
+    "blocker-3 and igawa6"
+   ],
+   [
+    "Farming Simulator: Nintendo Switch Edition",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Final Fantasy I",
+    "Switch",
+    "SeverusQT and igawa6"
+   ],
+   [
+    "Final Fantasy I & II: Dawn of Souls",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Final Fantasy II",
+    "Switch",
+    "SeverusQT and igawa6"
+   ],
+   [
+    "Final Fantasy III",
+    "Switch",
+    "SeverusQT and igawa6"
+   ],
+   [
+    "Final Fantasy IV",
+    "Switch",
+    "SeverusQT and igawa6"
+   ],
+   [
+    "Final Fantasy IV Advance",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Final Fantasy Resonance",
+    "Switch",
+    "danielcamilo1, victorcarre6 and igawa6"
+   ],
+   [
+    "Final Fantasy Tactics Advance",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Final Fantasy V",
+    "Switch",
+    "SeverusQT and igawa6"
+   ],
+   [
+    "Final Fantasy V Advance",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Final Fantasy VI",
+    "Switch",
+    "blocker-3 and igawa6"
+   ],
+   [
+    "Final Fantasy VI Advance",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Final Fantasy X/X-2 HD Remaster",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Fire Emblem",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Fire Emblem Engage",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Fire Emblem: The Sacred Stones",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Fire Emblem: Three Houses",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Golden Sun",
+    "GBA",
+    "Luma Core and khumam"
+   ],
+   [
+    "Golden Sun: The Lost Age",
+    "GBA",
+    "Luma Core and khumam"
+   ],
+   [
+    "Hades II",
+    "Switch",
+    "Sickops and igawa6"
+   ],
+   [
+    "Harry Potter and the Prisoner of Azkaban",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Harvest Moon: Friends of Mineral Town",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Harvest Moon: More Friends of Mineral Town",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Kingdom Hearts: Chain of Memories",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Kirby and the Forgotten Land",
+    "Switch",
+    "AlterDigga and igawa6"
+   ],
+   [
+    "Kirby's Return to Dream Land Deluxe",
+    "Switch",
+    "Fab and igawa6"
+   ],
+   [
+    "Lady Sia",
+    "GBA",
+    "Koyote Lab"
+   ],
+   [
+    "The Legend of Zelda: A Link to the Past",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "The Legend of Zelda: Breath of the Wild",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "The Legend of Zelda: Echoes of Wisdom",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "The Legend of Zelda: Link's Awakening",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "The Legend of Zelda: Oracle of Ages",
+    "GBC",
+    "khumam"
+   ],
+   [
+    "The Legend of Zelda: Oracle of Seasons",
+    "GBC",
+    "khumam"
+   ],
+   [
+    "The Legend of Zelda: Skyward Sword HD",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "The Legend of Zelda: Tears of the Kingdom",
+    "Switch",
+    "aldotms89 and igawa6"
+   ],
+   [
+    "The Legend of Zelda: The Minish Cap",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Lufia: The Ruins of Lore",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Magical Vacation",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mario & Luigi: Brothership",
+    "Switch",
+    "Fab and igawa6"
+   ],
+   [
+    "Mario & Luigi: Superstar Saga",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mario Kart 8 Deluxe",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Mario Kart: Super Circuit",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 2",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 3 Blue",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 4 Red Sun",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 5 Team Colonel",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 5 Team ProtoMan",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Battle Network 6 Cybeast Gregar",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Mega Man Zero",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Metroid Dread",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Metroid Fusion",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Metroid Prime Remastered",
+    "Switch",
+    "dhjohn0 and igawa6"
+   ],
+   [
+    "Metroid: Zero Mission",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Monster Sanctuary",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Mother 3 (English fan translation)",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "My Time at Sandrock",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Octopath Traveler 0",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Persona 3 Portable",
+    "Switch",
+    "jschroeder1, speerit1 and igawa6"
+   ],
+   [
+    "Persona 4 Golden",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Persona 5 Royal",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Brilliant Diamond",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Emerald",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon FireRed",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon LeafGreen",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Legends: Arceus",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Legends: Z-A",
+    "Switch",
+    "Sickops and igawa6"
+   ],
+   [
+    "Pokémon Light Platinum",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Monomyth",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Mystery Dungeon: Red Rescue Team",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Mystery Dungeon: Rescue Team DX",
+    "Switch",
+    "TorchicIsla and igawa6"
+   ],
+   [
+    "Pokémon Pinball: Ruby & Sapphire",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Ruby",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Sapphire",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Pokémon Shield",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Shining Pearl",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Sword",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Pokémon Unbound",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Resident Evil 4",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Sea of Stars",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Shin Megami Tensei II",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Sonic Racing CrossWorlds",
+    "Switch",
+    "aaron4567891-prog and igawa6"
+   ],
+   [
+    "Star Ocean: The Second Story R",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Star Wars Episode III: Revenge of the Sith",
+    "GBA",
+    "GBA Duo community"
+   ],
+   [
+    "Summon Night: Swordcraft Story",
+    "GBA",
+    "Ress"
+   ],
+   [
+    "Summon Night: Swordcraft Story 2",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Super Mario Advance 3: Yoshi's Island",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Super Mario Bros. Wonder",
+    "Switch",
+    "KalebPowell and igawa6"
+   ],
+   [
+    "Super Mario Land 2 DX: 6 Golden Coins",
+    "GBC",
+    "Edoardo"
+   ],
+   [
+    "Super Mario Land 2: 6 Golden Coins",
+    "GBC",
+    "Edoardo"
+   ],
+   [
+    "Super Mario Odyssey",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Sword of Mana",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Tactics Ogre: The Knight of Lodis",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Tales of Phantasia",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "VA-11 Hall-A: Cyberpunk Bartender Action",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Wario Land 4",
+    "GBA",
+    "Sauce4117 and Koyote Lab"
+   ],
+   [
+    "The Witcher 3: Wild Hunt",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Xenoblade Chronicles 3",
+    "Switch",
+    "arlomonroe and igawa6"
+   ],
+   [
+    "Xenoblade Chronicles X: Definitive Edition",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Yoru, Tomosu",
+    "Switch",
+    "igawa6"
+   ],
+   [
+    "Yu-Gi-Oh! The Eternal Duelist Soul",
+    "GBA",
+    "khumam"
+   ],
+   [
+    "Zoids Legacy",
+    "GBA",
+    "khumam"
+   ]
+  ]
+ },
+ "packs": 30,
+ "mods": [
+  "Dragon Quest VIII: Journey of the Cursed King",
+  "Fire Emblem: Awakening",
+  "Kid Icarus: Uprising",
+  "Kirby: Planet Robobot",
+  "The Legend of Zelda: A Link Between Worlds",
+  "The Legend of Zelda: Majora's Mask 3D",
+  "The Legend of Zelda: Ocarina of Time 3D",
+  "Luigi's Mansion",
+  "Luigi's Mansion: Dark Moon",
+  "Mario Kart 7",
+  "Metal Gear Solid: Snake Eater 3D",
+  "Metroid: Samus Returns",
+  "Monster Hunter 3 Ultimate",
+  "Monster Hunter 4 Ultimate",
+  "New Super Mario Bros. 2",
+  "Pokémon Alpha Sapphire",
+  "Pokémon Omega Ruby",
+  "Pokémon Ultra Moon",
+  "Pokémon Ultra Sun",
+  "Pokémon X",
+  "Pokémon Y",
+  "Poochy & Yoshi's Woolly World",
+  "Resident Evil: Revelations",
+  "Super Mario 3D Land",
+  "Xenoblade Chronicles 3D"
+ ],
+ "homebrew": [
+  [
+   "The Legend of Zelda: A Link to the Past 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "The Legend of Zelda: The Minish Cap 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "Starwing 3DS (Star Fox)",
+   "EstebanPdN"
+  ],
+  [
+   "Super Mario 64 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "Mario Kart 64 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "DuskLight (Twilight Princess)",
+   "EstebanPdN"
+  ],
+  [
+   "Worms 3D 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "Red Viper Color",
+   "EstebanPdN"
+  ],
+  [
+   "Legend of Doom 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "Mutiny 3DS",
+   "EstebanPdN"
+  ],
+  [
+   "Forge Store",
+   "EstebanPdN"
+  ]
+ ],
+ "drivers": [
+  [
+   "Balemuni Apex",
+   "Balemuni (Leon)"
+  ],
+  [
+   "KIMCHI Turnip",
+   "K11MCH1"
+  ],
+  [
+   "Mr. Purple Turnip",
+   "MrPurple666"
+  ],
+  [
+   "StevenMXZ Turnip",
+   "StevenMXZ"
+  ],
+  [
+   "whitebelyash Turnip CI",
+   "whitebelyash"
+  ],
+  [
+   "Weab-chan Turnip CI",
+   "Weab-chan"
+  ]
+ ]
+}

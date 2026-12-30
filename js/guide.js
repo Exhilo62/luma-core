@@ -1,6 +1,6 @@
 /*
-  Guide page. Shows guide/USER_GUIDE.md, the same file that ships with Luma Core.
-  To update the guide: replace guide/USER_GUIDE.md and the pictures in guide/img.
+  Guide page. Shows guide/USER_GUIDE.md, made from the guide that ships with Luma Core.
+  To update it: run tools/guide.py (kept on the PC, not in the repo).
   The small renderer below covers the Markdown the guide uses: headings, paragraphs,
   bullet and numbered lists, pictures, tables, quotes, bold, italic, code and links.
 */
@@ -8,9 +8,6 @@
   const out = document.getElementById("guide");
   const toc = document.getElementById("toc");
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  /* Screenshots left out of the web copy of the guide because they still show
-     the project's old name. Take new ones in the app, then remove them here. */
-  const SKIP = ["setup-welcome.jpg", "setup-steps.jpg", "shop-download.jpg"];
   const slug = (s) => s.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
 
   function inline(text) {
@@ -19,7 +16,7 @@
     s = s.replace(/`([^`]+)`/g, (m, c) => "\u0000" + (codes.push(c) - 1) + "\u0000");
     /* A bold controller button, such as **A** or **L / R**, is drawn as a small button cap. */
     s = s.replace(/\*\*((?:A|B|X|Y|L2|R2|L|R|Start|Select)(?: \/ (?:A|B|X|Y|L2|R2|L|R))?)\*\*/g, (m, keys) =>
-      keys.split(" / ").map((k) => `<kbd class="pad ${k.length === 1 && "ABXY".includes(k) ? "face " + k.toLowerCase() : "wide"}">${k}</kbd>`).join('<span class="pad-or">/</span>'));
+      keys.split(" / ").map((k) => `<kbd><span class="vh">${k}</span>${window.LUMA.key(k)}</kbd>`).join('<span class="pad-or">/</span>'));
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>");
     /* Links to sections stay links; links to other .md files become plain text. */
@@ -64,8 +61,10 @@
       if (!line.trim()) { flush(); continue; }
       if ((m = line.match(/^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$/))) {
         flush();
-        if (SKIP.some((name) => m[2].endsWith(name))) continue;
-        html.push(`<figure><a href="${m[2]}"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${inline(m[1])}</figcaption></figure>`);
+        /* a top and a bottom screen in a row sit side by side */
+        const fig = `<figure><a href="${m[2]}"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${inline(m[1])}</figcaption></figure>`, last = html[html.length - 1] || "";
+        if (/_b\.webp$/.test(m[2]) && /^<figure>.*_t\.webp/.test(last)) html[html.length - 1] = `<div class="duo">${last}${fig}</div>`;
+        else html.push(fig);
         continue;
       }
       if (line.startsWith("|")) { flushPara(); flushList(); (table = table || []).push(line.trim()); continue; }
@@ -90,11 +89,14 @@
     .then((md) => {
       const { html, heads } = render(md);
       out.innerHTML = html;
+      out.removeAttribute("aria-busy");
       toc.innerHTML = heads.map((h) => `<a class="l${h.level}" href="#${h.id}">${esc(h.text)}</a>`).join("");
 
       /* Arriving with #section in the address: jump there now that it exists. */
+      /* sections that had another name before */
+      const OLD = { companions: "second-screens-gba-ds", "luma-friends-and-the-friends-tab": "luma-connect", "homes-friends-tab": "steam-retroachievements-and-discord" };
       if (location.hash) {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const target = document.getElementById(OLD[location.hash.slice(1)] || decodeURIComponent(location.hash.slice(1)));
         if (target) target.scrollIntoView();
       }
 
@@ -116,7 +118,7 @@
           [sec.id, ...sec.subs].forEach((id) => { const a = toc.querySelector(`a[href="#${id}"]`); if (a) a.hidden = !hit; });
         });
         found.textContent = words.length ? (n ? `${n} section${n === 1 ? "" : "s"} mention this` : "Nothing found. Try another word.") : "";
-        document.querySelector(".guide-toc details").open = true;
+        document.querySelector(".toc details").open = true;
       });
 
       /* Highlight the section being read. */
@@ -128,12 +130,12 @@
           const a = links.get(e.target.id);
           if (a) a.setAttribute("aria-current", "true");
         });
-      }, { rootMargin: "-90px 0px -75% 0px" });
+      }, { rootMargin: "-20px 0px -75% 0px" });
       out.querySelectorAll("h2, h3").forEach((h) => spy.observe(h));
 
       /* On a phone the contents list starts closed and closes after a tap. */
-      const details = document.querySelector(".guide-toc details");
-      if (window.matchMedia("(max-width: 860px)").matches) {
+      const details = document.querySelector(".toc details");
+      if (window.matchMedia("(max-width: 980px)").matches) {
         details.open = false;
         toc.addEventListener("click", () => (details.open = false));
       }

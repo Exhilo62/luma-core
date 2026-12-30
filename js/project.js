@@ -1,298 +1,117 @@
-/* Project detail page: project.html?id=<id> */
+/* One pack or project: project.html?id=<id>. Everything comes from data.js. */
 (function () {
-  const { site, projects } = window.LUMA;
-  const UI = window.LumaUI;
-  const page = document.getElementById("page");
-  const id = new URLSearchParams(location.search).get("id");
-  const index = projects.findIndex((p) => p.id === id);
+  const { site, projects } = window.LUMA, UI = window.LumaUI;
+  if (!UI) return;
+  const { esc, $, $$ } = UI;
+  const page = document.getElementById("page"), id = new URLSearchParams(location.search).get("id");
 
-  if (index < 0) {
-    document.title = "Not found · " + site.name;
-    page.innerHTML =
-      `<section class="block"><div class="wrap"><div class="section-head"><h1>Project not found</h1>` +
-      `<p class="muted">That project doesn't exist, or its link has changed.</p></div>` +
-      `<a class="btn primary" href="index.html">Back to all projects</a></div></section>`;
+  /* Pages of the old website that are now part of the features page. */
+  const MOVED = { "luma-core": "features.html", "luma-shop": "shop.html", "luma-saves": "saves.html", "luma-themes": "themes.html", "luma-dex": "dex.html", "luma-pass": "connect.html", "luma-friends": "connect.html", "dqxi-english-patch": "dqxi.html" };
+  if (MOVED[id]) { location.replace(MOVED[id] + location.hash); return; }
+  const p = projects.find((x) => x.id === id);
+  if (!p) {
+    document.title = "Not found · Luma Core";
+    page.innerHTML = `<div class="world phead slim"><div class="wrap"><div><h1>Not here</h1><p class="lead">This page doesn't exist, or it has moved.</p><p class="cta"><a class="btn go" href="shop.html#packs">See all packs</a><a class="btn" href="index.html">Back to Home</a></p></div></div></div>`;
     return;
   }
+  const isDs = p.category === "ds", isPack = p.category !== "app";
+  document.title = p.title + (isPack ? " texture pack" : "") + " · Luma Core";
+  const desc = $('meta[name="description"]');
+  if (desc) desc.content = p.description;
 
-  const p = projects[index];
-  const prev = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
-  const isPack = p.category === "texture";
-  const isDs = p.category === "ds";
-  /* Up to three others of the same kind, starting with the one after this. */
-  const sameKind = projects.filter((q) => q.category === p.category);
-  const at = sameKind.indexOf(p);
-  const prevP = sameKind[(at - 1 + sameKind.length) % sameKind.length], nextP = sameKind[(at + 1) % sameKind.length];
-  /* Left and right arrow keys flip to the previous or next project of the same kind. */
-  document.addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || sameKind.length < 2) return;
-    if (e.target.closest("input, textarea, select, button, [contenteditable], dialog, .lightbox, .search")) return;
-    if (document.querySelector(".lightbox, .search, dialog[open]")) return;
-    if (e.key === "ArrowLeft") location.href = "project.html?id=" + prevP.id;
-    if (e.key === "ArrowRight") location.href = "project.html?id=" + nextP.id;
-  });
-  const related = [1, 2, 3].map((n) => sameKind[(at + n) % sameKind.length]).filter((q, i, arr) => q !== p && arr.indexOf(q) === i);
-  document.title = p.title + " · " + site.name;
+  /* ---------- downloads ---------- */
+  const url = (f) => `${site.packHost}/${f}`, open = site.downloadsOpen || (p.pack && p.pack.open);
+  const sums = (list) => `<details class="sum"><summary>Check that your download is complete (for experts)</summary>${list.map(([n, s]) => `<p>${n}</p><code>${s}</code>`).join("")}</details>`;
+  const row = (href, name, line, out) => `<a class="lnk" href="${href}"${out ? ` target="_blank" rel="noopener"` : ""}><span><b>${name}</b>${line ? `<small>${line}</small>` : ""}</span><i class="${/\.zip$/.test(href) ? "dl-to" : "go-to"}" aria-hidden="true"></i></a>`;
+  const how = row(`install.html#${id.startsWith("dqxi") ? "dqxi" : isDs ? "ds" : "azahar-pc"}`, "Install it by hand", "Our guide shows every step");
+  let get = "", rows = "", check = "";
+  if (p.links.download) get += `<a class="btn go" id="main" href="${p.links.download}"><span>Download${p.status === "beta" ? " the beta" : ""}<small data-ver>${esc(p.version)}</small></span></a>`;
+  if (p.pack && open) {
+    const files = [["The pack", p.pack.sha256]];
+    if (p.links.download) rows += row(url(p.pack.file), "Texture pack", p.pack.size);
+    else get += `<a class="btn go" href="${url(p.pack.file)}"><span>Download<small>${p.pack.size}</small></span></a>`;
+    if (p.pack.addon) { rows += row(url(p.pack.addon.file), "Title screen add-on", p.pack.addon.size); files.push(["The title screen add-on", p.pack.addon.sha256]); }
+    rows += how; check = sums(files);
+  } else if (p.pack) { get += `<div class="wait"><img src="img/ui/s_bell.webp" alt=""><p><b>Coming soon</b><small>${esc(site.downloadsNote)}</small></p></div>`; rows += how; check = sums([["The pack", p.pack.sha256]]); }
+  if (p.links.source && p.links.source.startsWith("http")) rows += row(p.links.source, "The project on GitHub", "Releases and notes", true);
+  else if (p.links.source) rows += row(p.links.source, "The English patch", "This pack needs it");
+  if (p.links.discord) rows += `<a class="lnk" href="${p.links.discord}" target="_blank" rel="noopener"><span><b>Help on Discord</b><small>Ask us there</small></span><i class="dc" aria-hidden="true"></i></a>`;
+  if (rows) get += `<div class="rows">${rows}</div>`;
+  get += check;
 
-  /* Download buttons. A pack downloads from Luma Core's storage; other projects use their own link. */
-  const packUrl = (file) => `${site.packHost}/${file}`;
-  const checksum = (k) => `<details class="sum"><summary>Checksum (SHA-256)</summary><code>${k.sha256}</code></details>`;
-  let download;
-  const open = site.downloadsOpen || (p.pack && p.pack.open);
-  const closedNote = `<p class="soon-note">${UI.esc(site.downloadsNote)}</p>`;
-  if (p.links.download) {
-    download = `<a class="btn primary" href="${p.links.download}">Download${p.status === "beta" ? " beta" : ""}${p.version ? ` <span data-ver="${p.id}">${UI.esc(p.version)}</span>` : ""}</a>`;
-    if (p.pack && open) {
-      download += `<a class="btn" href="${packUrl(p.pack.file)}">HD texture pack · ${p.pack.size}</a>` +
-        (p.pack.addon ? `<a class="btn small" href="${packUrl(p.pack.addon.file)}">Title screen add-on · ${p.pack.addon.size}</a>` : "") +
-        checksum(p.pack) + `<a class="btn small" href="install.html#dqxi">How to install the pack →</a>`;
-    } else if (p.pack) {
-      download += `<span class="btn" aria-disabled="true">HD texture pack · coming soon</span>` + closedNote;
-    }
-  } else if (p.pack && open) {
-    download = `<a class="btn primary" href="${packUrl(p.pack.file)}">Download pack · ${p.pack.size}</a>` + checksum(p.pack) +
-      `<a class="btn small" href="install.html#${isDs ? "ds" : "azahar-pc"}">Manual install guide →</a>`;
-  } else if (p.pack) {
-    download = `<span class="btn" aria-disabled="true">Download coming soon</span>` + closedNote +
-      `<a class="btn small" href="install.html#${isDs ? "ds" : "azahar-pc"}">Manual install guide →</a>`;
-  } else {
-    download = `<span class="btn" aria-disabled="true">Download coming soon</span>`;
-  }
-  const source = (p.links.source ? `<a class="btn" href="${p.links.source}">Source / details</a>` : "") +
-    (p.links.discord ? `<a class="btn discord" href="${p.links.discord}" target="_blank" rel="noopener">Support on Discord <span aria-hidden="true">↗</span></a>` : "");
-
-  const [aw, ah] = (p.images.aspect || "5 / 3").split("/").map(Number);
-  const hasSlider = p.images.before || (isPack && !p.images.after);
-  const labels = p.images.labels || ["the original", "the 4K pack"];
-
-  /* Extra sections. Packs and DS games also get their shared notes. */
-  const allSections = (p.sections || []).concat(isPack ? site.packSections : isDs ? site.dsSections : []);
-  const rich = (t) => UI.esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
-  const sections = allSections.length
-    ? `<div class="p-sections">` + allSections.map((sec) =>
-        `<section><h2>${UI.esc(sec.h)}</h2>` +
-        (sec.p ? `<p>${rich(sec.p)}</p>` : "") +
-        (sec.list ? `<ul>${sec.list.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>` : "") +
-        (sec.chips ? `<p class="chips">${sec.chips.map((c) => `<span>${UI.esc(c)}</span>`).join("")}</p>` : "") +
-        `</section>`).join("") + `</div>`
+  /* ---------- words ---------- */
+  const rich = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+  const inner = (s) => (s.p ? `<p>${rich(s.p)}</p>` : "") + (s.list ? `<ul>${s.list.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>` : "") + (s.chips ? `<p class="chips">${s.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</p>` : "");
+  const isVersion = (s) => /^(Version \d|New in v|Title add-on|Texture pack v)/.test(s.h);
+  const versions = (p.sections || []).filter(isVersion);
+  const rest = (p.sections || []).filter((s) => !isVersion(s)).concat(isPack ? (isDs ? site.dsSections : site.packSections).map((s) => open && s.open ? { h: s.h, p: s.open } : s) : []);
+  const story = rest.map((s) => `<section><h2>${esc(s.h)}</h2>${inner(s)}</section>`).join("");
+  const news = versions.length
+    ? `<section><h2>What's new</h2><div class="card ver"><h3>${esc(versions[0].h)}</h3>${inner(versions[0])}</div>` +
+      (versions.length > 1 ? `<details class="card ver old-ver"><summary>Older versions</summary>${versions.slice(1).map((s) => `<h3>${esc(s.h)}</h3>${inner(s)}`).join("")}</details>` : "") + `</section>`
     : "";
-  const guideLinks = p.guide || (isPack ? site.packGuide : isDs ? site.dsGuide : []);
-  const guide = guideLinks.length
-    ? `<div class="p-sections"><section><h2>In the guide</h2><div class="guide-links">` +
-      guideLinks.map(([label, anchor]) => `<a href="guide.html#${anchor}">${UI.esc(label)} →</a>`).join("") + `</div></section></div>`
-    : "";
+  const links = p.guide || (isDs ? site.dsGuide : isPack ? site.packGuide : []);
+  const guide = links.length ? `<section><h2>In the guide</h2><p class="chips">${links.map(([l, a]) => `<a href="guide.html#${a}">${esc(l)}</a>`).join("")}</p></section>` : "";
 
-  /* Videos show as a picture with a play button; the player loads only when clicked. */
-  /* Our own video files play on the page itself, and load only when play is pressed. */
-  const clips = p.clips && p.clips.length
-    ? `<div class="p-sections"><section><h2>New video</h2>` + p.clips.map(([src, poster, title, text]) =>
-        `<figure class="clip"><video controls playsinline preload="none" poster="${poster}" width="1280" height="720"><source src="${src}" type="video/mp4"><a href="${src}">Download the video</a></video>` +
-        `<figcaption><b>${UI.esc(title)}</b><span>${UI.esc(text)}</span></figcaption></figure>`).join("") + `</section></div>`
-    : "";
-  const videos = p.videos && p.videos.length
-    ? `<div class="p-sections"><section><h2>Watch</h2><div class="videos">` +
-      p.videos.map(([vid, title]) =>
-        `<button class="yt" type="button" data-yt="${vid}" aria-label="Play video: ${UI.esc(title)}">` +
-        `<img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span>` +
-        `<span class="yt-title">${UI.esc(title)}</span></button>`).join("") +
-      `</div></section></div>`
-    : "";
+  /* ---------- films: our own play here, YouTube loads only when pressed ---------- */
+  let films = "";
+  if (site.gameFilms && (p.clips || p.videos)) films = `<section id="videos"><h2>Watch</h2>` +
+    (p.clips || []).map(([src, poster, t, line]) => `<figure class="clip"><video controls playsinline preload="none" poster="${poster}" width="1280" height="720"><source src="${src}" type="video/mp4"><a href="${src}">Download the video</a></video><figcaption><b>${esc(t)}</b> ${esc(line)}</figcaption></figure>`).join("") +
+    `<div class="yts">` + (p.videos || []).map(([v, t]) => `<button class="yt" type="button" data-yt="${v}" aria-label="Play the video ${esc(t)} from YouTube"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn" aria-hidden="true"></span><b>${esc(t)}</b></button>`).join("") + `</div></section>`;
 
-  /* A wall of small pictures. With "items" it becomes a set of named, tiered cards that can be filtered. */
-  const TIERS = [["bronze", "Bronze", 5], ["silver", "Silver", 10], ["gold", "Gold", 25], ["platinum", "Platinum", 50]];
+  /* ---------- the wall of achievements ---------- */
+  const TIER = { bronze: ["Bronze", 5], silver: ["Silver", 10], gold: ["Gold", 25], platinum: ["Platinum", 50] };
   let wall = "";
-  if (p.wall && p.wall.items) {
+  if (p.wall) {
     const it = p.wall.items;
-    wall =
-      `<section class="block" style="padding-top:0" id="wall"><div class="wrap"><div class="section-head"><h2>${UI.esc(p.wall.title)}</h2>` +
-      `<p class="muted">${UI.esc(p.wall.text)}</p></div>` +
-      /* Where the points come from: one segment per tier, as wide as its share of the points. */
-      `<div class="points-bar" role="group" aria-label="Points by tier">` +
-      TIERS.map(([k, label, pts]) => { const n = it.filter((x) => x[3] === k).length;
-        return `<button type="button" class="${k}" data-go-tier="${k}" style="flex:${n * pts}" title="Show ${label}"><b>${n * pts}</b><span>${n} ${label} × ${pts}</span></button>`; }).join("") +
-      `</div><p class="points-sum muted"><b>${it.reduce((t, x) => t + TIERS.find((r) => r[0] === x[3])[2], 0)} points</b> across ${it.length} achievements. Pick a tier to see only those.</p>` +
-      `<div class="tabs tier-tabs" role="group" aria-label="Filter by tier"><button type="button" data-tier="all" aria-pressed="true">All <small>${it.length}</small></button>` +
-      TIERS.map(([k, label]) => `<button type="button" data-tier="${k}" aria-pressed="false"><i class="${k}"></i>${label} <small>${it.filter((x) => x[3] === k).length}</small></button>`).join("") + `</div>` +
-      `<div class="badge-grid">` +
-      it.map(([file, name, text, tier, group]) =>
-        `<div class="badge-card ${tier}" data-tier="${tier}"><img src="img/badges/${file}.webp" alt="" loading="lazy">` +
-        `<b>${UI.esc(name)}</b><span class="how">${UI.esc(text)}</span>` +
-        `<span class="meta"><i class="${tier}"></i>${TIERS.find((t) => t[0] === tier)[2]} points · ${UI.esc(group)}</span></div>`).join("") +
-      `</div></div></section>`;
-  } else if (p.wall) {
-    wall =
-      `<section class="block" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>${UI.esc(p.wall.title)}</h2>` +
-      `<p class="muted">${UI.esc(p.wall.text)}</p></div><div class="wall">` +
-      p.wall.images.map((src) => `<img src="${src}" alt="" loading="lazy">`).join("") + `</div></div></section>`;
+    wall = `<section class="wallsec" id="wall"><div class="wrap"><div class="head"><h2>${esc(p.wall.title)}</h2><p class="lead">${esc(p.wall.text)}</p></div>` +
+      `<div class="filters flat" role="group" aria-label="Show"><button type="button" data-tier="" aria-pressed="true">All <i>${it.length}</i></button>` +
+      Object.keys(TIER).map((k) => `<button type="button" data-tier="${k}" aria-pressed="false">${TIER[k][0]} <i>${it.filter((x) => x[3] === k).length}</i></button>`).join("") + `</div>` +
+      `<ul class="wall">` + it.map(([f, n, t, tier, g]) => `<li class="card ${tier}" data-tier="${tier}"><img src="img/badges/${f}.webp" alt="" width="84" height="84" loading="lazy"><h3>${esc(n)}</h3><p>${esc(t)}</p><small>${TIER[tier][0]}, ${TIER[tier][1]} points</small></li>`).join("") + `</ul></div></section>`;
   }
 
-  const milestones = p.milestones
-    ? `<h2 style="font-size:1.3rem;margin-top:30px">Milestones</h2><ul class="checks" style="margin-top:12px">` +
-      p.milestones.map((m) => `<li class="${m.done ? "done" : ""}">${UI.esc(m.name)}</li>`).join("") + `</ul>`
-    : "";
+  /* ---------- the page ---------- */
+  const im = p.images, big = im.after;
+  const [w, h] = (im.aspect || "16 / 9").split("/").map(Number);
+  const pic = im.before
+    ? UI.slider(im.after, im.before, im.labels, p.title, `${w} / ${h}`, im.sizes) + (im.sizes || im.labels ? `<p class="small vs">${im.sizes ? `${im.labels[0]}: ${im.sizes[0]}. ${im.labels[1]}: ${im.sizes[1]}.` : "This one compares the two screen shapes."}</p>` : "") + `<button class="btn enl" type="button" id="enl">Expand</button>`
+    : big ? `<div class="glass"><img src="${big}" alt="${esc(p.title)}" width="${w}" height="${h}"></div>` : `<img class="stick" src="img/ui/s_packs_big.webp" alt="">`;
+  const kind = p.wall ? "" : isPack ? UI.KIND.pack : UI.KIND.app;
+  const world = p.wall ? "gold" : isPack ? "packs-w" : "rose";
+  const shots = (im.gallery || []).length ? `<section class="shotsec"><div class="wrap"><h2>Pictures</h2><div class="shots">${im.gallery.map((s) => `<a href="${s}" data-big><img src="${s}" alt="${esc(p.title)}, picture from the game" loading="lazy"></a>`).join("")}</div></div></section>` : "";
+  const own = window.LUMA_GAMES && LUMA_GAMES.has(id);   // this game has a page in its own style
+  const others = isPack ? projects.filter((q) => q.category === p.category && q !== p) : [];
+  const from = projects.filter((q) => q.category === p.category).indexOf(p);
+  const more = others.length ? `<section class="moresec"><div class="wrap"><div class="split"><h2>More packs</h2><a class="btn" href="shop.html#packs">See all packs</a></div><div class="grid">${[0, 1, 2, 3].map((n) => others[(from + n) % others.length]).filter((q, n, a) => a.indexOf(q) === n).map(UI.packCard).join("")}</div></div></section>` : "";
 
-  const gallery = p.images.gallery && p.images.gallery.length
-    ? `<section class="block" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>Screenshots</h2></div>` +
-      `<div class="gallery${p.images.gallery.length === 1 ? " solo" : ""}">${p.images.gallery.map((src) => `<a href="${src}"><img src="${src}" alt="${UI.esc(p.title)} screenshot" loading="lazy"></a>`).join("")}</div></div></section>`
-    : "";
+  const aside = get || isPack ? `<aside class="${own ? "gw" : "card"} pside" id="get" aria-label="Download"><div class="phd">${p.images.icon ? `<img src="${p.images.icon}" alt="" width="64" height="64">` : ""}<h2>${isPack ? "The pack" : "Get it"}</h2></div>` + (isPack ? `<dl class="dl"><dt>Version</dt><dd>${esc(p.version.replace("v", ""))}</dd><dt>System</dt><dd>${isDs ? "DS" : "3DS"}</dd><dt>Size</dt><dd>${p.pack.size}</dd></dl>` : "") + get +
+      `<div class="fine"><p class="small">${isDs ? "Works in Luma Core." : isPack ? "Works in Luma Core, and in Azahar, a 3DS emulator for PC and Android. It does nothing on a real 3DS." : esc(p.note)}</p>` + (site.disclaimers[p.category] ? `<p class="small">${esc(site.disclaimers[p.category])}</p>` : "") + `</div></aside>` : "";
+  page.innerHTML = own ? LUMA_GAMES.build(p, { aside, versions, rest, inner, more }) :
+    `<div class="world ${world} pj"><div class="wrap${w / h > 1.05 || !big ? "" : " tall"}"><div class="pt"><a class="back" href="${isPack ? "shop.html#packs" : "features.html"}">‹ ${isPack ? "All packs" : "All features"}</a>` +
+    `${kind}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.tagline.join(" "))}</p>` +
+    (p.stats ? `<dl class="nums">${p.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") +
+    `${get || isPack ? `<p class="jump"><a class="btn go" href="#get">${p.links.download || (isPack && (site.downloadsOpen || p.pack.open)) ? "Download" : "How to get it"}</a></p>` : ""}</div><div class="pp">${pic}</div></div></div>` +
+    `<div class="wrap pbody${p.wall ? " wallp" : ""}"><div class="ptext">` +
+    (p.notice ? `<p class="card note"><b>This is a beta.</b> ${esc(p.notice.replace(/^This is a beta\. /, ""))}</p>` : "") +
+    `<p class="lead first">${esc(p.description)}</p><ul class="ticks">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` + films + news + story + guide + `</div>` +
+    aside +
+    `</div>` + wall + shots + more + `<div class="endgap"></div>`;
 
-  /* Top of the page: text on the left, picture on the right. Very wide
-     pictures (app screens spanning both displays) go underneath instead. */
-  const ratio = aw / ah;
-  const wide = ratio > 1.9;
-  const backdrop = p.images.art || p.images.after;
-  const statTiles = p.stats
-    ? `<div class="stat-tiles">${p.stats.map(([k, v]) => `<div><b${p.github && v === p.version ? ` data-ver="${p.id}"` : ""}>${UI.esc(v)}</b><span>${UI.esc(k)}</span></div>`).join("")}</div>`
-    : "";
-  const worksWith = isPack ? ["Azahar", "Citra-based emulators", "Luma Core"] : isDs ? ["Luma Core only"] : [];
-  const compat = worksWith.length
-    ? `<p class="compat"><span class="compat-label">Works with</span>${worksWith.map((w) => `<span>${w}</span>`).join("")}</p>`
-    : "";
-  const visual =
-    `<div class="p-pic"><div class="p-visual" style="--r:${ratio.toFixed(3)};aspect-ratio:${aw} / ${ah}">${UI.visual(p)}</div>` +
-    (hasSlider ? `<button class="enlarge" type="button">Enlarge <span aria-hidden="true">⤢</span></button>` +
-      `<p class="hint">Drag the slider to compare ${UI.esc(labels[0])} with ${UI.esc(labels[1])}.</p>` : "") + `</div>`;
-
-  page.innerHTML =
-    `<section class="p-hero" style="--c1:${p.colors[0]};--c2:${p.colors[1]}">` +
-    (backdrop ? `<img class="p-backdrop" src="${backdrop}" alt=""${p.images.art && p.images.artFilter ? ` style="filter:blur(34px) brightness(0.5) ${p.images.artFilter}"` : ""}>` : "") +
-    `<div class="wrap">` +
-    `<div class="p-top"><a class="back" href="index.html#${isPack ? "packs" : isDs ? "ds" : "apps"}"><span aria-hidden="true">←</span> ${isPack ? "All 3DS packs" : isDs ? "All DS games" : "All Luma apps"}</a>` +
-    (sameKind.length > 1
-      ? `<nav class="flip" aria-label="${isPack ? "3DS packs" : isDs ? "DS games" : "Luma apps"}">` +
-        `<a href="project.html?id=${prevP.id}" rel="prev" title="${UI.esc(prevP.title)}" aria-label="Previous: ${UI.esc(prevP.title)}">‹</a>` +
-        `<span class="flip-dots" aria-hidden="true">${sameKind.map((q) => `<a href="project.html?id=${q.id}" tabindex="-1" title="${UI.esc(q.title)}"${q === p ? ' class="on"' : ""}></a>`).join("")}</span>` +
-        `<span class="flip-n"><b>${String(at + 1).padStart(2, "0")}</b> / ${String(sameKind.length).padStart(2, "0")}</span>` +
-        `<a href="project.html?id=${nextP.id}" rel="next" title="${UI.esc(nextP.title)}" aria-label="Next: ${UI.esc(nextP.title)}">›</a></nav>`
-      : "") + `</div>` +
-    `<div class="p-top${wide ? " stack" : ""}">` +
-    `<div class="p-head">` +
-    (p.images.logo ? `<img class="p-logo" src="${p.images.logo}" alt="">`
-      : p.images.icon ? `<img class="p-logo icon" src="${p.images.icon}" alt="">` : "") +
-    `<span class="block-tags">${UI.chip(p)}${UI.forged(p)}</span><p class="eyebrow">${UI.esc(p.platform)}</p>` +
-    `<h1>${UI.esc(p.title)}</h1><p class="tagline">${p.tagline.map((t) => `<span>${UI.esc(t)}</span>`).join(" ")}</p>` +
-    statTiles + compat + `</div>` + visual +
-    `</div></div></section>` +
-
-    `<section class="block"><div class="wrap p-body"><div>` +
-    (p.notice ? `<p class="notice"><b>${UI.esc(UI.statusText(p).split(" · ")[0])}</b>${UI.esc(p.notice)}</p>` : "") +
-    `<p class="lead">${UI.esc(p.description)}</p>` +
-    `<ul class="features">${p.features.map((f) => `<li>${UI.esc(f)}</li>`).join("")}</ul>` +
-    milestones + clips + videos + sections + guide +
-    `</div><aside class="side">` +
-    (p.progress == null
-      ? `<div><p class="eyebrow">Status</p><p class="pct" style="font-size:1.5rem">${UI.statusHTML(p)}</p></div>`
-      : `<div><p class="eyebrow">Progress</p><p class="pct">${p.progress}%</p></div>`) +
-    UI.meter(p) +
-    (p.note ? `<p class="muted" style="font-size:.92rem">${UI.esc(p.note)}</p>` : "") +
-    download + source +
-    (site.disclaimers[p.category] ? `<p class="disclaimer">${UI.esc(site.disclaimers[p.category])}</p>` : "") +
-    `</aside></div></section>` +
-
-    gallery + wall +
-
-    `<section class="block" style="padding-top:0"><div class="wrap"><div class="section-head"><p class="eyebrow">Keep exploring</p><h2>${isPack ? "More 3DS texture packs" : isDs ? "More optimized games" : "More from Luma Core"}</h2></div>` +
-    (p.category === "app"
-      ? `<nav class="dock" aria-label="Luma apps">` + sameKind.filter((q) => q.images.icon).map((q) =>
-          `<a href="project.html?id=${q.id}" style="--c1:${q.colors[0]}"${q === p ? ` aria-current="page"` : ""}><img src="${q.images.icon}" alt=""><span>${UI.esc(q.title.replace(" English Patch", ""))}</span></a>`).join("") + `</nav>`
-      : "") +
-    `<div class="pager three">` +
-    related.map((q) =>
-      `<a class="pg" href="project.html?id=${q.id}" style="--c1:${q.colors[0]};--c2:${q.colors[1]}">` +
-      `<img src="${q.images.art || UI.shot(q)}" alt="" loading="lazy"${q.images.artFilter ? ` style="filter:${q.images.artFilter}"` : ""}>` +
-      `<span class="pg-label">${UI.esc(UI.statusText(q))}</span><b>${UI.esc(q.title)}</b>` +
-      `<span class="pg-sub">${UI.esc(q.platform)}</span></a>`).join("") +
-    `</div></div></section>`;
-
-  /* When GitHub answers with the latest release, point the buttons at its files. */
-  document.addEventListener("luma-release", (e) => {
-    if (e.detail.id !== p.id) return;
-    const r = e.detail.release;
-    const main = page.querySelector(".side .btn.primary");
-    if (!main) return;
-    main.href = r.url;
-    const kinds = [[/android.*\.apk$/i, "Android app"], [/linux/i, "Linux, Steam Deck, macOS"], [/patch_v[\d.]+\.zip$/i, "Windows"]];
-    const files = kinds.map(([re, label]) => { const a = r.assets.find((x) => re.test(x.name)); return a ? [label, a] : null; }).filter(Boolean);
-    const when = r.date ? new Date(r.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "";
-    main.insertAdjacentHTML("afterend",
-      `<div class="rel"><p class="rel-head">Latest release ${UI.esc(r.tag)}${when ? " · " + when : ""}</p>` +
-      files.map(([label, a]) => `<a class="rel-file" href="${a.url}"><span>${label}</span><small>${(a.size / 1e6).toFixed(1)} MB</small></a>`).join("") + `</div>`);
-  });
-
-  /* Tier buttons above the achievements. */
+  /* Enlarge the comparison, play YouTube, pick a tier. */
   page.addEventListener("click", (e) => {
-    const seg = e.target.closest("[data-go-tier]");
-    if (seg) { const tab = page.querySelector(`.tier-tabs button[data-tier="${seg.dataset.goTier}"]`); if (tab) tab.click(); return; }
-    const b = e.target.closest(".tier-tabs button");
-    if (!b) return;
-    page.querySelectorAll(".tier-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    page.querySelectorAll(".badge-card").forEach((c) => (c.hidden = b.dataset.tier !== "all" && c.dataset.tier !== b.dataset.tier));
-  });
-
-  /* Open the comparison large, with the slider still working. */
-  page.addEventListener("click", (e) => {
-    if (!e.target.closest(".enlarge")) return;
-    const box = document.createElement("div");
-    box.className = "lightbox cmp";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "Comparison");
-    box.innerHTML = `<div class="cmp-frame" style="--r:${ratio.toFixed(3)};aspect-ratio:${aw} / ${ah}">${UI.visual(p)}</div>` +
-      `<button type="button" aria-label="Close">×</button>`;
-    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
-    const onKey = (ev) => { if (ev.key === "Escape") close(); };
-    box.addEventListener("click", (ev) => { if (ev.target === box || ev.target.closest("button")) close(); });
-    document.addEventListener("keydown", onKey);
-    document.body.appendChild(box);
-    box.querySelector("input").focus();
-  });
-
-  page.addEventListener("click", (e) => {
-    const b = e.target.closest(".yt");
-    if (!b) return;
-    const frame = document.createElement("iframe");
-    frame.className = "yt-frame";
-    frame.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
-    frame.title = b.querySelector(".yt-title").textContent;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    b.replaceWith(frame);
-  });
-  /* ---------- live download count, read from the project's GitHub releases ---------- */
-  (function () {
-    if (!p.github) return;
-    const key = "luma-downloads:" + p.github;
-    function load() {
-      try {
-        const hit = JSON.parse(sessionStorage.getItem(key) || "null");
-        if (hit && Date.now() - hit.at < 3600000) return Promise.resolve(hit.d);
-      } catch (e) {}
-      const all = [];
-      const fetchPage = (n) => fetch(`https://api.github.com/repos/${p.github}/releases?per_page=100&page=${n}`, { headers: { Accept: "application/vnd.github+json" } })
-        .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
-        .then((list) => { all.push(...list); return list.length === 100 && n < 10 ? fetchPage(n + 1) : all; });
-      return fetchPage(1).then((list) => {
-        const d = { releases: list.length, total: 0, win: 0, android: 0, linux: 0 };
-        list.forEach((r) => (r.assets || []).forEach((a) => {
-          d.total += a.download_count;
-          if (/android/i.test(a.name)) d.android += a.download_count;
-          else if (/linux/i.test(a.name)) d.linux += a.download_count;
-          else if (/English_Patch_v/i.test(a.name)) d.win += a.download_count;
-        }));
-        try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), d })); } catch (e) {}
-        return d;
-      });
+    if (e.target.closest("#enl")) return UI.show(`<div class="fit" style="--r:${w / h}">${UI.slider(im.after, im.before, im.labels, p.title, `${w} / ${h}`, im.sizes)}</div>`, p.title);
+    const y = e.target.closest(".yt");
+    if (y) {
+      const f = document.createElement("iframe");
+      f.className = "yt"; f.src = `https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0`; f.title = $("b", y).textContent;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      return y.replaceWith(f);
     }
-    load().then((d) => {
-      const tiles = page.querySelector(".stat-tiles");
-      if (!tiles || !d.total) return;
-      const n = (v) => v.toLocaleString("en-US");
-      tiles.insertAdjacentHTML("beforeend", `<div class="dl-tile"><b>${n(d.total)}</b><span>Downloads</span></div>`);
-      const parts = [["Windows patch", d.win], ["Android patcher", d.android], ["Linux patch", d.linux]].filter((x) => x[1]);
-      tiles.insertAdjacentHTML("afterend",
-        `<p class="dl-count"><span class="live-dot" aria-hidden="true"></span>Live from GitHub: ${n(d.total)} downloads across ${d.releases} releases` +
-        (parts.length ? ` (${parts.map(([k, v]) => `${k} ${n(v)}`).join(", ")})` : "") +
-        `. Every file fetched counts once, so someone who updates through several versions is counted each time.</p>`);
-    }).catch(() => {});
-  })();
+    const t = e.target.closest("[data-tier]");
+    if (t && t.tagName === "BUTTON") {
+      $$(".filters button", page).forEach((b) => b.setAttribute("aria-pressed", b === t));
+      $$(".wall li", page).forEach((c) => (c.hidden = !!t.dataset.tier && c.dataset.tier !== t.dataset.tier));
+    }
+  });
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 })();

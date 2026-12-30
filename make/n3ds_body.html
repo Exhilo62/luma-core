@@ -1,0 +1,107 @@
+
+<section class="syp ink" id="games" data-panes style="--a:#E2476C;--z:#9C2145">
+  <div class="sypg flip">
+    <div class="hh dsh" style="--a:166/182"><img loading="lazy" src="img/ui/hh_duo.svg?v=4" alt="">
+      <div class="p rp" style="--x:13.313%;--y:5.467%;--w:73.373%;--h:37.637%"><img class="pane" data-p="land" src="img/real/sm3dl_t.webp" alt="Super Mario 3D Land on the top screen" loading="lazy"><img class="pane" data-p="kart" hidden src="img/real/mk7_t.webp" alt="Mario Kart 7 on the top screen" loading="lazy"><img class="pane" data-p="quest" hidden src="img/real/dqxi_t.webp" alt="Dragon Quest XI on the top screen" loading="lazy"></div>
+      <div class="p rp" style="--x:22.47%;--y:55.604%;--w:55.06%;--h:37.692%"><img class="pane" data-p="land" src="img/real/sm3dl_b.webp" alt="Its level map on the bottom screen" loading="lazy"><img class="pane" data-p="kart" hidden src="img/real/mk7_b.webp" alt="The race from above on the bottom screen" loading="lazy"><img class="pane" data-p="quest" hidden src="img/real/dqxi_b.webp" alt="The map on the bottom screen" loading="lazy"></div>
+    </div>
+    <div>
+      <h2>See both 3DS screens at full size</h2>
+      <p class="line">On a handheld with two screens, each 3DS screen gets its own. Pick a game:</p>
+      <div class="pt3 fits3" role="group" aria-label="Pick a game"><button type="button" aria-pressed="true" data-t="land">Super Mario 3D Land</button><button type="button" aria-pressed="false" data-t="kart">Mario Kart 7</button><button type="button" aria-pressed="false" data-t="quest">Dragon Quest XI</button></div>
+      <p class="pane say" data-p="land">Super Mario 3D Land, with its level map below.</p>
+      <p class="pane say" data-p="kart" hidden>Mario Kart 7, with places, items and the road ahead below.</p>
+      <p class="pane say" data-p="quest" hidden>Dragon Quest XI in English, with the area map below.</p>
+      <p class="tiny">Real pictures from a Retroid Pocket Duo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="syp paper" id="core" data-live>
+  <div class="sypg">
+    <div class="stack" aria-label="What the 3DS core is made of, from the top down">
+      <div class="slab" style="--c:#0A7D5B;--i:3"><b>Luma Core</b><i>by us</i><span>Our part: it keeps both screens in step, picks settings that fit your handheld, and adds our own fixes</span></div>
+      <div class="slab" style="--c:#C2570A;--i:2"><b><a href="https://github.com/ievy3/Peel-3DS">Peel 3DS</a></b><i>by ievy3</i><span>Makes the picture sharper when it’s enlarged, and games stop less often to prepare their graphics</span></div>
+      <div class="slab" style="--c:#6A48D7;--i:1"><b><a href="https://github.com/rfandango/azahar-rf">azahar-rf</a></b><i>by rfandango</i><span>Gives the graphics chip much less work, keeps the sound steady, and adds mods for some games</span></div>
+      <div class="slab" style="--c:#C62F55;--i:0"><b><a href="https://github.com/azahar-emu/azahar">Azahar</a></b><i>by the Azahar team, on Citra</i><span>The foundation: the emulator that acts like a 3DS, so your games can run at all</span></div>
+    </div>
+    <div>
+      <h2>Built on Azahar, and made faster</h2>
+      <p class="line">Azahar is a well-known 3DS emulator. We start from it, add the best work of others with their names, and then our own.</p>
+      <ol class="how">
+        <li><b>Pick the best pieces</b>Each one goes in by itself, with its maker's name on it.</li>
+        <li><b>Test them on a real handheld</b>The same seven games, before and after, checked for speed and wrong pictures.</li>
+        <li><b>Keep what helps</b>If a change makes no game better, we leave it off. So you only get what we saw working.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="syp paper" id="results">
+  <div class="sypg wide">
+    <div>
+      <h2>Games are easier to run</h2>
+      <p class="line">How hard the graphics chip works while a game runs. Lower is better.</p>
+      <p>We ran four games for 30 seconds each on an AYN Thor. Before: Azahar as released. After: with four improvements by rfandango. All four ran at full speed both times. What’s left over can go to a sharper picture, and it helps weaker handhelds keep up.</p>
+      <p class="tiny">Measured on December 8, 2026, with Vulkan. Azahar 2127, without and with the first four pieces from azahar-rf.</p>
+    </div>
+    <figure class="chart">
+      <figcaption><span><i class="k0"></i>Before</span><span><i class="k1"></i>After</span></figcaption>
+      <!--CHART-->
+    </figure>
+  </div>
+</section>
+
+<section class="syp ink" id="mods" style="--a:#D96100;--z:#A24206" data-live>
+  <div class="sypg">
+    <div>
+      <img class="stk" src="img/ui/s_mod.webp" alt="" width="112" height="112" loading="lazy">
+      <h2>Turn on mods with one press</h2>
+      <p class="line">Make a game smoother, move the camera freely, or add a jump button. You choose for each game.</p>
+      <ul class="tick"><li>Frame rate mods for 18 games, up to 120 frames a second, by <a href="https://github.com/rfandango/azahar-rf">rfandango</a></li><li>Free camera for The Legend of Zelda: Ocarina of Time 3D and six Pokémon games</li><li>Modern controls and a jump button for The Legend of Zelda: Ocarina of Time 3D, by Luma Core</li><li>Your own mods work, too. <a href="guide.html#your-own-mods">The guide</a> shows where they go</li></ul>
+      <p class="path">Press <kbd data-key="X"><span class="vh">X</span></kbd> on a game <i>›</i> Game settings <i>›</i> Mods</p>
+      <p class="tiny">Each mod is made for certain versions of a game. Luma Core shows only the ones that fit yours.</p>
+    </div>
+    <figure class="modp"><img src="img/real/mods.webp" alt="The Mods page for Mario Kart 7, with 120 FPS to pick" width="992" height="382" loading="lazy"><figcaption><b>30 → 120</b>The Legend of Zelda: Ocarina of Time 3D on an AYN Thor. Its top screen refreshes 120 times a second.</figcaption></figure>
+  </div>
+  <details class="fits"><summary>See all the games, and what their mods do</summary><div><!--GAMES--></div></details>
+</section>
+
+<section class="syp ink" id="packs" style="--a:#7A55EA;--z:#4B28B4">
+  <div class="sypg flip">
+    <div><div class="ba full" style="aspect-ratio:5/3"><img src="img/games/alliance-after.webp" alt="The Alliance Alive with the pack" loading="lazy"><img class="old px" src="img/games/alliance-before.webp" alt="The Alliance Alive as on the 3DS" loading="lazy"><span class="knob" aria-hidden="true">‹ ›</span><span class="tag l">Original</span><span class="tag r">With the pack</span><input type="range" min="0" max="100" value="46" aria-label="The Alliance Alive: compare the original with the pack"></div><p class="tiny">The Alliance Alive. Original: the 3DS’s own 400 x 240 picture. With the pack: 1200 x 720.</p></div>
+    <div>
+      <img class="stk" src="img/ui/s_packs_big.webp" alt="" width="112" height="112" loading="lazy">
+      <h2>Make 3DS games look sharp</h2>
+      <p class="line">A texture pack swaps the game’s pictures and letters for sharper ones.</p>
+      <ul class="tick"><li>Our own packs, plus packs by other creators, with their names on them</li><li>The Luma Shop finds the packs for the games you own</li><li>Our packs also work in Azahar, a 3DS emulator for PC and Android</li></ul>
+      <p class="cta"><a class="btn" href="shop.html#packs"><img loading="lazy" src="img/ui/s_packs.webp" alt="" width="44" height="44">See all packs</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="syp paper" id="azahar" data-live>
+  <div class="sypg">
+    <div>
+      <h2>Do you already use Azahar? Bring everything</h2>
+      <p class="line">Luma Core copies your files over, so you don’t have to start again.</p>
+      <ul class="tick"><li>Texture packs, mods and cheat codes use the same files and folder names</li><li><b>Import from Azahar</b> copies your packs, mods, cheats and saves</li><li>Every file is checked, and Azahar's own copies stay where they are</li></ul>
+      <p class="path">Home <i>›</i> LumaCore folder <i>›</i> System Settings <i>›</i> 3DS <i>›</i> Import from Azahar</p>
+    </div>
+    <div class="flow mv" aria-hidden="true">
+      <span class="st"><svg viewBox="0 0 64 64"><path fill="#E9496E" d="M6 16a6 6 0 0 1 6-6h12l7 7h21a6 6 0 0 1 6 6v25a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path fill="#FF8FA9" d="M6 26h52v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/></svg><b>Azahar</b></span>
+      <i class="ln"><em></em><em></em><em></em></i>
+      <span class="bits"><b>Packs</b><b>Mods</b><b>Cheats</b><b>Saves</b></span>
+      <i class="ln"><em></em><em></em><em></em></i>
+      <span class="st"><svg viewBox="0 0 64 64"><path fill="#0FA377" d="M6 16a6 6 0 0 1 6-6h12l7 7h21a6 6 0 0 1 6 6v25a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path fill="#5FDDB3" d="M6 26h52v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m23 40 7 7 12-13"/></svg><b>Luma Core</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="apcs six"><!--CARDS--></div>
+
+<dl class="swf sypf">
+  <div><dt>What you bring</dt><dd>Copies of the games you own, saved as files. Luma Core comes with no games.</dd></div>
+  <div><dt>System files</dt><dd>Files copied from your own 3DS. Games run without them. They add the 3DS’s own Mii Maker, StreetPass and system apps.</dd></div>
+  <div><dt>Read more</dt><dd><a href="guide.html#3ds-system-files">3DS in the guide</a> explains the system files and settings step by step.</dd></div>
+  <div><dt>Who made what</dt><dd><a href="credits.html">Credits and thanks</a> names everybody whose work is in Luma Core.</dd></div>
+</dl>

@@ -1,0 +1,90 @@
+      <h2 id="where">Where do you play?</h2>
+      <p>Pick one, and go straight to its steps.</p>
+      <ul class="pk4">
+        <li><a href="#luma-core"><img src="img/ui/k_lumacore.webp" alt="" width="56" height="56"><b>3DS games in Luma Core</b><span>You choose the downloaded zip file on your handheld, and Luma Core does the rest.</span></a></li>
+        <li><a href="#ds"><img src="img/ui/f_ds.webp" alt="" width="56" height="56"><b>DS games in Luma Core</b><span>DS packs are made for our own DS player, so Luma Core is the only place they work.</span></a></li>
+        <li><a href="#azahar-pc"><img src="img/ui/f_3ds.webp" alt="" width="56" height="56"><b>3DS games in Azahar on a PC</b><span>You unzip the pack into Azahar’s folder and turn on one setting.</span></a></li>
+        <li><a href="#azahar-android"><img src="img/ui/f_3ds.webp" alt="" width="56" height="56"><b>3DS games in Azahar on Android</b><span>You copy the unzipped pack into Azahar’s folder on your device and turn on one setting.</span></a></li>
+      </ul>
+
+      <h2 id="downloads">Downloads</h2>
+      <p>Each download is one zip file. Inside is one folder with the pack's pictures. Its name is the game's ID: a code that names your version of the game. You find it in the table.</p>
+      <div class="table-wrap"><table id="dlTable">
+        <thead><tr><th>Pack</th><th>System</th><th>Game ID</th><th>Size</th><th>Download</th></tr></thead>
+        <tbody id="dlRows"></tbody>
+      </table></div>
+      <p class="small" id="dlNote"></p>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li><strong>You need your own copy of the game.</strong> A pack only changes how the game looks; it contains no game.</li>
+        <li><strong>Packs are for emulators.</strong> They do nothing on a real 3DS or DS.</li>
+        <li><strong>Leave room to unzip.</strong> Keep about twice the pack's size free: once for the zip, once for the unzipped files. You can delete the zip afterwards.</li>
+        <li><strong>Don't rename anything.</strong> The emulator finds each texture by its file name, and each pack's <code>pack.json</code> belongs to that pack.</li>
+        <li><strong>Big packs need a fast device with enough memory.</strong> If a game stutters or closes with a pack installed, remove the pack.</li>
+      </ul>
+
+      <h2 id="azahar-pc">3DS packs: Azahar on PC</h2>
+      <ol>
+        <li>In Azahar's game list, right-click the game and choose <em>Open Custom Texture Location</em>. A folder opens whose name is the game's ID, inside <code>load/textures</code>.</li>
+        <li>Go up one level, to the <code>textures</code> folder.</li>
+        <li>Unzip the pack there. You should end up with <code>load/textures/&lt;game ID&gt;/</code> containing <code>pack.json</code> and thousands of <code>.png</code> files. If the game's folder already existed and is empty, let the unzip merge into it.</li>
+        <li>In Azahar, open <em>Emulation &gt; Configure &gt; Graphics &gt; Utility</em> and tick <em>Use custom textures</em>. <em>Preload</em> is optional. It loads all pictures at the start: the game then runs more smoothly, but it starts more slowly and needs more memory.</li>
+        <li>Start the game.</li>
+      </ol>
+
+      <h2 id="azahar-android">3DS packs: Azahar on Android</h2>
+      <ol>
+        <li>Unzip the pack with a file manager. You get one folder named after the game's ID.</li>
+        <li>Move that folder into Azahar's <code>load/textures</code> folder, so the path ends in <code>load/textures/&lt;game ID&gt;/</code>.</li>
+        <li>In Azahar's settings, open <em>Graphics</em> and turn on <em>Use custom textures</em>.</li>
+        <li>Start the game.</li>
+      </ol>
+
+      <h2 id="luma-core">3DS packs: Luma Core by hand</h2>
+      <p>Luma Core keeps its packs in its own app storage, and looks there first. The easiest way to add a pack is from inside Luma Core.</p>
+      <ol>
+        <li>Download the pack's .zip to your device. You don't need to unzip it.</li>
+        <li>In Luma Core, highlight the game on Home and open its <em>Texture pack</em> button, then pick the .zip. Luma Core unpacks it into the right folder.</li>
+        <li>Make sure texture packs are switched on: it is one of the steps of the first-time setup, and you can run the setup again from <em>System Settings › General › Game folders</em>.</li>
+        <li>Start the game. To play without the pack, highlight the game, press X, choose <em>Texture pack</em> and turn it off.</li>
+      </ol>
+      <p>You can also copy the folder yourself. This way needs a computer, because Android's Files app can't open the place: <code>Android/data/com.prismds.android/files/textures/&lt;game ID&gt;/</code>. If you uninstall Luma Core, its packs are removed, too.</p>
+      <p>Luma Core checks a hand-installed pack's files, and treats a copy that matches as one of ours. Don't mix files from another pack into the same folder.</p>
+
+      <h2 id="ds">DS packs</h2>
+      <p>The DS packs are made for Luma Core's DS player. They don't work in other DS emulators.</p>
+      <ol>
+        <li>Unzip the pack. You get one folder named after the game's code: <code>IPKE</code> for Pokémon HeartGold, <code>IPGE</code> for Pokémon SoulSilver, <code>CPUE</code> for Pokémon Platinum, <code>IRBO</code> for Pokémon Black, <code>IRAO</code> for Pokémon White, <code>AMCE</code> for Mario Kart DS.</li>
+        <li>In Luma Core, highlight the game on Home, open its <em>Texture pack</em> button and pick the .zip. (From a computer, the folder goes in <code>Android/data/com.prismds.android/files/textures/</code>, so the path ends in <code>textures/IPKE/</code> or <code>textures/AMCE/</code>.)</li>
+        <li>Highlight the game in Luma Core, press X and choose <em>Luma Optimized</em>. One switch sets the game up for your handheld, and each part has a switch of its own.</li>
+        <li>The game's texture pack can also be switched on or off on its own in its <em>Game settings</em>.</li>
+      </ol>
+
+      <h2 id="dqxi">Dragon Quest XI pack</h2>
+      <ul>
+        <li>This pack was made from the <a href="dqxi.html">English-patched game</a>, so install it on a patched copy. It installs like any other 3DS pack above.</li>
+        <li>It is made mainly for the game's 3D mode; version 4 brings the 2D mode closer to it. It is a work in progress.</li>
+        <li>The small <em>title screen add-on</em> in the downloads table holds the title screens for each patch version. Unzip it into the same place as the main pack and let it merge.</li>
+        <li>When the pack is active, the title screen shows an "HD texture pack" line above the English patch version.</li>
+      </ul>
+
+      <h2 id="verify">Check your download</h2>
+      <p>These are large files. Every file has a long code, called a checksum, that tells you whether it arrived whole. Work out your file's code, and compare it with the one on the pack's page, under <em>Check that your download is complete</em>.</p>
+      <ul>
+        <li><strong>Windows:</strong> open a terminal in the download folder and run <code>certutil -hashfile the-file.zip SHA256</code></li>
+        <li><strong>macOS or Linux:</strong> run <code>shasum -a 256 the-file.zip</code></li>
+      </ul>
+      <p>If the result doesn't match, download the file again.</p>
+
+      <h2 id="remove">Removing a pack</h2>
+      <p>In Luma Core, uninstall it from the Luma Shop, or use the game's <em>Texture pack</em> button on Home. In Azahar, delete the game's folder from <code>load/textures</code>. Your game and saves are not touched. To keep the files but stop using them, switch <em>Use custom textures</em> off in Azahar, or turn the game's <em>Luma Optimized</em> off in Luma Core.</p>
+
+      <h2 id="trouble">If it doesn't work</h2>
+      <ul>
+        <li><strong>Nothing looks different.</strong> Check that the folder is named exactly after the game's ID and that <code>pack.json</code> sits directly inside it, not one folder deeper. A common slip is ending up with <code>&lt;game ID&gt;/&lt;game ID&gt;/</code>.</li>
+        <li><strong>Still no change?</strong> Check that <em>Use custom textures</em> is on in Azahar, or that the game's <em>Texture pack</em> switch is on in Luma Core (<em>Luma Optimized</em> for a DS game).</li>
+        <li><strong>A different region of the game.</strong> A 3DS pack is tied to the game ID in the table. Another region's release has a different ID and won't pick the pack up.</li>
+        <li><strong>The game stutters or closes.</strong> The device is short on memory for that pack. Turn off <em>Preload</em> in Azahar, or remove the pack.</li>
+      </ul>
+      <p class="small" id="packDisclaimer"></p>

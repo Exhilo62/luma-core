@@ -1,195 +1,131 @@
 /*
-  LUMA CORE — site content
-  ------------------------
-  Everything the site shows comes from this file. To add a project, copy one
-  of the entries below and change it. No other file needs editing.
+  LUMA CORE: what the website shows
+  ---------------------------------
+  Packs, news, videos and the project pages all come from this file. The words of the
+  home and features pages, the menu and the footer are in make/pages.py.
 
-  Fields
-    id          unique slug, used in the URL: project.html?id=<id>
-    category    "texture" (4K texture packs), "ds" (optimized DS games) or "app"
+  A project
+    id          used in the address: project.html?id=<id>. Never change one that is online.
+    category    "texture" (3DS packs), "ds" (DS packs) or "app" (everything else)
     title       display name
     platform    small line above the title
     tagline     two short lines
     status      "released" | "beta" | "complete" | "dev" | "planned"
     version     e.g. "v1" (optional)
-    progress    0-100, or null to show no progress bar
-    note        one line shown under the progress bar
-    notice      optional call-out shown at the top of the project page
-    description paragraph for the project page
-    features    bullet list for the project page
-    wall        optional grid of small pictures: { title, text, images: [...] }
-    videos      optional YouTube videos: [["videoId", "Title"], ...]
-    sections    optional extra sections: { h: heading, p: text, list: [..], chips: [..] }
-    guide       optional links into the guide: [["Label", "section-anchor"], ...]
-    stats       optional facts for the side panel: [["Files", "5,937"], ...]
-    colors      two colours used for the glow and for placeholder art
-    images      paths to images. Leave a value as "" to use a placeholder.
-                  icon    square thumbnail
-                  art     background for the big block on the home page
-                  artPos  which part of the art to keep in view, e.g. "70% 35%"
-                  logo    title logo for the block's top-right corner
-                  feature large image on the right of the block (app tile)
-                  featureWide true when the feature is a wide logo, not a square tile
-                  artBlur true to blur the art into a soft colour backdrop
-                  artFilter optional CSS filter to recolour the art, e.g. "hue-rotate(55deg)"
-                  after   main screenshot (for texture packs: the 4x shot)
-                  before  texture packs only: the original shot, same framing
-                          as "after". Leave "" to show "after" with no slider.
-                  labels  the two slider labels, e.g. ["4:3", "Widescreen"]
-                  aspect  shape of the main image, e.g. "5 / 3" or "1 / 1"
-                  gallery extra screenshots
-    pack        the pack's download: { file, size, system, code, sha256, addon }
-    github      optional "owner/repo": the version and downloads then follow the latest GitHub release
-    links       download / source URLs. Leave "" to show "Coming soon".
+    notice      optional box at the top of the page
+    description, features, sections, stats, clips, videos, wall: the page itself
+    images      icon, art (background), logo, after and before (the slider), labels, aspect, gallery;
+                card (the picture on its card) and whole (that picture has the logo in it already);
+                sizes: ["256 x 192", "..."] when before is the console's own picture, unscaled
+    pack        the download: { file, size, system, code, sha256, addon, open }
+    github      optional "owner/repo": version and downloads follow its latest release
+    links       download, source, discord
 */
 window.LUMA = {
   site: {
     name: "Luma Core",
-    tagline: "A dual-screen home for your handheld library.",
-    logo: "img/logo-banner.png",
-    heroStart: "final-fantasy-explorers", // id of the pack the home showcase opens on
-    about:
-      "Luma Core turns a dual-screen handheld into a game console with a 3DS-style Home. Game Boy, Game Boy Color, Game Boy Advance, DS and 3DS games share one shelf, and both screens are used everywhere. It is written for the AYN Thor. Alongside it we build 4K texture packs for 3DS games, delivered through the Luma Shop.",
-    facts: [
-      ["12", "4K texture packs"],
-      ["234,976", "files across all packs"],
-      ["73 GB", "of upscaled textures"],
-      ["43", "Luma achievements to earn"]
-    ],
     /* THE SWITCH FOR PACK DOWNLOADS.
        false: every pack says "Download coming soon" and no download link is on the site.
-       true:  every pack page and the install guide show their download buttons.
+       true:  every pack page and the install page show their download buttons.
        Turn it to true when Luma Core opens for beta testing. Nothing else needs changing.
        A single pack can stay downloadable while this is false: give its "pack" entry  open: true
        (the Dragon Quest XI pack has it). */
     downloadsOpen: false,
+    /* false: no film with real game pictures. make/game_art.py sets it. */
+    gameFilms: true,
+    trailerOff: false,   // true takes the trailer off the pages; make/game_art.py does that
     downloadsNote: "Pack downloads open when Luma Core comes out for beta testing.",
-    /* Where the texture pack downloads live. Change this one line if the storage moves to its own domain. */
+    /* Where the pack downloads live. Change this one line if the storage moves. */
     packHost: "https://pub-8df91139c462411da2e445572576158e.r2.dev",
-    /* "Two screens, one Home": a capture of both screens with numbered points.
-       Each point: [left %, top %, title, text]. Positions are measured on the picture. */
-    anatomy: {
-      img: "guide/img/games-systems.jpg",
-      points: [
-        [50, 17, "What you have highlighted", "The top screen shows the highlighted game's banner, artwork or logo, or the system you are browsing."],
-        [84, 3.5, "Time, battery and Wi-Fi", "Always in view at the top, so you never leave Home to check them."],
-        [50, 55.5, "The Home bar", "A row of icon tabs: Home, Games, Forged, Notifications, Friends and Apps. L and R switch between them."],
-        [40, 80, "Tiles", "Games, folders, badges and Luma apps. A opens one, X opens its menu, and touch works here too."],
-        [50, 96.5, "The Open bar", "Opens whatever is highlighted. When a game is waiting behind Home, it offers Resume."]
-      ]
-    },
-    /* "What each system gets": one card per system. [code, name, colour, link, link text, points].
-       {gbc}, {gba}, {ds} and {packs} are filled in with live counts by app.js. */
-    systems: [
-      ["GB", "Game Boy", "#9bbc0f", "guide.html#games-and-system-folders", "In the guide",
-        ["Its own folder on the shelf", "Save states and fast forward", "RetroAchievements"]],
-      ["GBC", "Game Boy Color", "#b06bff", "#companions", "See the companion",
-        ["{gbc} with a bottom-screen companion", "Save states and fast forward", "RetroAchievements"]],
-      ["GBA", "Game Boy Advance", "#5b6dff", "#companions", "See the companions",
-        ["{gba} with a bottom-screen companion", "Save states and fast forward", "RetroAchievements"]],
-      ["DS", "Nintendo DS", "#39c8ff", "#ds", "See the DS games",
-        ["{ds} tuned for the Thor", "HD textures and widescreen", "RetroAchievements"]],
-      ["3DS", "Nintendo 3DS", "#ff5a5f", "#packs", "See the 3DS packs",
-        ["{packs} at 4K", "Luma Core's own achievement sets", "Luma Pass: StreetPass by file"]]
+    links: {},
+
+    /* VIDEOS. The trailer: with a file here it plays on the home and videos pages (the player is in make/pages.py).
+       A video: [app section on the features page, picture, title, line, light color, dark color, file, poster].
+       While "file" is "", the card says Coming soon. */
+    trailer: { file: "video/luma-trailer.mp4", poster: "video/luma-trailer.webp" },
+    videos: [
+      ["saves", "k_saves", "Luma Saves", "See all your saves in one list, and get an older one back if something goes wrong.", "#6E8BFA", "#3550D8", "", ""],
+      ["dex", "k_dex", "Luma Dex", "See the Pokémon from all your games together, and find out which ones you’re still missing.", "#FF8A50", "#D94A12", "", ""],
+      ["shop", "k_shop", "Luma Shop", "Find sharper pictures, mods and second screens for your games, and install them with one press.", "#D66BF0", "#9420B8", "", ""],
+      ["themes", "k_themes", "Themes and looks", "Give Home a new look: change its colors, pictures, music and sounds, step by step.", "#9B7BFA", "#5B30C8", "", ""],
+      ["screens", "s_comp_big", "Second screens", "See what the bottom screen can show while you play: a map, your party or your items.", "#4FA6EE", "#155FB4", "", ""],
+      ["connect", "k_connect", "Luma Connect", "See which of your friends are playing right now, and write to them without leaving Luma Core.", "#FF9E4A", "#D9600A", "", ""],
+      ["mii", "k_miimaker", "Mii Maker and Lumiibo", "Make a Mii that looks like you, and keep all your amiibo in one neat place.", "#8CCB46", "#4C8A14", "", ""],
+      ["log", "k_lumalog", "Activity Log and Achievements", "See how long you’ve played each game, on which days, and which goals you’ve reached.", "#7C86F2", "#4549C8", "", ""],
+      ["switchmgr", "k_switchmgr", "Switch games", "Two ways to play a Switch game: start it right away, or let your handheld build an Android version.", "#F2666C", "#B8242E", "", ""],
+      ["start", "k_continue", "Getting started", "From the first start to your first game: choose a folder, and Luma Core finds your games.", "#36BE8A", "#0B7F57", "", ""]
     ],
-    /* The showcase's second mode: Luma Core Home as it looks on the Thor.
-       Each picture is a capture of both screens, top screen above bottom screen.
-       [picture, title, tagline line 1, tagline line 2, guide section, colour 1, colour 2] */
-    screens: [
-      ["guide/img/games-systems.jpg", "Every system on one shelf", "Game Boy to 3DS,", "each in its own folder.", "games-and-system-folders", "#6ee7ff", "#2a4fa8"],
-      ["guide/img/forged-tab.jpg", "The Forged tab", "The games we made something for,", "with their banner up top.", "forged-games", "#ffb347", "#8f3d1a"],
-      ["guide/img/quick-resume.jpg", "Quick Resume", "Your last three games,", "ready where you left off.", "quick-resume", "#4fd38a", "#1c6a7a"],
-      ["guide/img/suspend-window.jpg", "Pause behind Home", "Press Home and the game waits", "in a small window.", "playing-games", "#b58cff", "#3d2f73"],
-      ["guide/img/my-home-folder.jpg", "Folders on My Home", "Rest one tile on another", "to make a folder.", "my-home", "#ff8fc7", "#6a3fd1"],
-      ["guide/img/notifications.jpg", "Notifications", "Downloads, achievements and what's new,", "in one list.", "notifications", "#ffd766", "#a8611e"]
-    ],
-    /* The beta call-out on the home page. */
-    beta: {
-      title: "Beta testing is on the way",
-      text: "Luma Core will open for beta testing. When it does, every texture pack becomes downloadable here, alongside the Luma Shop inside the app.",
-      points: ["Luma Core app for the AYN Thor", "All texture pack downloads", "Manual install guide ready"]
-    },
-    /* "Latest updates" on the home page, newest first: [date, title, text, link]
-       An entry whose link is a project with a "github" repo follows that repo's latest release. */
+
+    /* News, newest first: [date, title, text, link, picture, color].
+       Picture: "one.webp" (shown whole), ["top.webp", "bottom.webp"] (both screens), or "" for a small update: those get a plain line under the month. */
     news: [
-      ["Dec 26, 2026", "Dragon Quest XI HD pack, version 4", "2D mode has its grass, stone and leaves back, the world map and battle grounds are redrawn, and the download is more than 1 GB smaller.", "project.html?id=dqxi-texture-pack"],
-      ["Dec 26, 2026", "Repaired DS packs", "HeartGold and SoulSilver v7, Platinum v4 and Mario Kart DS v6: shadows, windows, water and glows have their own colors back.", "project.html?id=pokemon-heartgold"],
-      ["Dec 25, 2026", "DQXI English Patch v0.1.51", "The Draconian Quest plates (No flee, Can't buy, No Armor, Shy) are English again, and the 2D battle Link menu is easy to read. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Dec 21, 2026", "DQXI English Patch v0.1.50", "Crash fix: buying or selling in a shop could crash the game when you moved down to Bag. Please update; your save is fine.", "project.html?id=dqxi-english-patch"],
-      ["Dec 20, 2026", "DQXI English Patch v0.1.49", "The last pictures with Japanese lettering are redrawn: tutorial pictures, the second JACKPOT banner and the opening credits. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Dec 10, 2026", "DQXI English Patch v0.1.48", "Crash fix: 0.1.47 crashed on a real 3DS after the prison break, under Heliodor Castle. Please update if you're on 0.1.47; your save is fine.", "project.html?id=dqxi-english-patch"],
-      ["Nov 23, 2026", "DQXI English Patch v0.1.47", "Map label fixes, a few more small text fixes, and Repair old save now also fixes Vince's old name. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Nov 18, 2026", "Pokémon Platinum: HD pack and full-width boxes", "A new HD texture pack for Platinum covers every town, route and building, with every overworld character redrawn. In widescreen, battle and dialogue boxes now stretch to the full width in Platinum, HeartGold and SoulSilver.", "project.html?id=pokemon-platinum"],
-      ["Nov 17, 2026", "DQXI English Patch v0.1.46", "Layout fixes for the Magic list, the Stats screen, battle skill lists and a map label. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Nov 17, 2026", "HeartGold and SoulSilver v6: all of Johto and Kanto", "The HeartGold and SoulSilver packs now cover the rest of Johto and all of Kanto, plus every overworld character and following Pokémon in normal and shiny colors, redrawn with smooth pixel-art edges. Download them below or update them in the Luma Shop.", "project.html?id=pokemon-heartgold"],
-      ["Nov 17, 2026", "Mario Kart DS: every course in HD", "The Mario Kart DS pack now covers all 32 courses, the 7 battle stages and the mission stages. Rainbow Road, Bowser Castle, Tick-Tock Clock and the rest are HD for the first time. Download it below or update it in the Luma Shop.", "project.html?id=mario-kart-ds"],
-      ["Nov 16, 2026", "Texture pack updates", "Every Pokémon pack is rebuilt with cleaner grass, edges and menu icons, and Dragon Quest XI, Ever Oasis, Final Fantasy Explorers, 7th Dragon III, Street Fighter IV, HeartGold, SoulSilver and Mario Kart DS get fixes too. Installed packs offer an Update in the Luma Shop.", "#packs"],
-      ["Nov 16, 2026", "DQXI English Patch v0.1.45", "More official names and a round of layout fixes, after a tester played the whole game to 99.9%. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Nov 15, 2026", "Pokémon SoulSilver gets its own HD pack", "SoulSilver now has the full treatment: an HD texture pack, widescreen and tuning for the Thor, like HeartGold.", "project.html?id=pokemon-soulsilver"],
-      ["Nov 15, 2026", "DQXI English Patch v0.1.44", "The patch now runs through all three acts, with more official names, text fixes and a new two-minute video. Still a beta.", "project.html?id=dqxi-english-patch"],
-      ["Nov 15, 2026", "Luma Dex grows: more editing, the Bank and Luma Park", "Editing and Bank moves now reach from Red and Blue to X, Y, Omega Ruby and Alpha Sapphire, and Luma Park moves Pokémon on a generation.", "project.html?id=luma-dex"],
-      ["Nov 15, 2026", "Import from Azahar and melonDS", "Bring your texture packs, mods and saves over from another emulator, from Settings or during setup.", "project.html?id=luma-core"],
-      ["Nov 15, 2026", "Manual install guide is ready", "Direct pack downloads will open here when Luma Core comes out for beta testing. The step-by-step install guide is already up.", "install.html"],
-      ["Nov 15, 2026", "The user guide is online", "The full Luma Core guide, with screenshots of every feature, can now be read on this site.", "guide.html"],
-      ["Nov 14, 2026", "Dragon Quest XI English Patch v0.1.43", "The latest beta of the English translation, with patchers for PC and Android.", "project.html?id=dqxi-english-patch"],
-      ["Nov 2026", "Seven 4K texture packs reach v1", "The first complete versions of all seven 3DS texture packs are in the Luma Shop.", "#packs"]
+      ["Dec 29, 2026", "Luma Core will be open source", "All of its source code comes out together with the first beta, for anyone to read, use and change. Nothing has been released yet.", "index.html#source", "img/ui/sign_white.webp?v=px4", "#0B7F57"],
+      ["Dec 29, 2026", "The Luma Core trailer is here", "See Home, the looks, the Luma Shop and your games on two screens, in under two minutes. With music and sound.", "videos.html#trailer", "video/luma-trailer.webp"],
+      ["Dec 28, 2026", "The Alliance Alive: town maps you can read", "Version 2 of our texture pack redraws the 100 names on the town maps. It will be in the Luma Shop.", "project.html?id=alliance-alive", "img/games/alliance-after.webp"],
+      ["Dec 28, 2026", "Final Fantasy Explorers: the hero's jacket is back", "Version 3 of our texture pack shows it again, and seven buttons are redrawn. It will be in the Luma Shop.", "project.html?id=final-fantasy-explorers", "img/games/ffe-after.webp"],
+      ["Dec 26, 2026", "Luma is a pixel character now", "Luma, the little star in our logo, is drawn in pixels now. He also helps you on Home and on this website.", "story.html#december", "img/ui/sign_white.webp?v=px4", "#6A4FD8"],
+      ["Dec 26, 2026", "Dragon Quest XI: grass and stone look sharp in 2D", "Version 4 of our texture pack also redraws the world map and the battle grounds. The download is more than 1 GB smaller.", "project.html?id=dqxi-texture-pack", "img/games/dqxi-after.webp"],
+      ["Dec 26, 2026", "New versions of all six DS packs", "Shadows, windows, water and glows have their own colors back in Pokémon HeartGold, Pokémon SoulSilver, Pokémon Platinum and Mario Kart DS. Pokémon Black and Pokémon White are cleaned up, too.", "shop.html#packs", "img/games/ds-black-after.webp"],
+      ["Dec 25, 2026", "Dragon Quest XI patch 0.1.51: challenge signs in English", "The Draconian Quest signs (No flee, Can't buy, No Armor, Shy) are English again, and the game's Link menu in 2D battles is easy to read. Still a beta.", "dqxi.html", "img/games/dqxi-battle.webp"],
+      ["Dec 22, 2026", "A Home made for one screen", "Handhelds with a single screen get their own Home: the picked app on top, everything else below.", "index.html#devices", "img/ui/one.webp", "#B56BD0"],
+      ["Dec 21, 2026", "Dragon Quest XI patch 0.1.50: shops don't crash anymore", "Buying or selling could crash the game when you moved down to Bag. Please update; your save is fine.", "dqxi.html"],
+      ["Dec 20, 2026", "Dragon Quest XI patch 0.1.49: more pictures in English", "Tutorial pictures, the second JACKPOT banner and the opening credits are redrawn. Still a beta.", "dqxi.html"],
+      ["Dec 16, 2026", "Three new looks for Luma Core", "Glass, Soft and Prism came within five days. Each one has a light and a dark side.", "themes.html", ["img/apps/home_glass_t.webp", "img/apps/home_glass_b.webp"], "#4FA6EE"],
+      ["Dec 10, 2026", "Second screens for Game Boy Advance games", "See your party, your map or your items beside the game, with GBA DS by kyannon and GBA Duo packs by khumam.", "gba.html#screens", ["img/real/ex_gs_t.webp", "img/real/ex_gs_b.webp"], "#1D77C8"],
+      ["Dec 10, 2026", "Dragon Quest XI patch 0.1.48: fixes a crash on a real 3DS", "Version 0.1.47 crashed after the prison break, under Heliodor Castle. Please update if you're on 0.1.47; your save is fine.", "dqxi.html"],
+      ["Nov 29, 2026", "Lumiibo and Mii Maker are in", "Keep your own amiibo files in order, and make a Mii for your Switch and 3DS games.", "lumiibo.html", ["img/apps/amiibo_list.webp", "img/apps/amiibo_fav.webp"], "#1E8776"],
+      ["Nov 23, 2026", "Dragon Quest XI patch 0.1.47: clearer map labels", "A few more small texts are fixed, and Repair an old save, a button in our patcher, now also fixes Vince's old name. Still a beta.", "dqxi.html"],
+      ["Nov 18, 2026", "Pokémon Platinum gets its texture pack", "Every town, route and building is redrawn, and so are the people you meet. In widescreen, the text boxes now use the full width in Pokémon Platinum, Pokémon HeartGold and Pokémon SoulSilver.", "project.html?id=pokemon-platinum", "img/games/ds-plat-after.webp"],
+      ["Nov 17, 2026", "Pokémon HeartGold and Pokémon SoulSilver: all of Johto and Kanto in HD", "Both packs now cover every place, the people you meet, and the Pokémon that walk behind you, shiny ones too.", "project.html?id=pokemon-heartgold", "img/games/ds-hg-after.webp"],
+      ["Nov 17, 2026", "Mario Kart DS: every course in HD", "All 32 courses, the 7 battle stages and the mission stages are redrawn.", "project.html?id=mario-kart-ds", "img/games/ds-mk-after.webp"],
+      ["Nov 17, 2026", "Dragon Quest XI patch 0.1.46: tidier menus", "The Magic list, the Stats screen, the skill lists in battle and a map label fit their boxes. Still a beta.", "dqxi.html"],
+      ["Nov 16, 2026", "Fixes for our texture packs", "Every Pokémon pack has cleaner grass, edges and menu icons. Dragon Quest XI, Ever Oasis, Final Fantasy Explorers, 7th Dragon III Code: VFD and Mario Kart DS get fixes, too.", "shop.html#packs"],
+      ["Nov 16, 2026", "Dragon Quest XI patch 0.1.45: more official names", "It also tidies many menus, after a tester played the game to 99.9%. Still a beta.", "dqxi.html"],
+      ["Nov 15, 2026", "Pokémon SoulSilver gets its own texture pack", "It has sharper pictures and widescreen, and it's tuned for the AYN Thor, like Pokémon HeartGold.", "project.html?id=pokemon-soulsilver", "img/games/ds-ss-wide.webp"],
+      ["Nov 15, 2026", "Dragon Quest XI patch 0.1.44: the whole story in English", "The patch now runs through all three acts, and there's a new two-minute video. Still a beta.", "dqxi.html", "img/games/dqxi-title.webp"],
+      ["Nov 15, 2026", "Luma Dex can edit and move Pokémon", "Luma Dex is our app for the Pokémon in your saves. It edits them from Pokémon Red to Pokémon Alpha Sapphire, and brings old ones to newer games.", "dex.html", ["img/apps/dex_t.webp", "img/apps/dex_b.webp"], "#D94A12"],
+      ["Nov 15, 2026", "Bring your files from Azahar and melonDS", "Copy your texture packs, mods and saves over, from Settings or during setup.", "guide.html#importing-from-azahar-and-melonds"],
+      ["Nov 15, 2026", "How to install a pack by hand", "The step-by-step page is ready. Direct downloads open when Luma Core comes out for beta testing.", "install.html"],
+      ["Nov 15, 2026", "The guide is online", "Read how everything in Luma Core works, right here on this website.", "guide.html"],
+      ["Nov 14, 2026", "Dragon Quest XI patch 0.1.43 is out", "A new beta of our English translation, with patchers for computers and Android.", "dqxi.html"],
+      ["Nov 12, 2026", "Luma Core gets a Home", "All your games live in one place now. Two apps came the same day: Luma Themes for its look, and the Luma Shop for free extras.", "story.html#november", ["img/real/st_home_t.webp", "img/real/st_home_b.webp"], "#8FA3B5"],
+      ["Nov 2026", "Our first seven texture packs are complete", "They make seven 3DS games look sharper. You get them in the Luma Shop, the store inside Luma Core.", "shop.html#packs", "img/games/everoasis-oasis.webp"]
     ],
-    /* "What's next" on the home page: [symbol, title, text, where the card links] */
-    wip: "Every feature of Luma Core is a continuous work in progress.",
-    roadmap: [
-      ["✦", "More 4K texture packs", "The packs here are a start. More 3DS games are planned, and the existing packs keep being improved.", "#packs"],
-      ["◐", "More companions", "More Game Boy and Game Boy Advance games are planned to get a bottom-screen companion of their own.", "#companions"],
-      ["★", "Achievements for more 3DS games", "Luma Core's own achievement sets started with one 3DS game. Sets for more 3DS games are planned.", "project.html?id=achievements"]
+
+    /* Packs by other creators, in the Luma Shop: [game, creator, their page, system, size, what it covers if not everything, icon] */
+    others: [
+      ["Super Mario 3D Land", "Henriko Magnifico", "https://www.henrikomagnifico.com/texture-packs", "3DS", "92 MB", "", "img/games/icon-sm3dl.webp"],
+      ["The Legend of Zelda: Ocarina of Time 3D", "Henriko Magnifico", "https://www.henrikomagnifico.com/texture-packs", "3DS", "1.85 GB", "", "img/games/icon-oot.webp"],
+      ["The Legend of Zelda: Majora's Mask 3D", "Henriko Magnifico", "https://www.henrikomagnifico.com/texture-packs", "3DS", "1.17 GB", "", "img/games/icon-mm.webp"],
+      ["The Legend of Zelda: A Link Between Worlds", "Henriko Magnifico", "https://www.henrikomagnifico.com/texture-packs", "3DS", "156 MB", "", "img/games/icon-albw.webp"],
+      ["Radiant Historia: Perfect Chronology", "Serbagz", "https://gamebanana.com/mods/373806", "3DS", "670 MB", "", "img/games/icon-radiant.webp"],
+      ["Fire Emblem Fates", "tesla2105", "https://gamebanana.com/mods/351105", "3DS", "6.30 GB", "", "img/games/icon-fates.webp"],
+      ["Fire Emblem Echoes: Shadows of Valentia", "mikeyX", "https://gamebanana.com/mods/506672", "3DS", "1.94 GB", "", "img/games/icon-echoes.webp"],
+      ["Dragon Quest VII: Fragments of the Forgotten Past", "PandaVenom", "", "3DS", "3.88 GB", "", "img/games/icon-dq7.webp"],
+      ["Dragon Quest VIII: Journey of the Cursed King", "Magic Banana", "https://gamebanana.com/mods/489556", "3DS", "187 MB", "Menus", "img/games/icon-dq8.webp"],
+      ["Bravely Default", "1vierock", "https://gamebanana.com/mods/530500", "3DS", "1.10 GB", "", "img/games/icon-bravely.webp"],
+      ["Bravely Second: End Layer", "1vierock", "https://gamebanana.com/mods/530531", "3DS", "4.87 GB", "", "img/games/icon-second.webp"],
+      ["Pokémon X", "blivveries / Lewtwo", "https://gamebanana.com/mods/578206", "3DS", "62 MB", "Menus and sprites", "img/games/icon-pokemonx.webp"],
+      ["Pokémon Y", "blivveries / Lewtwo", "https://gamebanana.com/mods/578206", "3DS", "62 MB", "Menus and sprites", "img/games/icon-pokemony.webp"],
+      ["Pokémon Omega Ruby", "GeniusBug", "", "3DS", "3.34 GB", "", "img/games/icon-omegaruby.webp"],
+      ["Pokémon Alpha Sapphire", "GeniusBug", "", "3DS", "3.34 GB", "", "img/games/icon-alphasapphire.webp"],
+      ["Pokémon Ultra Sun", "Volya", "", "3DS", "3.08 GB", "", "img/games/icon-ultrasun.webp"],
+      ["Pokémon Ultra Moon", "Volya", "", "3DS", "3.08 GB", "", "img/games/icon-ultramoon.webp"]
     ],
-    /* Small print shown under each home section and on the matching project pages. */
-    /* Support: plain links, no third-party script. Each place is [name, address]; remove a line to drop it,
-       or empty the list to hide the Support section, the heart and the footer links everywhere. */
-    support: {
-      places: [
-        ["Ko-fi", "https://ko-fi.com/exhilo"],
-        ["Buy Me a Coffee", "https://buymeacoffee.com/exhilo"]
-      ],
-      title: "Support the project",
-      text: "Luma Core, its texture packs and its game tweaks are free. If you would like to help, you can leave a tip on Ko-fi or Buy Me a Coffee.",
-      points: [
-        "Donations are never required.",
-        "Any donation is appreciated.",
-        "All funds go into the ongoing work: more texture packs and game tweaks for Luma Core, and Luma Core's own development."
-      ],
-      note: "A donation is a gift. It does not buy a download, early access or anything else, and it never includes any game."
-    },
-    /* Shown in the footer of every page and in the About section. */
-    ai: "AI disclosure: all Luma Core projects use AI. That includes the Luma Core app, the texture packs, the DS game tweaks, the companions and this website.",
-    disclaimers: {
-      texture: "Every texture pack is subject to change with user feedback, and will keep being updated as Luma Core advances and continues through development.",
-      ds: "Every optimization is subject to change with user feedback, and will keep being updated as Luma Core advances and continues through development.",
-      companions: "Every companion is subject to change with user feedback, and will keep being updated as Luma Core advances and continues through development.",
-      app: "Every Luma app and feature is subject to change with user feedback, and will keep being updated as Luma Core advances and continues through development."
-    },
-    /* Home page app tour: [picture, title, text, guide section] */
-    highlights: [
-      ["guide/img/my-home.jpg", "Your own Home", "Lay out games, folders, badges and Luma apps like a 3DS HOME Menu. Move tiles with Y, rest one game on another to make a folder, and your layout survives a reinstall.", "my-home"],
-      ["guide/img/games-systems.jpg", "Five systems, one shelf", "Game Boy, Game Boy Color, Game Boy Advance, DS and 3DS games together, each system in its own folder with a collage of its games.", "games-and-system-folders"],
-      ["guide/img/forged-tab.jpg", "Forged games", "The games we made something for: our 4K texture packs, DS games tuned for the Thor, and Game Boy games with a companion on the bottom screen.", "forged-games"],
-      ["guide/img/quick-resume.jpg", "Quick Resume", "Quit a game and pick it up right where you left off. It lists your last three games and never touches a game's own save file.", "quick-resume"],
-      ["guide/img/companion-golden-sun.jpg", "Companions", "While a Game Boy game plays on top, the bottom screen shows your party, items or map, read live from the game.", "companions"],
-      ["guide/img/shop.jpg", "Luma Shop", "Luma Core's own apps, extras and texture packs in one list, with downloads that carry on in the background.", "luma-shop"],
-      ["guide/img/achievements-luma.jpg", "Achievements", "43 of Luma Core's own achievements, sets for 3DS games, and RetroAchievements for the older systems, all in one tab.", "achievements-and-retroachievements"],
-      ["guide/img/friends-luma-card.jpg", "Luma Friends", "Friend codes and signed cards between Luma Core players, with no account and no server. Steam, RetroAchievements and Discord sit in the same list.", "luma-friends-and-the-friends-tab"]
-    ],
+
+    /* Search: guide sections. */
     guideTopics: [
-      ["First-time setup", "Six short steps to get going", "first-time-setup"],
-      ["Home and the Home bar", "Tabs, buttons and Home's menu", "home-and-the-home-bar"],
+      ["First-time setup", "Eight short steps to get going", "first-time-setup"],
+      ["Home and the Home bar", "Tabs, buttons and the quick menu", "home-and-the-home-bar"],
       ["My Home", "Tiles, folders and badges", "my-home"],
       ["Playing games", "In-game menu, save states, suspend", "playing-games"],
-      ["Forged games", "Games Luma Core made something for", "forged-games"],
+      ["Forged games", "Tuned games, companions and texture packs", "forged-games"],
       ["Luma Shop", "Apps, extras and texture packs", "luma-shop"],
       ["Luma Saves", "Back up, restore and edit saves", "luma-saves"],
       ["Luma Themes", "3DS themes and the system look", "luma-themes"],
       ["Achievements", "Luma, 3DS and RetroAchievements", "achievements-and-retroachievements"],
       ["Troubleshooting", "Common questions answered", "troubleshooting-and-faq"]
     ],
-    /* Shown on every texture pack page. */
     packSections: [
       {
         h: "Getting it in Luma Core",
@@ -202,71 +138,44 @@ window.LUMA = {
       },
       {
         h: "Installing by hand",
-        p: "Direct downloads will open on this page when Luma Core comes out for beta testing. You will then be able to install the pack yourself, in the Azahar emulator on a PC or Android device, or into Luma Core's own folder. The manual install guide is ready and walks through each."
+        p: "Direct downloads will open on this page when Luma Core comes out for beta testing. You will then be able to install the pack yourself, in the Azahar emulator on a PC or Android device, or into Luma Core's own folder. The manual install guide is ready and walks through each.",
+        open: "Download the pack on this page and install it yourself: in the Azahar emulator on a PC or Android device, or into Luma Core's own folder. The manual install guide walks through each."
       },
       {
-        h: "A Forged game",
-        p: "With the pack installed from the Luma Shop, the game appears on Luma Core's Forged tab with a gold Forged badge. To play without the pack, highlight the game, press X, choose Forged and set it to Off; your files stay where they are."
+        h: "Turning it off",
+        p: "Press X on the game, choose Texture pack and turn it off. Your files stay where they are. Games with a pack from the Luma Shop also get a tab of their own on Home, called Forged."
       }
     ],
-    /* Home page: Game Boy / GBA companions. [title, system, tabs, what it shows] */
-    companionShots: [
-      ["guide/img/companion-golden-sun.jpg", "Golden Sun: the party"],
-      ["guide/img/companion-crystal.jpg", "Pokémon Crystal: the trainer"],
-      ["guide/img/companion-aria.jpg", "Castlevania: Aria of Sorrow"],
-      ["img/comp-crystal-party.jpg", "Pokémon Crystal: the party"],
-      ["img/comp-crystal-map.jpg", "Pokémon Crystal: the town map"],
-      ["img/comp-harvest-moon.jpg", "Harvest Moon: the villagers"]
-    ],
-    companions: [
-      ["Pokémon Crystal", "GBC", ["Party", "Trainer", "Map"], "Your party with levels, held items, HP and moves; your trainer card with all 16 badges; and the town map with your spot."],
-      ["Pokémon FireRed", "GBA", ["Party", "Trainer", "Map"], "Party, trainer card and the game's own map, drawn from your ROM."],
-      ["Pokémon LeafGreen", "GBA", ["Party", "Trainer", "Map"], "Party, trainer card and the game's own map, drawn from your ROM."],
-      ["Pokémon Emerald", "GBA", ["Party", "Trainer", "Map"], "Party, trainer card and the game's own map, drawn from your ROM."],
-      ["Golden Sun", "GBA", ["Party", "Djinn", "Items", "Map"], "Levels, classes, HP and PP for the party, every Djinni and who holds it, your items, and a map with your place and coins."],
-      ["Golden Sun: The Lost Age", "GBA", ["Party", "Djinn", "Items", "Map"], "Levels, classes, HP and PP for the party, every Djinni and who holds it, your items, and a map with your place and coins."],
-      ["Dragon Ball Z: The Legacy of Goku", "GBA", ["Goku", "Bag"], "Goku's level, HP and Ki, and what is in his bag."],
-      ["Dragon Ball Z: The Legacy of Goku II", "GBA", ["Party", "Dragon Balls", "Items"], "Your party, the Dragon Balls found so far, your items and where you are."],
-      ["Castlevania: Aria of Sorrow", "GBA", ["Soma", "Souls", "Map"], "Soma's stats, gold and status, the souls collected, and the castle map with the game's own percentage."],
-      ["Metroid Fusion", "GBA", ["Samus", "Map"], "Energy, missiles and power bombs, upgrades found and still missing, and the area map with each area's completion."],
-      ["Metroid: Zero Mission", "GBA", ["Samus", "Map"], "Energy, missiles and power bombs, upgrades found and still missing, and the area map with each area's completion."],
-      ["The Legend of Zelda: A Link to the Past", "GBA", ["Link", "Items", "Map"], "Hearts, rupees, bombs and arrows, crystals and pendants, your gear, and the Light or Dark World map."],
-      ["Harvest Moon: Friends of Mineral Town", "GBA", ["Today", "Field", "Hearts", "Villagers"], "Today's date, weather and forecast, crop days in the field, and every villager's friendship and birthday."],
-      ["Harvest Moon: More Friends of Mineral Town", "GBA", ["Today", "Field", "Hearts", "Villagers"], "Today's date, weather and forecast, crop days in the field, and every villager's friendship and birthday."],
-      ["Fire Emblem (The Blazing Blade)", "GBA", ["Cursor", "Army", "Enemies"], "The unit under the cursor, your army and the enemies, with the turn, phase and gold on top."],
-      ["Fire Emblem: The Sacred Stones", "GBA", ["Cursor", "Army", "Enemies"], "The unit under the cursor, your army and the enemies, with the turn, phase and gold on top."]
-    ],
-    companionNote:
-      "Names and pictures come from your own ROM, and only the exact retail release of each game gets a companion, not ROM hacks. Every companion also has a Saves button for quick save and load. Golden Sun - Dual Screen Companion is a separate extra in the Luma Shop.",
-    /* Shown on every optimized DS game page. */
     dsSections: [
       {
-        h: "Three Forged settings",
+        h: "One switch for each game",
         list: [
-          "AYN Thor optimized: the texture pack, widescreen everywhere and the bottom screen extended. Made for the Thor, and marked experimental on other devices.",
-          "Basics: the texture pack and widescreen 3D worlds only. Fine on any device.",
-          "Off: the game as it is. This is the default."
+          "Luma Optimized is one switch that turns on the best settings for the game: the texture pack, widescreen and the bottom screen. Each also has a switch of its own.",
+          "It's on from the start only where we tested the game. So far that is Pokémon HeartGold, Pokémon SoulSilver and Mario Kart DS on the AYN Thor. Anywhere else it stays off until you turn it on.",
+          "Turn it off, and you get the game as it is, without the pack. Until you do that, a pack you install loads by itself."
         ]
       },
       {
         h: "Turning it on",
-        p: "Highlight the game, press X and choose Forged. It applies from the game's next start, and every region of the game counts. The game's HD pack can also be switched off on its own in its Game settings."
+        p: "Press X on the game and choose Luma Optimized. It works from the next time you start the game, for every region."
       }
     ],
     dsGuide: [["Forged games", "forged-games"], ["Playing games", "playing-games"], ["Luma Shop", "luma-shop"]],
     packGuide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"], ["First-time setup", "first-time-setup"]],
-    links: {
-      github: "",
-      discord: "https://discord.gg/xq4H2Dz3ra"
+    /* Support: plain links, no script from anyone else. Remove a line to drop it. */
+    support: [],
+    disclaimers: {
+      texture: "Texture packs keep changing with your feedback and as Luma Core grows.",
+      ds: "Texture packs keep changing with your feedback and as Luma Core grows."
     }
   },
 
   projects: [
-    /* ---------- 4K texture packs ---------- */
+    /* ---------- Texture packs ---------- */
     {
       id: "dqxi-texture-pack",
       category: "texture",
-      title: "Dragon Quest XI",
+      title: "Dragon Quest XI: Echoes of an Elusive Age",
       platform: "Nintendo 3DS · 4K texture pack",
       tagline: ["Erdrea in 4K,", "in English."],
       status: "complete",
@@ -274,21 +183,21 @@ window.LUMA = {
       progress: 100,
       note: "Installs from the Luma Shop inside Luma Core. Made for the English-patched game.",
       description:
-        "A 4x texture pack for the 3DS version of Dragon Quest XI, made from the English-patched game so the English menus, banners and title screen are sharp too. It goes with our English patch, which is built into Luma Core.",
+        "More than 15,000 pictures of the 3DS game, four times as sharp: people, towns, menus and the title screen. It goes with our English patch, which is built into Luma Core.",
       features: [
-        "More than 15,000 textures upscaled 4x",
-        "English menus, banners and title screen in HD",
-        "The 961 small character sprites redrawn pixel-sharp",
+        "More than 15,000 pictures, four times as large in each direction",
+        "Sharper menus, banners and title screen, in English",
+        "The 961 small people of the 2D mode are redrawn",
         "A small title add-on for each patch version, so the title screen always matches"
       ],
       stats: [["Files", "15,460"], ["Size", "4.77 GB"], ["Upscale", "4x"]],
       sections: [
-        { h: "Needs the English patch", p: "The pack's textures are made from the English-patched game, so they only match a game patched with our Dragon Quest XI English Patch. In Luma Core, set up the patch from the Luma Shop's Extras first, then install the pack." },
+        { h: "Needs the English patch", p: "The pack's textures are made from the English-patched game, so they only match a game patched with our Dragon Quest XI English Patch. In Luma Core, set up the patch from the Luma Shop first, then install the pack." },
         { h: "Version 4 (December 26, 2026)", p: "Grass, stone, leaves and sand in 2D mode have their fine patterns back; the upscaler had painted them flat. The ground in 2D battles, the world map and the area maps are redrawn from the game's own pictures, and attack effects have clean edges. Skies and glows stay smooth. 3,015 of the 15,460 images are new, and the download is smaller. The title screen still reads \"HD texture pack v0.1.2\". The GitHub release gets this version with the next game patch." },
         { h: "Title add-on 0.1.51 (December 25, 2026)", p: "The title screen picture for patch 0.1.51. It also holds the pictures for every earlier patch version, so the title screen matches whichever one you play." },
         { h: "Title add-on 0.1.48 (December 10, 2026)", p: "The title screen picture for patch 0.1.48, so the HD label shows above the new version number. The Luma Shop updates it for anyone who already has the pack." },
         { h: "Title add-on 0.1.47 (November 23, 2026)", p: "The title screen picture for patch 0.1.47, so the HD label shows, plus HD versions of the banners changed in patches 0.1.36 to 0.1.38. The Luma Shop installs it with the pack, and updates it for anyone who already has the pack." },
-        { h: "HD texture pack v0.1.2: grass fix (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have an older version installed, the Luma Shop offers an Update. The title screen now reads \"HD texture pack v0.1.2\"." },
+        { h: "Texture pack v0.1.2: grass fix (November 26, 2026)", p: "568 grass, bush and ground textures are back to the game's original look, after the upscaled grass came out flat and jagged on the Emerald Coast. If you have an older version installed, the Luma Shop offers an Update. The title screen now reads \"HD texture pack v0.1.2\"." },
         { h: "Version 2 (November 16, 2026)", p: "The 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI." },
         { h: "3D mode and 2D mode", p: "Made mainly for the game's 3D mode; version 4 brings the 2D mode closer to it. Still a work in progress. It is for emulators only and does nothing on a real 3DS." }
       ],
@@ -296,8 +205,8 @@ window.LUMA = {
       pack: { open: true, file: "dqxi-0004000000199200-v4.zip", size: "4.77 GB", system: "3DS", code: "0004000000199200", sha256: "5a0fb69175c0bba902f74853b5ab17ca14edcfbbc538d2f2cab5500c2788b34d",
         addon: { file: "dqxi-title-0004000000199200-v0.1.51.zip", size: "41 MB", sha256: "0f3d6ee7a2aef4140d7ccbd8e46e34d52310c1bd7b16b3384fa9cc037330f980" } },
       colors: ["#4a8fe8", "#243a8f"],
-      images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", logo: "img/art/dqxi-logo.png", after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
-      links: { download: "", source: "project.html?id=dqxi-english-patch" }
+      images: { icon: "img/games/icon-dqxi.webp", art: "img/games/dqxi-village.webp", logo: "img/games/dqxi-logo.webp", after: "img/games/dqxi-after.webp", before: "img/games/dqxi-before.webp", labels: ["Original", "With the pack"], sizes: ["the 3DS's own 400 x 240 picture", "1200 x 720"], aspect: "5 / 3", gallery: ["img/games/dqxi-town.webp", "img/games/dqxi-spring.webp", "img/games/dqxi-village.webp", "img/games/dqxi-battle.webp"] },
+      links: { download: "", source: "dqxi.html" }
     },
     {
       id: "legend-of-legacy",
@@ -308,14 +217,14 @@ window.LUMA = {
       status: "complete",
       version: "v1",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "A 4x texture pack for The Legend of Legacy. Characters, environments and interface art are upscaled, and the system font is replaced with HD glyphs so text stays crisp on a large screen.",
-      features: ["4,403 unique textures upscaled 4x", "HD system-font sheets for sharp text", "For Azahar / Citra-based emulators"],
+        "Characters, places and menus are four times as sharp. The letters are redrawn too, so the text is easy to read on a big screen.",
+      features: ["4,403 pictures, four times as large in each direction", "The letters are sharper", "Also works in Azahar, a 3DS emulator for PC and Android"],
       stats: [["Files", "5,937"], ["Size", "7.20 GB"], ["Upscale", "4x"]],
       pack: { file: "legendoflegacy-000400000016DB00-v1.zip", size: "7.20 GB", system: "3DS", code: "000400000016DB00", sha256: "dbb4f0a2d0f37d8d07a89a33644d1c1ddb04991a849141852ed8b1d3bf133f0b" },
       colors: ["#3fa87a", "#1d4f6b"],
-      images: { icon: "img/icon-legacy.png", art: "img/art/legacy-art.jpg", artPos: "70% 35%", logo: "img/art/legacy-logo.png", after: "img/art/legacy-art.jpg", before: "", aspect: "1280 / 768", gallery: ["img/art/legacy-art2.jpg"] },
+      images: { icon: "img/games/icon-legacy.webp", art: "img/games/legacy-art.webp", artPos: "70% 35%", logo: "img/games/legacy-logo.webp", after: "img/games/legacy-art.webp", before: "", aspect: "1280 / 768", gallery: ["img/games/legacy-art2.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -325,16 +234,19 @@ window.LUMA = {
       platform: "Nintendo 3DS · 4K texture pack",
       tagline: ["Four realms, one alliance.", "Every brushstroke restored."],
       status: "complete",
-      version: "v1",
+      version: "v2",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "A 4x texture pack for The Alliance Alive. The painterly look of the original is kept intact while towns, menus and map screens are raised well beyond the handheld's native resolution.",
-      features: ["7,858 textures upscaled 4x", "Map textures taken from 1024 to 4096", "For Azahar / Citra-based emulators"],
-      stats: [["Files", "10,453"], ["Size", "8.81 GB"], ["Upscale", "4x"]],
-      pack: { file: "alliancealive-00040000001CCD00-v1.zip", size: "8.81 GB", system: "3DS", code: "00040000001CCD00", sha256: "71985cb44e84deaab5745a83be887fbd40f907c6e98baf55482112f6bd61bccb" },
+        "Towns, menus and maps are four times as sharp. The game keeps its painted look.",
+      features: ["7,858 pictures, four times as large in each direction", "The maps are sharper, too", "Also works in Azahar, a 3DS emulator for PC and Android"],
+      stats: [["Files", "10,453"], ["Size", "8.77 GB"], ["Upscale", "4x"]],
+      sections: [
+        { h: "Version 2 (December 28, 2026)", p: "The 100 names on the town maps are redrawn, so they are clean and easy to read. Broken letters are repaired in the place names shown in towns and in two small fonts, and 13 more pictures are closer to the game's own colors and patterns. It will be in the Luma Shop." }
+      ],
+      pack: { file: "alliancealive-00040000001CCD00-v2.zip", size: "8.77 GB", system: "3DS", code: "00040000001CCD00", sha256: "55f4953509bac30ebfe4061a8a431fc9ea76d6346641993be43305e753ad8809" },
       colors: ["#5b7bd6", "#2a2f6e"],
-      images: { icon: "img/icon-alliance.png", art: "img/art/alliance-art.jpg", artPos: "30% 25%", logo: "img/art/alliance-logo.png", after: "img/alliance-after.jpg", before: "img/alliance-before.jpg", aspect: "718 / 444", gallery: ["img/pack-alliance.jpg", "img/art/alliance-art.jpg", "img/art/alliance-art2.jpg"] },
+      images: { icon: "img/games/icon-alliance.webp", art: "img/games/alliance-art.webp", artPos: "30% 25%", logo: "img/games/alliance-logo.webp", after: "img/games/alliance-after.webp", before: "img/games/alliance-before.webp", labels: ["Original", "With the pack"], sizes: ["the 3DS's own 400 x 240 picture", "1200 x 720"], aspect: "5 / 3", gallery: ["img/games/pack-alliance.webp", "img/games/alliance-art.webp", "img/games/alliance-art2.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -344,19 +256,20 @@ window.LUMA = {
       platform: "Nintendo 3DS · 4K texture pack",
       tagline: ["Hunt the eidolons.", "See every crystal shine."],
       status: "complete",
-      version: "v2",
+      version: "v3",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "A 4x texture pack for Final Fantasy Explorers. Every texture stored in the game is upscaled: monsters, gear, the HUD, menus and the dialogue font.",
-      features: ["Every in-game texture upscaled 4x", "Sharper HUD, menus and dialogue font", "For Azahar / Citra-based emulators"],
-      stats: [["Files", "7,501"], ["Size", "1.97 GB"], ["Upscale", "4x"]],
+        "Every picture stored in the game is four times as sharp: monsters, gear, menus and letters.",
+      features: ["Every picture in the game is four times as large in each direction", "Menus and letters are sharper", "Also works in Azahar, a 3DS emulator for PC and Android"],
+      stats: [["Files", "7,501"], ["Size", "2.03 GB"], ["Upscale", "4x"]],
       sections: [
+        { h: "Version 3 (December 28, 2026)", p: "The heroes' clothes show again: version 2 had lost the colors of 156 clothing pictures, so the jacket was missing. Seven small buttons with words on them, like Rename and Keep, are redrawn. It will be in the Luma Shop." },
         { h: "Version 2 (November 16, 2026)", p: "Cleaner edges on cut-out art, where the upscale had left dark fringes." }
       ],
-      pack: { file: "ffexplorers-000400000016ED00-v2.zip", size: "1.97 GB", system: "3DS", code: "000400000016ED00", sha256: "f0deeaaa50ad46c61efbe3bcd342addd6c3762c4501b51a121ce257ec138a191" },
+      pack: { file: "ffexplorers-000400000016ED00-v3.zip", size: "2.03 GB", system: "3DS", code: "000400000016ED00", sha256: "9414d92c41759c2cb4f1cf8684fe89d74449a9d97d0984b3a86165b7250a62ec" },
       colors: ["#4fc3e8", "#1b3f7a"],
-      images: { icon: "img/icon-ffe.png", art: "img/art/ffe-art.jpg", artPos: "center 20%", logo: "img/art/ffe-logo.png", after: "img/ffe-after.jpg", before: "img/ffe-before.jpg", aspect: "524 / 468", gallery: ["img/pack-ffe.jpg", "img/art/ffe-art.jpg", "img/art/ffe-art2.jpg"] },
+      images: { icon: "img/games/icon-ffe.webp", art: "img/games/ffe-art.webp", artPos: "center 20%", logo: "img/games/ffe-logo.webp", after: "img/games/ffe-after.webp", before: "img/games/ffe-before.webp", labels: ["Original", "With the pack"], sizes: ["the 3DS's own 400 x 240 picture", "1200 x 720"], aspect: "5 / 3", gallery: ["img/games/pack-ffe.webp", "img/games/ffe-art.webp", "img/games/ffe-art2.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -368,17 +281,17 @@ window.LUMA = {
       status: "complete",
       version: "v2",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "An HD texture pack for 7th Dragon III Code: VFD. Game textures are upscaled 4x, and the system font is replaced with HD glyphs so dialogue boxes read cleanly.",
-      features: ["Game textures upscaled 4x", "HD system-font sheets for sharp text", "For Azahar / Citra-based emulators"],
+        "The game’s pictures are four times as sharp. The letters are redrawn too, so every line is easy to read.",
+      features: ["The game’s pictures are four times as large in each direction", "The letters are sharper", "Also works in Azahar, a 3DS emulator for PC and Android"],
       stats: [["Files", "13,381"], ["Size", "4.28 GB"], ["Upscale", "4x"]],
       sections: [
         { h: "Version 2 (November 16, 2026)", p: "Cleaner edges on glows and other see-through effects, where the upscale had left dark fringes." }
       ],
       pack: { file: "7thdragon3-000400000018F800-v2.zip", size: "4.28 GB", system: "3DS", code: "000400000018F800", sha256: "8666f7a22ab7fc2529a2ec9cbca29cb08e6715c1142fcc13205e7e49b6086d08" },
       colors: ["#3fc9b8", "#1d4a5e"],
-      images: { icon: "img/icon-7d3.png", art: "img/art/7d3-art.jpg", artPos: "70% center", logo: "img/art/7d3-logo.png", after: "img/art/7d3-art.jpg", before: "", aspect: "1800 / 900", gallery: ["img/art/7d3-art2.jpg"] },
+      images: { icon: "img/games/icon-7d3.webp", art: "img/games/7d3-art.webp", artPos: "70% center", logo: "img/games/7d3-logo.webp", after: "img/games/7d3-art.webp", before: "", aspect: "1800 / 900", gallery: ["img/games/7d3-art2.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -390,14 +303,14 @@ window.LUMA = {
       status: "complete",
       version: "v1",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "A 4x texture pack for Code Name: S.T.E.A.M. The comic-book art style gains a lot from higher resolution, with textures taken from 1024 up to 4096.",
-      features: ["Textures upscaled 4x, up to 4096", "For Azahar / Citra-based emulators"],
+        "The comic-book art is four times as sharp, so its ink lines stay clean on a big screen.",
+      features: ["The pictures are four times as large in each direction", "Also works in Azahar, a 3DS emulator for PC and Android"],
       stats: [["Files", "4,372"], ["Size", "3.38 GB"], ["Upscale", "4x"]],
       pack: { file: "codenamesteam-0004000000132500-v1.zip", size: "3.38 GB", system: "3DS", code: "0004000000132500", sha256: "0864ae837511d672030c1c6d30c64e0171e4f75ac1568a3ad2c7e660ad8a5ec3" },
       colors: ["#e8963f", "#7a2f1b"],
-      images: { icon: "img/icon-steam.png", art: "img/art/steam-art.jpg", artPos: "65% 20%", logo: "img/art/steam-logo.png", after: "img/art/steam-art.jpg", before: "", aspect: "1537 / 897", gallery: ["img/art/steam-art2.jpg"] },
+      images: { icon: "img/games/icon-steam.webp", art: "img/games/steam-art.webp", artPos: "65% 20%", logo: "img/games/steam-logo.webp", after: "img/games/steam-art.webp", before: "", aspect: "1537 / 897", gallery: ["img/games/steam-art2.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -409,17 +322,17 @@ window.LUMA = {
       status: "complete",
       version: "v2",
       progress: 100,
-      note: "Installs from the Luma Shop inside Luma Core.",
+      note: "You get it in the Luma Shop, inside Luma Core.",
       description:
-        "A 4x texture pack for Ever Oasis. Characters, effects and the oasis itself are upscaled so the game looks at home on a modern screen.",
-      features: ["Textures upscaled 4x; the game's 245 lookup maps stay at their original size", "For Azahar / Citra-based emulators"],
+        "Characters, effects and the oasis itself are four times as sharp, so the game looks right on a modern screen.",
+      features: ["The pictures are four times as large in each direction", "Also works in Azahar, a 3DS emulator for PC and Android"],
       stats: [["Files", "13,261"], ["Size", "2.98 GB"], ["Upscale", "4x"]],
       sections: [
-        { h: "Version 2 (November 16, 2026)", p: "The game's 245 lookup maps are no longer replaced. They are data the game reads, not pictures, and upscaling them changed how some surfaces looked." }
+        { h: "Version 2 (November 16, 2026)", p: "Some surfaces look right again. The pack had replaced 245 files that aren't pictures, so it leaves them alone now." }
       ],
       pack: { file: "everoasis-00040000001A4800-v2.zip", size: "2.98 GB", system: "3DS", code: "00040000001A4800", sha256: "24c4864d3c7064a9847973a0fc449efb5f670fbf2dcf390a8a21379a405770e0" },
       colors: ["#f2c14e", "#c2552d"],
-      images: { icon: "img/icon-everoasis.png", art: "img/art/everoasis-art.jpg", artPos: "center 40%", logo: "img/art/everoasis-logo.png", after: "img/everoasis-after.jpg", before: "img/everoasis-before.jpg", aspect: "1 / 1", gallery: ["img/art/everoasis-art.jpg", "img/art/everoasis-art2.jpg"] },
+      images: { icon: "img/games/icon-everoasis.webp", art: "img/games/everoasis-art.webp", artPos: "center 40%", logo: "img/games/everoasis-logo.webp", after: "img/games/everoasis-oasis.webp", before: "img/games/everoasis-oasis-before.webp", labels: ["Original", "With the pack"], sizes: ["the 3DS's own 400 x 240 picture", "1200 x 720"], aspect: "5 / 3", gallery: ["img/games/everoasis-art.webp", "img/games/everoasis-after.webp", "img/games/everoasis-art2.webp"] },
       links: { download: "", source: "" }
     },
 
@@ -433,22 +346,22 @@ window.LUMA = {
       status: "complete",
       version: "v7",
       progress: 100,
-      note: "The HD pack installs from the Luma Shop inside Luma Core.",
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
       description:
-        "Pokémon HeartGold, tuned for the AYN Thor. Luma Core adds an HD texture pack and widescreen that fills the screen in both the 3D world and the 2D screens, instead of the DS's 4:3 picture with bars at the sides.",
-      features: ["HD texture pack with 60,110 files", "One set of images shared with SoulSilver", "Widescreen in the 3D world and on 2D screens", "Tuned for the AYN Thor's two screens"],
-      stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "3D and 2D"]],
+        "Two things change. The pictures are sharper, and the game fills your whole screen instead of sitting between black bars. It’s tuned for the AYN Thor.",
+      features: ["Texture pack with 60,110 files", "One set of images shared with Pokémon SoulSilver", "A wider picture, without black bars at the sides", "Tuned for the AYN Thor's two screens"],
+      stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "Yes"]],
       sections: [
         { h: "Version 7 (December 26, 2026)", p: "55 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged. The clearest one is the wind turbine's shadow in New Bark Town." },
-        { h: "Version 6 (November 17, 2026)", p: "Every overworld character and following Pokémon is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original. Maps, menus and text are unchanged. Checked in the desktop build." },
-        { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more map, building and object textures, read straight from the game. Every overworld character and following Pokémon is in too, 11,402 sprites in normal and shiny colors, redrawn with a pixel-art scaler so they keep their sprite style. Version 3 images are unchanged. Checked in the desktop build; the AYN Thor test is still to come." },
+        { h: "Version 6 (November 17, 2026)", p: "The people you meet and the Pokémon that walk with you are redrawn. The jagged edges are rounded, and each face and outline stays as it was. Maps, menus and text are unchanged." },
+        { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more pictures of maps, buildings and objects. The people you meet and the Pokémon that walk with you are in, too: 11,402 pictures, in normal and shiny colors. Version 3 images are unchanged." },
         { h: "Version 3 (November 16, 2026)", p: "365 small sprites redrawn pixel-sharp, the see-through effects (like the opening's flames) soft again, and the party screen's \"HP\" label back to the original pixels. Tested on the AYN Thor." },
-        { h: "Version 2: one pack for both games", p: "HeartGold and SoulSilver now share one merged HD pack, with every image from both games' packs. HeartGold's pack grew from 14,612 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
-        { h: "Tested on the AYN Thor", p: "On November 15, 2026 the Luma Shop offered the update to version 2 over an installed version 1 on an AYN Thor, and it installed all 45,743 files. The game starts to its title screen with the pack. Updating keeps the old pack working until the new one is in place. The last step, clearing out the old files, took several minutes on the Thor (about 30 minutes for SoulSilver's 45,000 files), and the game stays playable while it runs." }
+        { h: "Version 2: one pack for both games", p: "Pokémon HeartGold and Pokémon SoulSilver now share one merged texture pack, with every image from both games' packs. Pokémon HeartGold's pack grew from 14,612 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
+        { h: "Tested on the AYN Thor", p: "Installing, updating and starting the game with the pack all worked. An update keeps your old pack working until the new one is ready. Clearing out the old files can take a while (up to 30 minutes on the Thor), and you can play in the meantime." }
       ],
       pack: { file: "heartgold-IPKE-v7.zip", size: "189 MB", system: "DS", code: "IPKE", sha256: "b0ff2b8edcc94a8b6667ae649c000d0f1068676a70bbad4d4771dba5ad7f4a06" },
       colors: ["#e0a832", "#7a4a12"],
-      images: { icon: "img/icon-heartgold.png", art: "img/ds-hg-wide.jpg", artPos: "center", after: "img/ds-hg-wide.jpg", before: "img/ds-hg-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: ["img/ds-hg-battle.jpg"] },
+      images: { icon: "img/games/icon-heartgold.webp", logo: "img/games/ds-hg-logo.webp", card: "img/games/ds-hg-after.webp", art: "img/games/ds-hg-wide.webp", artPos: "center", after: "img/games/ds-hg-after.webp", before: "img/games/ds-hg-before.webp", labels: ["Original", "With the pack"], sizes: ["the DS's own 256 x 192 picture", "1024 x 768, with Luma Core's soft shadows"], aspect: "4 / 3", gallery: ["img/games/ds-hg-wide.webp", "img/games/ds-hg-battle.webp"] },
       links: { download: "", source: "" }
     },
     {
@@ -460,22 +373,22 @@ window.LUMA = {
       status: "complete",
       version: "v7",
       progress: 100,
-      note: "The HD pack installs from the Luma Shop inside Luma Core.",
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
       description:
-        "Pokémon SoulSilver, tuned for the AYN Thor the same way as HeartGold: an HD texture pack, and widescreen that fills the screen in both the 3D world and the 2D screens. HeartGold and SoulSilver share one merged pack: every image from both games' packs, including SoulSilver's own 1,868.",
-      features: ["HD texture pack with 60,110 files", "One set of images shared with HeartGold, including SoulSilver's own 1,868", "Widescreen in the 3D world and on 2D screens", "Tuned for the AYN Thor's two screens"],
-      stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "3D and 2D"]],
+        "Two things change. The pictures are sharper, and the game fills your whole screen instead of sitting between black bars. It’s tuned for the AYN Thor, and it shares one pack with Pokémon HeartGold.",
+      features: ["Texture pack with 60,110 files", "One set of images shared with Pokémon HeartGold, including Pokémon SoulSilver's own 1,868", "A wider picture, without black bars at the sides", "Tuned for the AYN Thor's two screens"],
+      stats: [["Pack files", "60,110"], ["Pack size", "189 MB"], ["Widescreen", "Yes"]],
       sections: [
-        { h: "Version 7 (December 26, 2026)", p: "The same repair as HeartGold's version 7, since the two games share one pack. 55 images: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
-        { h: "Version 6 (November 17, 2026)", p: "Every overworld character and following Pokémon is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original. Maps, menus and text are unchanged. Checked in the desktop build." },
-        { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more map, building and object textures, read straight from the game. Every overworld character and following Pokémon is in too, 11,402 sprites in normal and shiny colors, redrawn with a pixel-art scaler so they keep their sprite style. Version 3 images are unchanged. Checked in the desktop build; the AYN Thor test is still to come." },
-        { h: "Version 3 (November 16, 2026)", p: "The same fixes as HeartGold's version 3, since the two games share one pack: 365 small sprites redrawn pixel-sharp, the see-through effects soft again, and the party screen's \"HP\" label back to the original pixels." },
-        { h: "Version 2: one pack for both games", p: "Version 2 is the same set of images as HeartGold's pack. Eleven leftover slivers of text were dropped from version 1, taking it from 45,754 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
-        { h: "Tested on the AYN Thor", p: "On November 15, 2026 version 1 was downloaded and installed from the Luma Shop on an AYN Thor, and the opening, New Bark Town in widescreen, a battle and the party screen all looked right, with the game's text staying as pixel art. Later the same day the Shop offered the update to version 2, which installed all 45,743 files; New Bark Town in widescreen with the HD pack and a battle looked right. Updating keeps the old pack working until the new one is in place. The last step, clearing out the old files, took several minutes on the Thor (about 30 minutes for SoulSilver's 45,000 files), and the game stays playable while it runs." }
+        { h: "Version 7 (December 26, 2026)", p: "The same repair as Pokémon HeartGold's version 7, since the two games share one pack. 55 images: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
+        { h: "Version 6 (November 17, 2026)", p: "The people you meet and the Pokémon that walk with you are redrawn. The jagged edges are rounded, and each face and outline stays as it was. Maps, menus and text are unchanged." },
+        { h: "Version 5 (November 17, 2026)", p: "The rest of Johto and all of Kanto: 3,071 more pictures of maps, buildings and objects. The people you meet and the Pokémon that walk with you are in, too: 11,402 pictures, in normal and shiny colors. Version 3 images are unchanged." },
+        { h: "Version 3 (November 16, 2026)", p: "The same fixes as Pokémon HeartGold's version 3, since the two games share one pack: 365 small sprites redrawn pixel-sharp, the see-through effects soft again, and the party screen's \"HP\" label back to the original pixels." },
+        { h: "Version 2: one pack for both games", p: "Version 2 is the same set of images as Pokémon HeartGold's pack. Eleven leftover slivers of text were dropped from version 1, taking it from 45,754 files to 45,743. If you have version 1 installed, the Luma Shop offers an Update." },
+        { h: "Tested on the AYN Thor", p: "Installing and updating worked. The opening, New Bark Town, a battle and the party screen all looked right. An update keeps your old pack working until the new one is ready. Clearing out the old files can take a while (up to 30 minutes on the Thor), and you can play in the meantime." }
       ],
       pack: { file: "soulsilver-IPGE-v7.zip", size: "189 MB", system: "DS", code: "IPGE", sha256: "11629eebf5f51835bd0de1beb4241154486c6be870587226aa98a3b194ec0f00" },
       colors: ["#aab4c8", "#48506a"],
-      images: { icon: "img/icon-soulsilver.png", art: "img/ds-ss-wide.jpg", artPos: "center", after: "img/ds-ss-wide.jpg", before: "img/ds-ss-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: [] },
+      images: { icon: "img/games/icon-soulsilver.webp", logo: "img/games/ds-ss-logo.webp", art: "img/games/ds-ss-wide.webp", artPos: "center", after: "img/games/ds-ss-wide.webp", aspect: "16 / 9", gallery: [] },
       links: { download: "", source: "" }
     },
     {
@@ -487,21 +400,67 @@ window.LUMA = {
       status: "complete",
       version: "v4",
       progress: 100,
-      note: "The HD pack installs from the Luma Shop inside Luma Core.",
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
       description:
-        "Pokémon Platinum, tuned for the AYN Thor. Luma Core adds an HD texture pack and widescreen that fills the screen in the 3D world, and the message boxes in battles and conversations stretch to the full width.",
-      features: ["HD texture pack with 28,998 files", "Every town, route and building, read straight from the game", "Widescreen with full-width message boxes", "Tuned for the AYN Thor's two screens"],
-      stats: [["Pack files", "28,998"], ["Pack size", "183 MB"], ["Widescreen", "3D and boxes"]],
+        "Two things change. The pictures are sharper, and the game fills your whole screen instead of sitting between black bars. It’s tuned for the AYN Thor.",
+      features: ["Texture pack with 28,998 files", "Every town, route and building, read straight from the game", "Widescreen with full-width message boxes", "Tuned for the AYN Thor's two screens"],
+      stats: [["Pack files", "28,998"], ["Pack size", "184 MB"], ["Widescreen", "Yes"]],
       sections: [
         { h: "Version 4 (December 26, 2026)", p: "46 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
-        { h: "Full-width message boxes (November 18, 2026)", p: "In widescreen, the battle message box and the dialogue box stretch to the edges of the screen, with the text kept where it belongs. In rooms the game draws at 4:3, the box stays 4:3 to match. Checked on the AYN Thor, with the bottom screen extended." },
-        { h: "Version 3 (November 17, 2026)", p: "Every overworld character is redrawn with xBR, a pixel-art scaler that rounds off the jagged edges while keeping each face and outline true to the original." },
-        { h: "Version 2 (November 17, 2026)", p: "All 2,451 overworld people and player sprites, read straight from the game, so every town's characters are in HD, not just the ones seen while playing." },
+        { h: "Full-width message boxes (November 18, 2026)", p: "The text boxes now reach both edges of a wide screen. A few rooms keep the old shape, and there the box keeps it, too. Tested on the AYN Thor." },
+        { h: "Version 3 (November 17, 2026)", p: "The people you meet are redrawn. The jagged edges are rounded, and each face and outline stays as it was." },
+        { h: "Version 2 (November 17, 2026)", p: "All 2,451 pictures of the people you meet and of the player are in HD." },
         { h: "Version 1 (November 17, 2026)", p: "Every map, building and animated tile in Sinnoh, read straight from the game, plus menus and battle screens. Text stays as the game's own crisp pixels. Battle Pokémon and trainer art are built while the game runs, so they cover what has been played so far." }
       ],
       pack: { file: "platinum-CPUE-v4.zip", size: "184 MB", system: "DS", code: "CPUE", sha256: "3152a54a72420d9650f7be16d0cec534caf4ed06e5322e85d79ee5b951ae6440" },
       colors: ["#8a96a8", "#2f3a52"],
-      images: { icon: "img/icon-platinum.png", art: "img/ds-plat-wide.jpg", artPos: "center", after: "img/ds-plat-after.jpg", before: "img/ds-plat-before.jpg", labels: ["Original", "HD pack"], aspect: "761 / 571", gallery: ["img/ds-plat-wide.jpg", "img/ds-plat-battle.jpg"] },
+      images: { icon: "img/games/icon-platinum.webp", logo: "img/games/ds-plat-logo.webp", card: "img/games/ds-plat-after.webp", art: "img/games/ds-plat-wide.webp", artPos: "center", after: "img/games/ds-plat-after.webp", before: "img/games/ds-plat-before.webp", labels: ["Original", "With the pack"], sizes: ["the DS's own 256 x 192 picture", "1024 x 768, with Luma Core's soft shadows"], aspect: "4 / 3", gallery: ["img/games/ds-plat-wide.webp", "img/games/ds-plat-battle.webp"] },
+      links: { download: "", source: "" }
+    },
+    {
+      id: "pokemon-black",
+      category: "ds",
+      title: "Pokémon Black",
+      platform: "Nintendo DS · optimized for Luma Core",
+      tagline: ["Unova with", "HD textures."],
+      status: "complete",
+      version: "v6",
+      progress: 100,
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
+      description:
+        "Towns, people and Pokémon are sharper. The pack is made for Luma Core, and Pokémon Black and Pokémon White share it.",
+      features: ["Texture pack with 48,593 files", "One set of images shared with Pokémon White", "The people you meet are redrawn, step by step"],
+      stats: [["Pack files", "48,593"], ["Pack size", "311 MB"]],
+      sections: [
+        { h: "Version 6 (December 26, 2026)", p: "41 images have the game's own hard edges back, most of them furniture and parts of buildings. Black no longer shows through along the stairs in the first bedroom. Every other image is unchanged." },
+        { h: "Version 5 (December 26, 2026)", p: "232 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." }
+      ],
+      pack: { file: "pokemonblack-IRBO-v6.zip", size: "311 MB", system: "DS", code: "IRBO", sha256: "15374a4e090208f3538639cf7f06085e810eda2c9862a079bae87e234b0eeaee" },
+      colors: ["#4B515C", "#1B1E26"],
+      images: { icon: "img/games/icon-black.webp", logo: "img/games/ds-black-logo.webp", card: "img/games/ds-black-after.webp", art: "", after: "img/games/ds-black-after.webp", before: "img/games/ds-black-before.webp", labels: ["Original", "With the pack"], sizes: ["the DS's own 256 x 192 picture", "1024 x 768, with Luma Core's soft shadows"], aspect: "4 / 3", gallery: [] },
+      links: { download: "", source: "" }
+    },
+    {
+      id: "pokemon-white",
+      category: "ds",
+      title: "Pokémon White",
+      platform: "Nintendo DS · optimized for Luma Core",
+      tagline: ["Unova with", "HD textures."],
+      status: "complete",
+      version: "v6",
+      progress: 100,
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
+      description:
+        "Towns, people and Pokémon are sharper. The pack is made for Luma Core, and Pokémon Black and Pokémon White share it.",
+      features: ["Texture pack with 48,593 files", "One set of images shared with Pokémon Black", "The people you meet are redrawn, step by step"],
+      stats: [["Pack files", "48,593"], ["Pack size", "311 MB"]],
+      sections: [
+        { h: "Version 6 (December 26, 2026)", p: "41 images have the game's own hard edges back, most of them furniture and parts of buildings. Black no longer shows through along the stairs in the first bedroom. Every other image is unchanged." },
+        { h: "Version 5 (December 26, 2026)", p: "232 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." }
+      ],
+      pack: { file: "pokemonwhite-IRAO-v6.zip", size: "311 MB", system: "DS", code: "IRAO", sha256: "e0e626f760505be177231f9a001faec22c981af0e02568330de52c1eab7b1fb1" },
+      colors: ["#B9C6D6", "#6F8096"],
+      images: { icon: "img/games/icon-white.webp", logo: "img/games/ds-white-logo.webp", card: "img/games/ds-white-after.webp", art: "", after: "img/games/ds-white-town.webp", before: "img/games/ds-white-town-px.webp", labels: ["Original", "With the pack"], sizes: ["the DS's own 256 x 192 picture", "1024 x 768, with Luma Core's soft shadows"], aspect: "4 / 3", gallery: [] },
       links: { download: "", source: "" }
     },
     {
@@ -513,360 +472,63 @@ window.LUMA = {
       status: "complete",
       version: "v6",
       progress: 100,
-      note: "The HD pack installs from the Luma Shop inside Luma Core.",
+      note: "The texture pack installs from the Luma Shop inside Luma Core.",
       description:
-        "Mario Kart DS, tuned for the AYN Thor. Luma Core adds an HD texture pack and widescreen, so races fill the top screen instead of sitting in a 4:3 box.",
-      features: ["HD texture pack with 15,737 files, covering every course and battle stage", "Widescreen racing", "Tuned for the AYN Thor's two screens"],
+        "Two things change. Every course is sharper, and races fill your whole screen instead of sitting between black bars. It’s tuned for the AYN Thor.",
+      features: ["Texture pack with 15,737 files, covering every course and battle stage", "Widescreen racing", "Tuned for the AYN Thor's two screens"],
       stats: [["Pack files", "15,737"], ["Pack size", "180 MB"]],
       sections: [
         { h: "Version 6 (December 26, 2026)", p: "30 images repaired: see-through parts, like shadows, windows, water and glows, have their own colors back. They came out too pale or in the wrong color before. Every other image is unchanged." },
-        { h: "Version 5 (November 17, 2026)", p: "Six textures that the upscale had smoothed flat, including the Peach Gardens start-line pavement, get their fine grain back. Checked in the desktop build." },
-        { h: "Version 4 (November 17, 2026)", p: "Three tiny course textures go back to the original pixels, so their edges no longer smear. Checked in the desktop build." },
+        { h: "Version 5 (November 17, 2026)", p: "Six textures that the upscale had smoothed flat, including the Peach Gardens start-line pavement, get their fine grain back." },
+        { h: "Version 4 (November 17, 2026)", p: "Three tiny course textures go back to the original pixels, so their edges no longer smear." },
         { h: "Version 3 (November 17, 2026)", p: "Every course in HD: all 32 Grand Prix courses, the 7 battle stages and the mission stages, with their textures read straight from the game and upscaled the same way as version 2. Rainbow Road, Bowser Castle, Tick-Tock Clock, Airship Fortress and the rest are in HD for the first time." },
         { h: "Version 2 (November 16, 2026)", p: "Eight more courses in HD (Mario Circuit, Delfino Square, Cheep Cheep Beach, Peach Gardens and four retro courses), plus Figure-8 Circuit's missing art. Small sprites and the course maps are redrawn pixel-sharp, so a flower bed keeps one style. Tested on the AYN Thor." }
       ],
       pack: { file: "mariokartds-AMCE-v6.zip", size: "180 MB", system: "DS", code: "AMCE", sha256: "8fdf679df495419285df9a1b525912adeee06a312b5e67499e40e15d0cbe74f5" },
       colors: ["#e04a3a", "#1f4fa8"],
-      images: { icon: "img/icon-mariokartds.png", art: "img/ds-mk-wide.jpg", artPos: "center 40%", after: "img/ds-mk-wide.jpg", before: "img/ds-mk-43.jpg", labels: ["4:3", "Widescreen"], aspect: "16 / 9", gallery: ["img/ds-mk-select.jpg"] },
+      images: { icon: "img/games/icon-mariokartds.webp", card: "img/games/ds-mk-title.webp", whole: true, art: "img/games/ds-mk-wide.webp", artPos: "center 40%", after: "img/games/ds-mk-after.webp", before: "img/games/ds-mk-before.webp", labels: ["Original", "With the pack"], sizes: ["the DS's own 256 x 192 picture", "1024 x 768, with Luma Core's soft shadows"], aspect: "4 / 3", gallery: ["img/games/ds-mk-wide.webp", "img/games/ds-mk-select.webp"] },
       links: { download: "", source: "" }
     },
 
-    /* ---------- Apps, features and patches ---------- */
-    {
-      id: "luma-core",
-      category: "app",
-      title: "Luma Core",
-      platform: "Android app · AYN Thor",
-      tagline: ["Two screens.", "One home for everything."],
-      status: "dev",
-      version: "v0.1.0",
-      progress: null,
-      note: "Not publicly released yet.",
-      description:
-        "Luma Core turns a dual-screen handheld into a game console with a 3DS-style Home. Game Boy, Game Boy Color, Game Boy Advance, DS and 3DS games share one shelf, and both screens are used everywhere. It builds on the open-source melonDS, Azahar and mGBA emulators.",
-      features: [
-        "My Home: a 3DS-style grid for games and Luma apps",
-        "Animated 3DS banners and e-manuals on the Home screen",
-        "Luma Shop for texture packs and more",
-        "Luma Pass, Luma Dex and Luma Friends",
-        "Quick Resume between games",
-        "HD texture packs and widescreen for DS games"
-      ],
-      sections: [
-        { h: "Home on two screens", p: "The bottom screen has the Home bar, a grid of tiles and an Open bar. The top screen shows the highlighted game's banner, artwork or logo, with the time, battery and Wi-Fi. L and R switch tabs: Home, Games, Forged, Notifications, Friends and Apps, plus optional Quick Resume, Recent, Favorites and Achievements." },
-        { h: "My Home", p: "Your own Home tab, laid out like a 3DS HOME Menu. Each space holds a game, a folder, a badge or one of Luma Core's apps. Pick a tile up with Y to move it; rest one game on another to make a folder. Your layout survives a reinstall." },
-        { h: "Playing games", list: [
-          "DS, 3DS and Game Boy games each run in Luma Core's own player, using both screens.",
-          "Save states come with a picture and date: a quick slot, numbered slots and Where you quit.",
-          "Press Home during a game and it pauses behind Home in a small window; press Home again to go straight back in.",
-          "Quick Resume lists your last 3 games and starts each right where you quit."
-        ] },
-        { h: "Forged games and companions", p: "Forged games are the ones Luma Core made something for: DS games it optimized, 3DS games with its own 4K texture packs, and Game Boy and Game Boy Advance games with a companion that fills the bottom screen with your party, items or map while you play on top." },
-        { h: "More Luma apps", list: [
-          "Luma Shop: Luma Core's apps, extras and texture packs in one list.",
-          "Luma Dex: a Pokémon save viewer and editor with a Bank.",
-          "Luma Pass: StreetPass by file for your 3DS games.",
-          "Luma Friends: friend codes and cards between Luma Core players, with no account and no server."
-        ] },
-        { h: "Import from another emulator", list: [
-          "From Azahar: texture packs, mods, cheats, 3DS saves and a few settings, on Settings > 3DS.",
-          "From melonDS: saves, on Settings > DS.",
-          "First-time setup offers both in one step, and each import shows what it found and what it left alone."
-        ] },
-        { h: "Careful with your saves", p: "A safety review on November 15, 2026 led to fixes for restoring save backups, Bank moves in Luma Dex, the Luma Shop's installer and recovery after a crash." },
-        { h: "Devices", p: "Written for the AYN Thor. It also runs on other dual-screen handhelds such as the Retroid Pocket Duo, and on phones, where both screens share one display." },
-        { h: "Privacy", p: "Luma Core has no servers of its own: no analytics, ads, tracking or accounts. Everything stays on the device, and it goes online only for features you use." }
-      ],
-      guide: [["First-time setup", "first-time-setup"], ["Home and the Home bar", "home-and-the-home-bar"], ["My Home", "my-home"], ["Playing games", "playing-games"], ["Quick Resume", "quick-resume"], ["Importing from Azahar and melonDS", "importing-from-azahar-and-melonds"], ["Forged games", "forged-games"], ["Companions", "companions"], ["Settings", "settings"]],
-      colors: ["#8f7bff", "#2ad4c4"],
-      images: {
-        icon: "img/logo-icon.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", logo: "img/logo-banner.png",
-        after: "img/app-my-home.jpg",
-        before: "",
-        aspect: "1240 / 1080",
-        gallery: ["guide/img/games-systems.jpg", "guide/img/quick-resume.jpg", "guide/img/forged-tab.jpg", "guide/img/suspend-window.jpg", "guide/img/companion-golden-sun.jpg", "guide/img/achievements-popup.jpg", "guide/img/luma-dex.jpg", "guide/img/friends-luma-card.jpg"]
-      },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-shop",
-      category: "app",
-      title: "Luma Shop",
-      platform: "Luma Core Home app",
-      tagline: ["Apps, extras and texture packs,", "in one list."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core.",
-      description:
-        "The Luma Shop is where Luma Core's own apps, extras and texture packs live. The top screen shows the highlighted item with its status; the bottom screen is the list.",
-      features: [
-        "Apps: Luma Themes, Luma Saves, Luma Dex, Luma Friends, Luma Achievements and Luma Pass",
-        "Extras: Golden Sun - Dual Screen Companion and the Dragon Quest XI English Patch (beta)",
-        "Texture packs for eight 3DS games including Dragon Quest XI, Pokémon HeartGold, Pokémon SoulSilver, Pokémon Platinum and Mario Kart DS",
-        "Downloads that carry on in the background"
-      ],
-      sections: [
-        { h: "Apps", p: "Installing a Luma app needs no download. If you took a tile off My Home, Put back returns it to the first empty space. Luma Dex starts uninstalled; the others start on My Home." },
-        { h: "Texture packs", list: [
-          "You need your own copy of the game, or the shop shows Game not found.",
-          "Leave the shop and downloads carry on, with a notification you can pause from.",
-          "Each download is checked before it installs, and needs about twice the pack's size free.",
-          "Replace with ours moves someone else's pack to `textures-backup` in Luma Core's app storage and never deletes it."
-        ] },
-        { h: "Uninstalling", p: "Uninstalling asks first, and asks again before deleting anything you made. Every question starts on Cancel or keep, and your saves always stay." }
-      ],
-      guide: [["Luma Shop", "luma-shop"], ["Forged games", "forged-games"], ["Notifications", "notifications"]],
-      colors: ["#c95bd6", "#5a2a8f"],
-      images: { icon: "img/tile-shop.webp", art: "img/art/vista-moon.jpg", artPos: "center 35%", feature: "img/tile-shop.webp", after: "guide/img/shop.jpg", before: "", aspect: "1240 / 1080", gallery: [] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-saves",
-      category: "app",
-      title: "Luma Saves",
-      platform: "Luma Core Home app",
-      tagline: ["Every save and save state,", "all in one place."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core.",
-      description:
-        "Luma Saves keeps every DS, Game Boy, Game Boy Advance and 3DS save and save state in one place. Back up, rename, export and import saves, or send them to the trash and restore them later.",
-      features: [
-        "Tabs for All, GB / GBA, DS, 3DS and Trash",
-        "Backups, rename, export and import",
-        "Read-only viewers for supported games (trainer, party, badges)",
-        "Money and item editors for supported games, with a backup made first"
-      ],
-      sections: [
-        { h: "How it works", list: [
-          "In the games list, A opens a game, X backs it up and Y refreshes.",
-          "Inside a game, A opens Options: View save, Edit, Back up, Restore a backup, Export, Import and Delete.",
-          "Deleted saves go to the Trash, where you can put them back. Deleting for good asks twice."
-        ] },
-        { h: "Money and item editors", chips: ["Pokémon FireRed", "Pokémon LeafGreen", "Pokémon Emerald", "Pokémon Crystal", "Golden Sun", "Golden Sun: The Lost Age"] },
-        { h: "Viewing and editing", p: "View save is read only: for Pokémon it shows the trainer, party and badges; for Golden Sun the party, Djinn and coins. Money and items can be edited in Pokémon FireRed, LeafGreen, Emerald and Crystal, and coins and items in Golden Sun and The Lost Age." },
-        { h: "Built to be safe", list: [
-          "Restore, import and every edit back up the current save first.",
-          "A game paused behind Home is left alone until you close it.",
-          "Backups live in `LumaCore/luma-saves/backups` until you delete them.",
-          "Luma Core also backs up a DS or 3DS save automatically before the game starts, if it changed."
-        ] }
-      ],
-      guide: [["Luma Saves", "luma-saves"], ["Luma Dex", "luma-dex"], ["Where are my files?", "troubleshooting-and-faq"]],
-      colors: ["#4f7be8", "#1c3a7a"],
-      images: { icon: "img/tile-saves.webp", art: "img/art/vista-purple.jpg", artPos: "center 35%", feature: "img/tile-saves.webp", after: "img/app-luma-saves.jpg", before: "", aspect: "1280 / 435", gallery: ["img/app-luma-saves-viewer.jpg"] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-themes",
-      category: "app",
-      title: "Luma Themes",
-      platform: "Luma Core Home app",
-      tagline: ["Make the home screen", "your own."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core.",
-      description:
-        "Luma Themes is the one place for how Luma Core looks. Use real 3DS HOME Menu themes with previews on both screens, or change Luma Core's own system theme and Home bar style.",
-      features: [
-        "3DS themes with previews on both screens",
-        "Browse themes, or build your own",
-        "Theme sounds",
-        "System theme and Home bar style"
-      ],
-      sections: [
-        { h: "3DS themes", p: "Real 3DS HOME Menu themes. Installed themes previews yours on both screens, Get themes on ThemePlaza opens the site inside Luma Core so you can download themes, and Build a theme makes your own from parts. A theme's own sounds and music can be on or off, Theme shuffle picks another of your themes each time Home comes back, and you can choose a boot screen and badges." },
-        { h: "System theme", p: "Luma Core's own look: Light or Dark Home colors, your favorite color, the Home bar style, your own pictures as top and bottom wallpapers, grid size, the bar's icon style and color, the button style used in hints, and the 3DS banner jingle." },
-        { h: "Reimagined", p: "Luma Core's own white Home bar, with every icon in its own color. It is the default. Your theme's colors gives the bar the colors of the applied 3DS theme instead." },
-        { h: "Readable on any theme", p: "Loose text gets a backdrop box behind it on every theme, so it stays readable over a busy wallpaper." },
-        { h: "Credit where it's due", p: "Every theme is made by its author. Press Y on a theme to open its ThemePlaza page, which credits them." }
-      ],
-      guide: [["Luma Themes", "luma-themes"], ["Home and the Home bar", "home-and-the-home-bar"], ["Settings", "settings"]],
-      colors: ["#a06bff", "#4a2fb0"],
-      images: { icon: "img/tile-themes.webp", art: "img/art/vista-rainbow.jpg", artPos: "center 35%", feature: "img/tile-themes.webp", after: "img/app-themes-3ds.jpg", before: "", aspect: "1280 / 435", gallery: ["img/app-themes-system.jpg", "img/art/vista-moon.jpg", "img/art/vista-purple.jpg", "img/art/vista-rainbow.jpg"] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-dex",
-      category: "app",
-      title: "Luma Dex",
-      platform: "Luma Core Home app",
-      tagline: ["Every Pokémon you've caught,", "across your saves."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core. Install it from the Luma Shop.",
-      description:
-        "Luma Dex is a Pokémon save viewer, editor and Bank, from Red and Blue through Ultra Sun and Ultra Moon. It reads the saves Luma Core makes, with names and pictures from your own ROMs, and shows each Pokémon in detail on the top screen.",
-      features: [
-        "Tabs for Saves, Boxes, Pokédex, Living Dex, Bank and History",
-        "Read and edit from Red and Blue through X, Y, Omega Ruby and Alpha Sapphire",
-        "A Bank for moving Pokémon between saves, and Luma Park for moving them on a generation",
-        "Sun, Moon, Ultra Sun and Ultra Moon: view, and copy into the Bank",
-        "A check on every Pokémon: Looks fine, Unusual or Can't happen"
-      ],
-      sections: [
-        { h: "Read and edit", chips: ["Red", "Blue", "Yellow", "Gold", "Silver", "Crystal", "Ruby", "Sapphire", "FireRed", "LeafGreen", "Emerald", "Diamond", "Pearl", "Platinum", "HeartGold", "SoulSilver", "Black", "White", "Black 2", "White 2", "X", "Y", "Omega Ruby", "Alpha Sapphire"] },
-        { h: "View and copy into the Bank", chips: ["Sun", "Moon", "Ultra Sun", "Ultra Moon"] },
-        { h: "Editing", p: "Change a Pokémon's nickname, held item, the moves it can learn, IVs and EVs, and level, with its stats worked out again. That now covers the party and boxes of the Game Boy, Game Boy Advance and DS games and of X, Y, Omega Ruby and Alpha Sapphire. Eggs aren't edited, and edits that can't happen are refused." },
-        { h: "The Bank", p: "Luma Dex's own boxes, kept outside every game. Copy into the Bank works from any game and leaves the save unchanged. Moving into the Bank and putting a Pokémon into a save work from Red and Blue through X, Y, Omega Ruby and Alpha Sapphire. The Living Dex counts what is in the Bank too." },
-        { h: "Luma Park", list: [
-          "Move Pokémon forward a generation: 3 to 4, 4 to 5 and 5 to 6.",
-          "Open it from the Bank tab, pick up to six, and catch them in Luma Core's own park scene.",
-          "It only goes one way, and Luma Dex warns you before it starts.",
-          "Every catch is listed in History."
-        ] },
-        { h: "From your own games", list: [
-          "Every save shows its lead Pokémon's sprite.",
-          "For the 3DS games, level-up moves, the TM and HM list and move PP are read from your own ROM, and the check on each Pokémon covers 3DS moves."
-        ] },
-        { h: "Built to be safe", list: [
-          "Only real releases with good checksums are written.",
-          "A Luma Saves backup is made first, and the new save is checked before and after it's written.",
-          "A move copies before it removes, so an interruption leaves a copy, never a loss.",
-          "Every change is in History, and Put back undoes it."
-        ] }
-      ],
-      guide: [["Luma Dex", "luma-dex"], ["Luma Park", "luma-park"], ["Luma Saves", "luma-saves"], ["Luma Shop", "luma-shop"]],
-      colors: ["#e8584f", "#7a2330"],
-      images: { icon: "img/tile-dex.webp", art: "img/art/vista-rainbow.jpg", artPos: "center 35%", feature: "img/tile-dex.webp", after: "guide/img/luma-dex.jpg", before: "", aspect: "1280 / 435", gallery: ["guide/img/luma-dex-editor.jpg", "img/dex-park.jpg", "img/dex-park-caught.jpg"] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-pass",
-      category: "app",
-      title: "Luma Pass",
-      platform: "Luma Core Home app",
-      tagline: ["StreetPass by file,", "for your 3DS games."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core.",
-      description:
-        "Luma Pass is StreetPass by file. Your Mii, greetings, ghosts and town go into a pass file for friends, and friends' passes become visitors in your games. Nothing is uploaded.",
-      features: [
-        "Export a pass for the games you pick, then share it",
-        "Import friends' passes one at a time or all at once",
-        "Works both ways with AzaharPlus's ZipPass",
-        "Undo the last change"
-      ],
-      sections: [
-        { h: "How it works", list: [
-          "Export my pass: pick games, make the pass, then share it. Your pass is kept in `LumaCore/zippass/mine`.",
-          "Import passes: finds passes in `LumaCore/zippass` and Downloads, or choose a file yourself.",
-          "Only games with StreetPass turned on in the game take visitors."
-        ] },
-        { h: "Built to be safe", p: "StreetPass is backed up before every import, with the last 5 kept, and Undo puts the newest back. Close any 3DS game before importing." },
-        { h: "With Luma Friends", p: "Luma Friends' Nearby can swap passes too: trade cards with someone on the same Wi-Fi and your last exported pass can go along with it." }
-      ],
-      guide: [["Luma Pass", "luma-pass"], ["Luma Friends", "luma-friends-and-the-friends-tab"], ["3DS system files", "3ds-system-files"]],
-      colors: ["#f08a3c", "#8f3d1a"],
-      images: { icon: "img/tile-pass.webp", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(150deg) saturate(1.15)", feature: "img/tile-pass.webp", after: "guide/img/luma-pass.jpg", before: "", aspect: "1280 / 720", gallery: [] },
-      links: { download: "", source: "" }
-    },
-    {
-      id: "luma-friends",
-      category: "app",
-      title: "Luma Friends",
-      platform: "Luma Core Home app",
-      tagline: ["All your friends", "in one place."],
-      status: "dev",
-      version: "",
-      progress: null,
-      note: "Part of Luma Core.",
-      description:
-        "Luma Friends puts everyone you play with in one place: Luma Core friends, your Steam friends, who you follow on RetroAchievements, and Discord. Luma friends trade cards with no account and no server. Steam Chat and Discord open on the top screen with a Luma Core dock below, and their messages show up in Luma Core's Notifications.",
-      features: [
-        "One list for Luma, Steam, RetroAchievements and Discord friends",
-        "Steam Chat and Discord open on the top screen, with a Luma Core dock on the bottom",
-        "Steam and Discord messages appear in Luma Core's Notifications",
-        "A friend code made from a key that never leaves the device",
-        "Signed cards, so nobody can change yours",
-        "Add friends by card file or QR code",
-        "Nearby: swap cards with Luma Core devices on the same Wi-Fi"
-      ],
-      sections: [
-        { h: "Every friend in one list", p: "Home's Friends tab and the Luma Friends tile show the same list. Your own Luma Friends row sits at the top with your friend code, then Discord's row, then friends who are playing, online or away, your Luma friends, and friends who are offline." },
-        { h: "Steam", list: [
-          "Your Steam friends list comes from Steam with your own Steam Web API key, which is kept encrypted. Your Steam friends list needs to be public.",
-          "With Valve's Steam Chat app installed, Open Steam Chat puts it on the top screen, with Luma Core's dock on the bottom screen. The main Steam app is used if that is the one you have.",
-          "Steam Chat opens on its chat list; it cannot jump straight to one friend's chat.",
-          "Without the app, Chat (web) opens the chat in Luma Core's own browser, with a line pointing you to the app.",
-          "A Steam friend's menu also has their Profile, Open in your browser, and Ask again to refresh who is online."
-        ] },
-        { h: "Discord", list: [
-          "With the Discord app installed, opening Discord's row puts the real Discord app on the top screen.",
-          "Luma Core's dock sits on the bottom screen: Back to Luma, Discord on top, and your latest Discord messages.",
-          "Without the app, Discord's web app opens in Luma Core's own browser, with a Get the Discord app option.",
-          "You sign in to Discord yourself. Luma Core never sees your password."
-        ] },
-        { h: "The dock", p: "While Steam Chat or Discord is on the top screen, the bottom screen becomes a small Luma Core dock. Back to Luma returns you to Home, the second button brings the app back to the front, and the latest messages are listed underneath. The dock closes by itself when you go back to Home." },
-        { h: "Messages in Notifications", list: [
-          "Discord and Steam messages are listed in Home's Notifications tab, alongside downloads and achievements, and count toward the dot on the bar.",
-          "A Discord entry shows who or where it came from, a one-line preview, the time and the sender's small picture. Unread messages from one conversation fold into a single entry.",
-          "Luma Core keeps the last 20 Discord conversations.",
-          "It is linked both ways: read a message in the app or clear it from Android's list and it leaves Notifications too; clear it in Luma Core and it leaves Android's list.",
-          "Swipe a notification to the right to clear just that one.",
-          "Each kind has its own switch in Settings, under General and then Notifications."
-        ] },
-        { h: "You stay in control", list: [
-          "Reading messages needs Android's Notification access for Luma Core. It is off until you turn it on yourself, and Luma Core explains why before sending you to Android's page.",
-          "Luma Core passes over every other app's notifications. It never posts, answers or dismisses anything for you.",
-          "Forget them deletes the messages Luma Core has kept, even after you turn access off."
-        ] },
-        { h: "RetroAchievements", p: "The people you follow on RetroAchievements appear in the same list, using your own RetroAchievements web key rather than your password. Their pages open in Luma Core's own browser." },
-        { h: "Your card", p: "You choose what your card shares, each part on or off: favorite games, recently played, achievements, your RetroAchievements name and total playtime. Share it as a QR code or as a file through any app." },
-        { h: "Nearby", p: "The Nearby tab finds other Luma Core devices on the same Wi-Fi while it is open. Ask to swap, check that both screens show the same 4-digit number, and the cards trade, encrypted." },
-        { h: "Private by design", p: "Nothing is uploaded: a card goes only where you send it. You can remove or block anyone at any time, and Reset my Luma identity gives you a new code." },
-        { h: "Planned", p: "Live status for Luma friends and one-step Discord friend requests are planned for a later version. Until then, Luma friends show without a live status." }
-      ],
-      guide: [["Luma Friends and the Friends tab", "luma-friends-and-the-friends-tab"], ["Notifications", "notifications"], ["Luma Pass", "luma-pass"], ["Privacy", "privacy"]],
-      colors: ["#f06aa0", "#7a2a5e"],
-      images: { icon: "img/tile-friends.webp", art: "img/art/vista-purple.jpg", artPos: "center 35%", artFilter: "hue-rotate(55deg) saturate(1.25)", feature: "img/tile-friends.webp", after: "guide/img/friends-luma-card.jpg", before: "", aspect: "1280 / 720", gallery: ["guide/img/friends-luma-tools.jpg", "img/friends-steam-dock.jpg", "img/friends-steam-menu.jpg"] },
-      links: { download: "", source: "" }
-    },
     {
       id: "achievements",
       category: "app",
       title: "Luma Achievements",
       platform: "Luma Core feature",
-      tagline: ["New goals", "for old favourites."],
+      tagline: ["New goals", "for old favorites."],
       status: "dev",
       version: "",
       progress: null,
       note: "Part of Luma Core.",
       description:
-        "Luma Core has its own set of 43 achievements worth 450 points, in Bronze, Silver, Gold and Platinum tiers, earned for play time, your library and trying features. They sit next to per-game 3DS achievement sets and RetroAchievements in one Achievements tab.",
+        "Achievements are goals to reach while you play. Luma Core has 44 of its own, for playing, adding games and trying things out. Three 3DS games have more.",
       features: [
-        "43 Luma achievements, 450 points",
-        "Bronze, Silver, Gold and Platinum tiers",
-        "Achievement sets for 3DS games",
-        "RetroAchievements sign-in",
-        "Stored offline on your device"
+        "44 Luma achievements, 475 points",
+        "Bronze, Silver, Gold and Platinum",
+        "Goals for three 3DS games",
+        "RetroAchievements, with your own account",
+        "Works without the Internet"
       ],
-      stats: [["Achievements", "43"], ["Points", "450"]],
+      stats: [["Achievements", "44"], ["Points", "475"]],
       sections: [
-        { h: "Three sources, one tab", p: "The Achievements tab and the Luma Achievements tile show your games with achievements. L and R switch the source: All, RetroAchievements or 3DS. The list opens offline from the last answer." },
-        { h: "Luma Core's own", p: "43 achievements for playing, your library, My Home, themes and more. They stay on the device, are never sent anywhere, and survive a reinstall. Pop-ups wait for a menu, never during a game." },
-        { h: "3DS games", p: "Luma Core's own sets, starting with Super Mario 3D Land (USA): a pop-up at start shows how many you have, then unlock pop-ups appear during the game." },
-        { h: "More on the way", p: "Achievement support for more 3DS games is planned, and the existing sets will keep growing. Like everything in Luma Core, this is a continuous work in progress." },
-        { h: "RetroAchievements", p: "For DS, Game Boy, Game Boy Color and Game Boy Advance games. Sign in with your own account; only a token is kept. Hardcore mode is on by default, which blocks loading save states. Unlocks earned offline are sent when you are back online." }
+        { h: "See them all in one place", p: "Open Achievements to see every game that has some. L and R sort the list: by system, by the ones you got last, or by how close you are to 100%. It opens without the Internet, too." },
+        { h: "44 goals from Luma Core", p: "You get them for playing, filling your library, building My Home and more. They stay on your device, even if you reinstall Luma Core. Their notes wait until you're back on Home." },
+        { h: "Three 3DS games have their own", p: "Super Mario 3D Land, New Super Mario Bros. 2 and Mario Kart 7. You see how many you have when the game starts, and a small note shows while you play when you earn one." },
+        { h: "More are planned", p: "We want to add more 3DS games, and more goals for these three." },
+        { h: "RetroAchievements for older games", p: "RetroAchievements is a free website with goals for older games: Game Boy, Game Boy Color, Game Boy Advance and DS. Sign in with your own account. Hardcore mode is on at first: no cheats and no loading of save states. You can turn it off. What you earn without the Internet is sent later." }
       ],
       guide: [["Achievements and RetroAchievements", "achievements-and-retroachievements"], ["Quick Resume", "quick-resume"], ["Notifications", "notifications"]],
       /* Every Luma Core achievement, as listed in the app: [badge file, name, how to earn it, tier, group] */
       wall: {
-        title: "All 43 achievements",
-        text: "Every Luma Core achievement has its own badge. The rim shows its tier: Bronze is worth 5 points, Silver 10, Gold 25 and Platinum 50, for 450 in all.",
+        title: "All 44 achievements",
+        text: "Every Luma Core achievement has its own badge. The rim shows its tier: Bronze is worth 5 points, Silver 10, Gold 25 and Platinum 50, for 475 in all.",
         items: [
           ["first_ds", "Pocket Classic", "Play your first DS game.", "bronze", "Getting started"],
           ["first_3ds", "Depth Perception", "Play your first 3DS game.", "bronze", "Getting started"],
           ["first_gb", "Cartridge Days", "Play your first Game Boy, Game Boy Color or Game Boy Advance game.", "bronze", "Getting started"],
           ["trifecta", "Three of a Kind", "Play a DS game, a 3DS game and a Game Boy family game.", "silver", "Getting started"],
-          ["extra", "Something Extra", "Play one of Luma Core's Extras.", "bronze", "Getting started"],
-          ["forged", "Forged in Light", "Play a Forged game.", "silver", "Getting started"],
+          ["extra", "Something Extra", "Play Luma's Golden Sun companion or use its Dragon Quest XI patch.", "bronze", "Getting started"],
+          ["forged", "Finely Tuned", "Play a Forged game.", "silver", "Getting started"],
           ["time_1h", "Warming Up", "Play for 1 hour in total.", "bronze", "Play time"],
           ["time_10h", "Settling In", "Play for 10 hours in total.", "silver", "Play time"],
           ["time_50h", "Devoted", "Play for 50 hours in total.", "gold", "Play time"],
@@ -885,7 +547,7 @@ window.LUMA = {
           ["library_500", "Archivist", "Have 500 games in your library.", "silver", "Library"],
           ["favorites_5", "Top Picks", "Mark 5 games as favorites.", "bronze", "Library"],
           ["game_info", "Curator", "Edit a game's info or cover.", "bronze", "Library"],
-          ["artwork", "Picture Perfect", "Get artwork for a game from ScreenScraper or SteamGridDB.", "bronze", "Library"],
+          ["artwork", "Picture Perfect", "Get artwork for a game.", "bronze", "Library"],
           ["home_10", "Home Sweet Home", "Have 10 games and apps on My Home.", "bronze", "My Home"],
           ["home_folder", "Filing System", "Make a folder on My Home.", "bronze", "My Home"],
           ["home_badge", "Badge Collector", "Place a badge on My Home.", "bronze", "My Home"],
@@ -897,17 +559,18 @@ window.LUMA = {
           ["mii", "Mii, Myself", "Make a Mii in Mii Maker.", "silver", "3DS"],
           ["zippass_out", "Pass It On", "Export a Luma Pass for your friends.", "bronze", "3DS"],
           ["zippass_in", "Hello, Stranger", "Import a friend's Luma Pass.", "bronze", "3DS"],
-          ["texture_pack", "High Definition", "Play a game with an HD texture pack.", "silver", "3DS"],
+          ["texture_pack", "High Definition", "Play a game with a texture pack.", "silver", "3DS"],
           ["save_state", "Save Anywhere", "Make a save state yourself.", "bronze", "Emulation"],
           ["ra_signin", "Retro Roots", "Sign in to RetroAchievements.", "bronze", "Achievements"],
           ["ra_unlock", "Achievement Hunter", "Earn a RetroAchievements achievement in Luma Core.", "silver", "Achievements"],
           ["game_achievement", "Luma Laurels", "Earn one of Luma Core's in-game 3DS achievements.", "silver", "Achievements"],
           ["completionist", "Shining Star", "Unlock 30 other Luma Core achievements.", "platinum", "Achievements"],
-          ["manual", "Read the Manual", "Open a 3DS game's electronic manual.", "bronze", "3DS"]
+          ["manual", "Read the Manual", "Open a 3DS game's electronic manual.", "bronze", "3DS"],
+          ["made_3ds", "It's a 3DS Now!", "Finish all six steps of Make it a 3DS.", "gold", "3DS"]
         ]
       },
       colors: ["#ffc94d", "#d1632f"],
-      images: { icon: "img/tile-achievements.webp", art: "img/art/vista-rainbow.jpg", artPos: "center 35%", artFilter: "sepia(0.65) saturate(1.7) hue-rotate(-12deg)", feature: "img/tile-achievements.webp", after: "img/app-achievements.jpg", before: "", aspect: "1280 / 1421", gallery: ["img/app-achievements-popup.jpg"] },
+      images: { icon: "img/ui/k_achievements.webp", art: "", after: "img/ui/now_b.webp", before: "", aspect: "1240 / 1080", gallery: [] },
       links: { download: "", source: "" }
     },
     {
@@ -915,25 +578,25 @@ window.LUMA = {
       category: "app",
       title: "Dragon Quest XI English Patch",
       platform: "Nintendo 3DS · translation patch",
-      tagline: ["The 3DS version, in English.", "Beta: translation in progress."],
+      tagline: ["Dragon Quest XI: Echoes of an Elusive Age for 3DS, in English.", "Beta: translation in progress."],
       status: "beta",
       version: "v0.1.51",
       progress: null,
       note: "Beta: the English translation is still being worked on. Patchers for Windows, Linux, Steam Deck, macOS and Android; also built into Luma Core.",
       notice: "This is a beta. We are still working on the English translation, so some text is unfinished and will change between versions.",
       description:
-        "A beta English translation patch for the Nintendo 3DS version of Dragon Quest XI, which was only released in Japan. The translation is still in progress. Patch your own copy on a PC, on an Android device with the patcher app, or straight from the Luma Shop inside Luma Core.",
+        "A beta English translation patch for the Nintendo 3DS version of Dragon Quest XI: Echoes of an Elusive Age, which was only released in Japan. The translation is still in progress. Patch your own copy on a PC, on an Android device with the patcher app, or straight from the Luma Shop inside Luma Core.",
       features: [
         "English text for the Japan-only 3DS release (beta, still in progress)",
         "Android patcher app: patch on the handheld, no PC needed",
         "Built into Luma Core through the Luma Shop",
-        "Optional HD texture pack, downloadable from the Luma Shop",
+        "Optional texture pack, downloadable from the Luma Shop",
         "Patchers for Windows, Linux, Steam Deck and macOS"
       ],
-      stats: [["Patch", "v0.1.51"], ["HD pack files", "15,460"], ["HD pack size", "4.77 GB"]],
+      stats: [["Patch", "v0.1.51"], ["Texture pack files", "15,460"], ["Texture pack size", "4.77 GB"]],
       /* Our own video files, played on the page: [file, poster picture, title, line underneath] */
       clips: [
-        ["video/dqxi-english-patch-v0.1.44.mp4", "video/dqxi-english-patch-v0.1.44-poster.jpg", "The journey so far: v0.1.44", "Two minutes through all three acts in English. The music is an original piece made for the video."]
+        ["video/dqxi-english-patch-v0.1.44.mp4", "video/dqxi-english-patch-v0.1.44-poster.webp", "The journey so far: v0.1.44", "Two minutes through all three acts in English. The music is an original piece made for the video."]
       ],
       videos: [
         ["JagQnseBXvo", "The English patch in action"],
@@ -945,7 +608,7 @@ window.LUMA = {
           "2D mode: the \"Needs Pep\" bar and the description in the battle Link menu no longer have squashed, overlapping letters.",
           "Includes the shop crash fix from v0.1.50. Patch again with v0.1.51; your save is fine.",
           "We have only seen the new plates in a preview picture. If you play Draconian Quest, a screenshot would be very welcome.",
-          "The HD texture pack still works. The title-screen file for v0.1.51 is in the release and in the Luma Shop's add-on."
+          "The texture pack still works. The title-screen file for v0.1.51 is in the release and in the Luma Shop's add-on."
         ] },
         { h: "New in v0.1.50 (December 21, 2026)", list: [
           "Crash fix, please update: after buying or selling in a shop, the game could crash at \"Who will carry it?\" when the cursor moved down to Bag. Some of our menu windows had text boxes larger than the game expects; they are back to their original sizes.",
@@ -960,14 +623,14 @@ window.LUMA = {
         { h: "New in v0.1.48 (December 10, 2026)", list: [
           "Crash fix, please update: 0.1.47 crashed on a real 3DS after the prison break, when Erik and the hero walk on from the water under Heliodor Castle. Two map pictures had been damaged by a tool bug; both are repaired, the tool is fixed, and every picture, layout and animation in the patch was checked.",
           "Emulators weren't affected, but the fix is in every version. Patch again with v0.1.48; your save is fine.",
-          "HD texture pack v0.1.2 (the grass fix) is now in the GitHub release too. The pack itself is unchanged; the title-screen file for v0.1.48 is in the release and in the Luma Shop's add-on."
+          "Texture pack v0.1.2 (the grass fix) is now in the GitHub release too. The pack itself is unchanged; the title-screen file for v0.1.48 is in the release and in the Luma Shop's add-on."
         ] },
         { h: "New in v0.1.47 (November 23, 2026)", list: [
           "Map labels: \"Heliodorian Foothills\" no longer wraps or looks cut off, and a few other long labels are smaller so they fit.",
           "A full scan turned up three more small fixes: Banish, Door of Departure, and the width of some 2D labels.",
           "Repair old save now also fixes the name \"Humphre\" (Vince) that an old save shows in battle.",
           "Includes everything from v0.1.46. Make a new game, or patch again with this version.",
-          "The HD texture pack still works. The title-screen file for v0.1.47 is in the release and in the Luma Shop's add-on."
+          "The texture pack still works. The title-screen file for v0.1.47 is in the release and in the Luma Shop's add-on."
         ] },
         { h: "New in v0.1.46 (November 17, 2026)", list: [
           "Layout fixes from Sola's level 99 save.",
@@ -976,7 +639,7 @@ window.LUMA = {
           "Battle skill and spell lists use a smaller font, so long names like Blade of Ultimate Power stay on their row.",
           "The \"Da and Son's House\" map label uses a smaller font.",
           "Includes everything from v0.1.45. Make a new game, or patch again with this version.",
-          "The HD texture pack still works. The title-screen file for v0.1.46 is in the release and in the Luma Shop's add-on."
+          "The texture pack still works. The title-screen file for v0.1.46 is in the release and in the Luma Shop's add-on."
         ] },
         { h: "New in v0.1.45 (November 16, 2026)", list: [
           "A tester, Sola, played the whole game to 99.9% and every menu of that save was gone through.",
@@ -995,23 +658,23 @@ window.LUMA = {
           "Stats screen: the equipment list no longer wraps the +3 of long item names.",
           "Forge Record lists use a smaller font, so long item names are not cut off.",
           "Includes everything from v0.1.43. Make a new game, or patch again with this version.",
-          "The HD texture pack still works, and the title-screen file for v0.1.44 is included with the release."
+          "The texture pack still works, and the title-screen file for v0.1.44 is included with the release."
         ] },
         { h: "Fan translation", p: "This is an unofficial fan translation. It is not affiliated with Square Enix, and you need your own copy of the game." },
-        { h: "Built into Luma Core", p: "Luma Core has the patcher built in. Open the Luma Shop, go to Extras and choose Dragon Quest XI English Patch. It shows Needs your ROM until you point it at your own copy, then Set up builds the English game. The result is a 3DS game in your library and counts as a Forged game, with the gold Forged badge." },
+        { h: "Built into Luma Core", p: "Once Luma Core is out, you don't need a separate patcher. Open the Luma Shop, go to Homebrew and choose Translation for Dragon Quest XI. It shows Needs your ROM until you point it at your own copy, then Set up builds the English game. It then shows on Home with your 3DS games, and on Forged, the tab for games with extras." },
         { h: "Android patcher app", list: [
           "Install the patcher app, choose your decrypted Japanese `.3ds` or `.cia`, and press Patch.",
           "Choose the output: `.3ds` for emulators such as Azahar, or `.cia` for a 3DS.",
           "It keeps running in the background with a progress notification, and takes about 6 minutes on a Retroid Pocket Duo Lite.",
-          "For arm64 devices. It is not from the Play Store, so Android asks you to allow the install.",
+          "For 64-bit Android devices (arm64). It is not from the Play Store, so Android asks you to allow the install.",
           "Repair an old save fixes saves started on early versions of the patch, after backing up the originals."
         ] },
-        { h: "HD texture pack", list: [
-          "More than 15,000 of the game's textures upscaled 4x, made from the English-patched game so the English menus and banners are sharp too.",
+        { h: "Texture pack", list: [
+          "More than 15,000 of the game's pictures, four times as large in each direction. It's made for the English version, so the English menus and banners are sharp, too.",
           "Download and install it from the Luma Shop inside Luma Core, like the other texture packs.",
           "Optional, and for emulators only: it is not needed for the English patch and does nothing on a real 3DS.",
           "Version 4 (December 26, 2026): grass, stone, leaves and sand in 2D mode have their fine patterns back, and the 2D battle grounds and maps are redrawn. Download it here; the GitHub release gets it with the next game patch.",
-          "HD texture pack v0.1.2 (November 26, 2026): 568 grass, bush and ground textures are back to the game's original look.",
+          "Texture pack v0.1.2 (November 26, 2026): 568 grass, bush and ground textures are back to the game's original look.",
           "Version 2 (November 16, 2026): the 961 small character sprites are redrawn pixel-sharp instead of smoothed by the AI.",
           "Mainly for the game's 3D mode; version 4 brings the 2D mode closer to it. Still a work in progress."
         ] },
@@ -1021,9 +684,11 @@ window.LUMA = {
       pack: { open: true, file: "dqxi-0004000000199200-v4.zip", size: "4.77 GB", system: "3DS", code: "0004000000199200", sha256: "5a0fb69175c0bba902f74853b5ab17ca14edcfbbc538d2f2cab5500c2788b34d",
         addon: { file: "dqxi-title-0004000000199200-v0.1.51.zip", size: "41 MB", sha256: "0f3d6ee7a2aef4140d7ccbd8e46e34d52310c1bd7b16b3384fa9cc037330f980" } },
       github: "Exhilo62/DQXI-3DS-English-Patch", // the page reads the latest release from here
+      /* the last known answer, shown until GitHub gives a newer one; "python make/release.py" renews it before every push */
+      last: {"downloads": 4312, "seen": "2026-12-27", "tag": "v0.1.51", "date": "2026-12-25T17:48:24Z", "url": "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases/tag/v0.1.51", "assets": [{"name": "DQXI_3DS_English_Patch_Linux_v0.1.51.zip", "url": "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases/download/v0.1.51/DQXI_3DS_English_Patch_Linux_v0.1.51.zip", "size": 3193326}, {"name": "DQXI_3DS_English_Patch_v0.1.51.zip", "url": "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases/download/v0.1.51/DQXI_3DS_English_Patch_v0.1.51.zip", "size": 16274854}, {"name": "DQXI_English_Patcher_Android_v0.1.51.apk", "url": "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases/download/v0.1.51/DQXI_English_Patcher_Android_v0.1.51.apk", "size": 25355510}]},
       colors: ["#4a8fe8", "#243a8f"],
-      images: { icon: "img/icon-dqxi.png", art: "img/art/vista-moon.jpg", artPos: "center 35%", artFilter: "hue-rotate(-45deg) saturate(1.1)", feature: "img/art/dqxi-logo.png", featureWide: true, after: "img/art/dqxi-hero.jpg", before: "", aspect: "16 / 9", gallery: [] },
-      links: { download: "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases", source: "https://github.com/Exhilo62/DQXI-3DS-English-Patch", discord: "https://discord.gg/xq4H2Dz3ra" }
+      images: { icon: "img/games/icon-dqxi.webp", art: "img/games/dqxi-village.webp", feature: "img/games/dqxi-logo.webp", featureWide: true, after: "img/games/dqxi-title.webp", before: "", aspect: "1500 / 717", gallery: ["img/games/dqxi-church.webp", "img/games/dqxi-battle.webp"] },
+      links: { download: "https://github.com/Exhilo62/DQXI-3DS-English-Patch/releases", source: "https://github.com/Exhilo62/DQXI-3DS-English-Patch" }
     }
   ]
 };

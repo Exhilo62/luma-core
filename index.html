@@ -1,340 +1,224 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luma Core · A dual-screen home and 4K texture packs</title>
-  <meta name="theme-color" content="#0a0c13">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://exhilo62.github.io/luma-core/">
-  <link rel="canonical" href="https://exhilo62.github.io/luma-core/">
-  <meta property="og:site_name" content="Luma Core">
-  <meta property="og:title" content="Luma Core: a 3DS-style Home for your dual-screen handheld">
-  <meta property="og:description" content="Game Boy to 3DS on one shelf, both screens used everywhere, and our own 4K texture packs. Built for the AYN Thor.">
-  <meta property="og:image" content="https://exhilo62.github.io/luma-core/img/logo-banner.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/logo-icon.png">
-  <meta name="description" content="Luma Core: a dual-screen home for your 3DS library, plus 4K texture packs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma Core: every game, one Home</title>
+<meta name="description" content="Luma Core is a free app for Android handhelds. It plays your own games from Game Boy to Switch, and puts them all on one Home.">
+<meta name="theme-color" content="#92F0D2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luma Core">
+<meta property="og:title" content="Luma Core: every game, one Home">
+<meta property="og:description" content="Luma Core is a free app for Android handhelds. It plays your own games from Game Boy to Switch, and puts them all on one Home.">
+<meta property="og:image" content="https://exhilo62.github.io/luma-core/img/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The Luma Core logo: a smiling star flying around a planet">
+<meta property="og:url" content="https://exhilo62.github.io/luma-core/">
+<link rel="canonical" href="https://exhilo62.github.io/luma-core/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icons/luma_16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/luma_32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icons/luma_64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icons/luma_192.png">
+<link rel="apple-touch-icon" href="img/icons/touch_180.png">
+<link rel="manifest" href="site.webmanifest">
+<script>(function(){var t;try{t=localStorage.getItem("luma-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{document.documentElement.dataset.look=localStorage.getItem("luma-look")||""}catch(e){}try{if(!localStorage.getItem("luma-hidden"))document.documentElement.classList.add("luma-out")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/luma.css?v=1230b">
 </head>
 <body>
-  <!-- The opening screen: "Mage's Arcane Gazette presents Luma Core". Shown once per visit, on the plain home address only. -->
-  <script>
-    (function () {
-      var seen = false;
-      try { seen = sessionStorage.getItem("luma-gate") === "1"; } catch (e) {}
-      var force = /[?&]intro\b/.test(location.search);
-      if (force || (!seen && !location.hash)) document.documentElement.classList.add("gate-on");
-    })();
-  </script>
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Mage's Arcane Gazette presents Luma Core">
-    <div class="gate-stars" aria-hidden="true"></div>
-    <div class="gate-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="gate-inner">
-      <div class="gate-crest"><img class="gate-gazette" src="img/gazette-logo.webp" alt="" width="760" height="760"></div>
-      <p class="gate-by">Mage's Arcane Gazette</p>
-      <p class="gate-motto">News, nonsense &amp; questionable engineering</p>
-      <p class="gate-presents"><span>presents</span></p>
-      <div class="gate-hero"><img class="gate-luma" src="img/logo-banner.png" alt="Luma Core" width="1100" height="367"><span class="gate-shine" aria-hidden="true"></span></div>
-      <p class="gate-tag">A 3DS-style Home for your dual-screen handheld</p>
-      <button type="button" class="btn primary gate-enter" id="gateEnter">Enter <span aria-hidden="true">→</span></button>
-      <a class="gate-also" href="project.html?id=dqxi-english-patch">
-        <img src="img/icon-dqxi.png" alt="" width="44" height="44">
-        <span><small>Also from the Gazette</small><b>Dragon Quest XI English Patch</b></span>
-        <em>Beta</em>
-      </a>
-      <p class="gate-hint">Click anywhere, or press Enter</p>
+<script>(function(){var d=document.documentElement,s=0,ask=/[?&]intro/.test(location.search);try{s=sessionStorage.getItem("luma-intro");sessionStorage.setItem("luma-intro","1")}catch(e){}if(ask||(!s&&!location.hash&&document.referrer.indexOf(location.origin+"/")!==0))d.classList.add("intro-on")})()</script>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Mage's Arcane Gazette presents Luma Core">
+  <div class="in">
+    <div class="gz"><img src="img/ui/gazette.webp" alt="" width="440" height="440"><p><b>Mage's Arcane Gazette</b><span>News, nonsense &amp; questionable engineering</span></p><i>presents</i></div>
+    <div class="fly" aria-hidden="true"><img src="img/ui/fly.webp?v=px4" alt="" width="1019" height="881"></div>
+    <img class="lt" src="img/ui/letters.webp" alt="Luma Core" width="900" height="148">
+    <p class="tg">An Android app that plays your games, from Game Boy to Switch</p>
+    <button class="btn" type="button" id="enter">Enter</button>
+    <a class="also" href="dqxi.html"><img src="img/games/icon-dqxi-stk.webp" alt="" width="52" height="52"><span><small>Also made by us</small><b>Dragon Quest XI English Patch</b></span><em>Beta</em></a>
+    <p class="hn"><span class="k">Click anywhere, or press Enter</span><span class="t">Tap anywhere to go in</span></p>
+  </div>
+</div>
+<script>(function(){var d=document.documentElement,g=document.getElementById("intro"),b=document.getElementById("enter");if(!d.classList.contains("intro-on")){g.remove();return}
+var rest=function(v){[].forEach.call(document.body.children,function(x){if(x!==g&&!/SCRIPT|DIALOG/.test(x.tagName))x.inert=v})};
+document.addEventListener("DOMContentLoaded",function(){if(g.isConnected&&!g.dataset.out)rest(true)});b.focus({preventScroll:true});
+function go(){if(g.dataset.out)return;g.dataset.out=1;rest(false);d.classList.add("intro-out");document.removeEventListener("keydown",key,true);
+setTimeout(function(){d.classList.remove("intro-on","intro-out");g.remove()},matchMedia("(prefers-reduced-motion: reduce)").matches?0:720)}
+function key(e){if(e.key==="Escape"||(e.key==="Enter"&&!(e.target.closest&&e.target.closest("a")))){e.preventDefault();e.stopPropagation();go()}else if(e.key==="/"||((e.ctrlKey||e.metaKey)&&e.key==="k"))e.stopPropagation()}
+document.addEventListener("keydown",key,true);g.addEventListener("click",function(e){if(!e.target.closest("a"))go()})})()</script>
+<script src="js/intro.js?v=1230b" onerror="var f=document.querySelector('.fly');if(f)f.classList.add('flat')"></script>
+<a class="skip" href="#main-content">Skip to the page</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="sign" role="img" aria-label="Luma Core, Home"></span></a>
+  <nav class="bar" aria-label="Main"><a href="index.html" aria-current=page><img src="img/ui/s_home.webp" alt="" width="44" height="44">Home</a><a href="features.html"><img src="img/ui/s_star.webp" alt="" width="44" height="44">Features</a><a href="shop.html"><img src="img/ui/k_shop.webp" alt="" width="44" height="44">Shop</a><a href="videos.html"><img src="img/ui/s_play.webp" alt="" width="44" height="44">Videos</a><a href="guide.html"><img src="img/ui/s_guide.webp" alt="" width="44" height="44">Guide</a><a href="news.html"><img src="img/ui/s_bell.webp" alt="" width="44" height="44">News</a><a href="dqxi.html"><img src="img/games/icon-dqxi-stk.webp" alt="" width="44" height="44">Dragon Quest XI</a></nav>
+  <div class="end"><a class="round face" href="dqxi.html" aria-label="Dragon Quest XI in English"><img src="img/games/icon-dqxi-stk.webp" alt="" width="40" height="40"></a><button class="round" type="button" data-search aria-label="Search"><svg viewBox="0 0 100 100" class="full" aria-hidden="true"><path fill-rule="evenodd" d="M58.47 78.08A39 39 0 1 1 78.08 58.47A6 6 0 0 0 79.31 65.17L92.57 78.43A10 10 0 0 1 78.43 92.57L65.17 79.31A6 6 0 0 0 58.47 78.08ZM19 42.5a23.5 23.5 0 1 0 47 0a23.5 23.5 0 1 0 -47 0Z"/></svg></button><button class="round" type="button" data-theme-toggle aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div>
+</div></header>
+<main id="main-content">
+<div class="world hero">
+  <div class="wrap">
+    <div class="say">
+      <h1>Every game. One Home.</h1>
+      <p class="lead">Luma Core is a free app for Android gaming handhelds. It plays your own games, from Game Boy to Switch, and shows them all on one main screen. We call that screen Home.</p>
+      <div class="cta"><a class="btn go" href="features.html">What Luma Core does</a><a class="btn" href="guide.html">Read the guide</a></div>
+      <p class="soon"><img src="img/ui/s_bell.webp" alt="" width="127" height="127"><span>Not out yet. A public test (beta) comes first, and <a href="news.html">News</a> tells you when it starts. <a href="#source">Luma Core will be open source</a>.</span></p>
+    </div>
+    <div class="dev" data-dev="thor_rainbow" data-own=""></div>
+  </div>
+</div>
+
+<section class="white" id="how">
+  <div class="wrap">
+    <p class="pickhint">Try it: pick a tile, then press Open.<span> Drag the handheld to turn it.</span></p>
+    <div class="head"><h2>New here? It’s three steps</h2><p class="lead">Luma Core does what other apps call emulating: it lets your handheld play games made for another console.</p></div>
+    <ol class="st3 how3">
+      <li><span class="fan3"><img src="img/real/k_pk_gold.webp" alt="" loading="lazy" width="320" height="320"><img src="img/real/k_nt_smo.webp" alt="" loading="lazy" width="320" height="320"><img src="img/real/k_nt_mkds.webp" alt="" loading="lazy" width="320" height="320"></span><b>Bring your own games</b>Luma Core comes with no games. Use copies of the games you own, saved as files on your handheld. Switch games also need system files from your own Switch.</li>
+      <li><img src="img/ui/f_gba.webp" alt="" width="72" height="72" loading="lazy"><b>Show it the folder</b>Tell Luma Core where your games are. One folder is enough for all six systems, and the games then appear on Home by themselves.</li>
+      <li><img src="img/ui/s_play.webp" alt="" width="72" height="72" loading="lazy"><b>Pick one and play</b>Press A on a game and it starts. There’s no other app to set up, and Luma Core chooses settings that suit your handheld.</li>
+    </ol>
+    <figure class="mv hellof"><div class="glass hello" data-hello role="img" aria-label="Luma flies in, waves, says hi, dances and falls asleep"><img class="by-day" src="img/ui/hello.webp" alt="" loading="lazy" width="1680" height="945"><img class="by-night" src="img/ui/hello_dark.webp" alt="" loading="lazy" width="1680" height="945"></div><figcaption><button type="button" class="btn go meet" disabled>Meet Luma!</button><button type="button" class="mvb mvu" aria-label="Pause" hidden></button><p class="small">This is Luma, the little star who helps you in the app and on this website.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="white" id="shelf">
+  <div class="wrap">
+    <div class="head"><h2>Play games from six systems</h2><p class="lead">Pick a system to see what Luma Core adds to its games.</p></div>
+    <div class="shelf" data-shelf><svg class="popd" aria-hidden="true"><defs><path id="fo" d="M0 18A18 18 0 0 1 18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82Z"/><clipPath id="foi"><path d="M0 18A18 18 0 0 1 18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82Z"/></clipPath><linearGradient id="fog" x1="0" y1="1" x2="1" y2="0"><stop class="c1"/><stop class="c2" offset="1"/></linearGradient><linearGradient id="fol" x1="0" y1="1" x2="1" y2="0"><stop class="l1"/><stop class="l2" offset="1"/></linearGradient><g id="fr" clip-path="url(#foi)" fill="none"><use href="#fo" stroke="url(#fol)" stroke-width="19"/><use href="#fo" stroke="url(#fog)" stroke-width="16"/></g></defs></svg>
+      <a class="sysf" href="gba.html#colors"><span class="pop" style="--k:.73"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_gb.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_pk_red.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_blue.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_yellow.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_gb.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_gb.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_pk_red.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_blue.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_yellow.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Game Boy</h3><p>Play in color: pick the four shades you like</p><span class="opn">Take a look</span></a>
+      <a class="sysf" href="gba.html"><span class="pop" style="--k:.73"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_gbc.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_pk_gold.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_silver.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_crystal.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_gbc.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_gbc.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_pk_gold.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_silver.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_crystal.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Game Boy Color</h3><p>Extra colors, and maps on the second screen for some games</p><span class="opn">Take a look</span></a>
+      <a class="sysf" href="gba.html#screens"><span class="pop"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_gba.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_sq_ffta.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_minish.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_goldensun.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_gba.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_gba.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_sq_ffta.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_minish.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_goldensun.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Game Boy Advance</h3><p>A map or your party on the second screen, for about 100 games</p><span class="opn">Take a look</span></a>
+      <a class="sysf ds-f" href="ds.html"><span class="pop" style="--k:.73"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_ds.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_pk_heartgold.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_platinum.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_mkds.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_ds.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_ds.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_pk_heartgold.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_pk_platinum.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_mkds.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Nintendo DS</h3><p>A wider picture, and packs that make games look sharper</p><span class="opn">Take a look</span></a>
+      <a class="sysf n-f on" href="3ds.html"><span class="pop" style="--k:.73"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_3ds.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_nt_mk7.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_sm3dl.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_sq_dqxi.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_3ds.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_3ds.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_nt_mk7.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_sm3dl.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_sq_dqxi.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Nintendo 3DS</h3><p>Mods for smoother motion, and packs with sharper pictures</p><span class="opn">Take a look</span></a>
+      <a class="sysf sw-f" href="switch.html"><span class="pop"><svg class="glo" viewBox="0 0 100 100" aria-hidden="true"><use href="#fo" fill="url(#fog)"/></svg><img class="pb" src="img/ui/nb_switch.webp" alt="" loading="lazy" width="553" height="553"><i></i><span class="cds"><img src="img/real/pop_nt_mk8.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_dkcr.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_smo.webp" alt="" loading="lazy" width="240" height="216"></span><span class="pf"><span><img src="img/ui/nf_switch.webp" alt="" loading="lazy" width="472" height="472"><img src="img/ui/ns_switch.webp" alt="" loading="lazy" width="400" height="450"></span></span><img class="pe" src="img/ui/ne.webp" alt="" loading="lazy" width="553" height="553"><svg class="rin" viewBox="0 0 100 100" aria-hidden="true"><use href="#fr"/></svg><span class="cds up"><img src="img/real/pop_nt_mk8.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_dkcr.webp" alt="" loading="lazy" width="240" height="216"><img src="img/real/pop_nt_smo.webp" alt="" loading="lazy" width="240" height="216"></span></span><h3>Switch</h3><p>Start right away, or let your handheld turn the game into an Android version</p><span class="opn">Take a look</span></a>
     </div>
   </div>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Luma Core home">
-        <picture><source srcset="img/logo-icon.png" media="(prefers-reduced-motion: reduce)"><img src="img/logo-anim.gif" alt="" width="38" height="38"></picture>
-        <img class="wordmark" src="img/wordmark.png" alt="Luma Core">
-      </a>
-      <nav aria-label="Sections">
-        <a href="#packs">3DS packs</a>
-        <a href="#ds">DS games</a>
-        <a href="#companions">Companions</a>
-        <a href="#apps">Apps</a>
-        <a href="#progress">Progress</a>
-        <a href="guide.html">Guide</a>
-        <a href="#about">About</a>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark mode">◐</button>
+</section>
+
+<section class="white" id="looks" style="padding-top:20px"><div class="wrap">
+  <div class="head row"><div><h2>Choose how Luma Core looks</h2><p class="lead">There are four styles, called looks. Press one to see this website in that look, too. Then choose light or dark.</p></div><div class="hacts"><div class="ld" role="group" aria-label="Show this website in light or dark"><button type="button" data-mode="light" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>Dark</button></div><a class="btn" href="themes.html"><img loading="lazy" src="img/ui/k_themes.webp" alt="" width="34" height="34">Luma Themes</a></div></div>
+  <div class="looks">
+    <article class="lk reim"><button type="button" class="lkb" data-look="" aria-pressed="true" aria-label="Reimagined: use this look on the website"></button><h3>Reimagined</h3><p>Clean and light, with a colorful icon for every app.</p><div class="two"><div class="lsc"><img src="img/ui/home_reimagined_dark_b.webp" alt="Home in Reimagined, dark" width="700" height="610" loading="lazy"></div><div class="lsc"><img src="img/ui/home_reimagined_b.webp" alt="Home in Reimagined, light" width="700" height="610" loading="lazy"></div></div></article>
+    <article class="lk glass-l"><button type="button" class="lkb" data-look="glass" aria-pressed="false" aria-label="Glass: use this look on the website"></button><h3>Glass</h3><p>See-through tiles, like frosted glass with light behind it.</p><div class="two"><div class="lsc"><img src="img/ui/home_glass_dark_b.webp" alt="Home in Glass, dark" width="700" height="610" loading="lazy"></div><div class="lsc"><img src="img/ui/home_glass_b.webp" alt="Home in Glass, light" width="700" height="610" loading="lazy"></div></div></article>
+    <article class="lk prism"><button type="button" class="lkb" data-look="prism" aria-pressed="false" aria-label="Prism: use this look on the website"></button><h3>Prism</h3><p>Bold and bright: every tile is filled with its own color.</p><div class="two"><div class="lsc"><img src="img/ui/home_prism_dark_b.webp" alt="Home in Prism, dark" width="700" height="610" loading="lazy"></div><div class="lsc"><img src="img/ui/home_prism_b.webp" alt="Home in Prism, light" width="700" height="610" loading="lazy"></div></div></article>
+    <article class="lk soft"><button type="button" class="lkb" data-look="soft" aria-pressed="false" aria-label="Soft: use this look on the website"></button><h3>Soft</h3><p>Quiet pastel colors, with round tiles that look like clay.</p><div class="two"><div class="lsc"><img src="img/ui/home_soft_dark_b.webp" alt="Home in Soft, dark" width="700" height="610" loading="lazy"></div><div class="lsc"><img src="img/ui/home_soft_b.webp" alt="Home in Soft, light" width="700" height="610" loading="lazy"></div></div></article>
+  </div></div></section>
+<section class="themes" id="themes">
+  <img class="room" src="img/ui/th_aurora_t.webp" alt="" loading="lazy" width="1920" height="1080">
+  <div class="wrap">
+    <div>
+      <h2>Add a theme</h2>
+      <p class="lead">A look changes all of Luma Core. A theme changes Home, with its own pictures, music and sounds. Six are ours, and <a href="themes.html#from">themes made for the 3DS</a> work, too.</p>
+      <div class="picks">
+        <button type="button" aria-pressed="true" data-th="aurora"><img src="img/ui/pick_aurora.webp" alt="" width="360" height="225" loading="lazy">Aurora</button>
+        <button type="button" aria-pressed="false" data-th="paper_garden"><img src="img/ui/pick_paper_garden.webp" alt="" width="360" height="225" loading="lazy">Paper Garden</button>
+        <button type="button" aria-pressed="false" data-th="pixel_den"><img src="img/ui/pick_pixel_den.webp" alt="" width="360" height="225" loading="lazy">Pixel Den</button>
+        <button type="button" aria-pressed="false" data-th="circuit"><img src="img/ui/pick_circuit.webp" alt="" width="360" height="225" loading="lazy">Circuit</button>
+        <button type="button" aria-pressed="false" data-th="float"><img src="img/ui/pick_float.webp" alt="" width="360" height="225" loading="lazy">Float</button>
+        <button type="button" aria-pressed="false" data-th="midnight"><img src="img/ui/pick_midnight.webp" alt="" width="360" height="225" loading="lazy">Midnight</button>
+      </div>
     </div>
-  </header>
+    <div class="dev" data-dev="thor_rainbow" data-theme="aurora"></div>
+  </div>
+</section>
 
-  <main>
-    <section class="intro wrap" aria-label="Luma Core">
-      <img class="logo" src="img/logo-banner.png" alt="Luma Core">
-      <h1>A <span class="grad">3DS-style Home</span> for your dual-screen handheld</h1>
-      <p class="lead">Game Boy to 3DS on one shelf, both screens used everywhere, and our own 4K texture packs. Built for the AYN Thor.</p>
-      <div class="pills" id="introPills"></div>
-      <a class="wip-pill" href="#next"><i></i>A continuous work in progress: more packs, companions and achievements are planned</a>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-
-    <section class="hero" id="top" aria-label="Featured texture packs">
-      <div class="wrap">
-        <div class="mode-tabs" role="group" aria-label="What the Thor shows">
-          <button type="button" data-mode="packs" aria-pressed="true">3DS texture packs</button>
-          <button type="button" data-mode="screens" aria-pressed="false">Luma Core Home</button>
-        </div>
-        <p class="eyebrow showcase-label" id="showcaseLabel">Featured texture packs · drag the slider</p>
-        <div class="hero-grid">
-          <div class="thor" role="img" aria-label="AYN Thor showing the selected texture pack">
-            <div class="t-rig">
-            <div class="t-lid"><div class="t-glass"><span class="t-cam"></span><div class="t-top" id="heroTop"></div></div></div>
-            <div class="t-hinge"><i></i><i></i><i></i></div>
-            <div class="t-base">
-              <div class="t-pad"><span class="t-stick"></span><span class="t-dpad"></span></div>
-              <div class="t-panel"><div class="t-bottom" id="heroBottom"></div></div>
-              <div class="t-pad"><span class="t-abxy"><b>X</b><b>B</b><b>Y</b><b>A</b></span><span class="t-stick"></span></div>
-              <span class="t-dot tl"></span><span class="t-dot tr"></span><span class="t-dot bl"></span><span class="t-dot br"></span>
-              <span class="t-slit l"></span><span class="t-slit r"></span><span class="t-tab"></span>
-            </div>
-            <div class="t-lip"></div>
-            </div>
-          </div>
-
-          <div class="hero-info" aria-live="polite">
-            <div class="counter"><span id="heroNum">01</span><i></i><span id="heroTotal">07</span></div>
-            <p class="eyebrow" id="heroPlatform"></p>
-            <h2 class="title" id="heroTitle"></h2>
-            <p class="tagline" id="heroTagline"></p>
-            <div class="hero-actions">
-              <a class="btn primary" id="heroLink" href="#">Explore pack <span aria-hidden="true">→</span></a>
-              <button class="icon-btn" type="button" id="heroPrev" aria-label="Previous pack">‹</button>
-              <button class="icon-btn" type="button" id="heroNext" aria-label="Next pack">›</button>
-            </div>
-          </div>
-        </div>
-        <nav class="strip" id="heroStrip" aria-label="Choose what to show"></nav>
-      </div>
-    </section>
-
-    <section class="block" id="trailer">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Trailer</p>
-          <h2>See it <span class="grad">in motion</span></h2>
-          <p class="muted">Just under three minutes of Luma Core, recorded on the AYN Thor: Home, the 4K 3DS packs, the DS games, companions and the Luma apps.</p>
-        </div>
-        <div class="trailer">
-          <video controls playsinline preload="none" poster="video/luma-core-promo-poster.jpg" width="1280" height="720">
-            <source src="video/luma-core-promo.mp4" type="video/mp4">
-            <a href="video/luma-core-promo.mp4">Download the trailer</a>
-          </video>
-        </div>
-        <p class="disclaimer">The trailer has no sound. It shows a preview build, and everything in it is subject to change.</p>
-      </div>
-    </section>
-
-    <section class="block" id="beta" aria-label="Beta testing">
-      <div class="wrap">
-        <div class="beta-card">
-          <div class="beta-orb" aria-hidden="true"><img src="img/logo-icon.png" alt=""></div>
-          <div class="beta-text">
-            <p class="eyebrow">Coming up</p>
-            <h2 id="betaTitle"></h2>
-            <p id="betaText"></p>
-            <ul id="betaPoints"></ul>
-          </div>
-          <div class="beta-actions">
-            <a class="btn primary" href="#next">See what's planned <span aria-hidden="true">→</span></a>
-            <a class="btn" href="install.html">How installing will work</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="screens">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">How it is laid out</p>
-          <h2>Two screens, <span class="grad">one Home</span></h2>
-          <p class="muted">Every part of Luma Core uses both displays. Point at a number to see what each area is for.</p>
-        </div>
-        <div class="anatomy" id="anatomy"></div>
-      </div>
-    </section>
-
-    <section class="block" id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">The app</p>
-          <h2>What <span class="grad">Luma Core</span> does</h2>
-          <p class="muted">A Home screen made for two displays, with everything you play in one place. Pick a feature to see it.</p>
-        </div>
-        <div class="systems" aria-label="Systems Luma Core plays">
-          <span class="systems-label">Plays</span>
-          <span class="sys-chip gb">Game Boy</span><span class="sys-chip gbc">Game Boy Color</span><span class="sys-chip gba">Game Boy Advance</span>
-          <span class="sys-chip ds">DS</span><span class="sys-chip tds">3DS</span>
-        </div>
-        <div class="tour" id="tour">
-          <div class="tour-tabs" id="tourTabs" role="tablist" aria-label="Luma Core features"></div>
-          <div class="tour-stage" id="tourStage"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="systems">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Five systems, one shelf</p>
-          <h2>What each <span class="grad">system</span> gets</h2>
-          <p class="muted">Every system plays from the same Home. Here is what Luma Core adds on top for each one.</p>
-        </div>
-        <div class="sys-row" id="sysRow"></div>
-      </div>
-    </section>
-
-    <section class="block" id="packs">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Nintendo 3DS</p>
-          <h2><span class="grad">4K</span> 3DS texture packs</h2>
-          <p class="muted">3DS favourites, upscaled for a much bigger screen.</p>
-        </div>
-        <div class="pack-band" id="packBand"></div>
-        <div class="grid" id="packGrid"></div>
-        <a class="btn" href="install.html" style="margin-top:22px">Manual install guide <span aria-hidden="true">→</span></a>
-        <p class="soon-note" data-downloads-note></p>
-        <p class="disclaimer" data-disclaimer="texture"></p>
-      </div>
-    </section>
-
-    <section class="block" id="ds">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Nintendo DS</p>
-          <h2>Optimized <span class="grad">DS games</span></h2>
-          <p class="muted">DS games we tuned ourselves: HD textures, widescreen, and the bottom screen put to use.</p>
-        </div>
-        <div class="grid" id="dsGrid"></div>
-        <p class="disclaimer" data-disclaimer="ds"></p>
-      </div>
-    </section>
-
-    <section class="block" id="companions">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Game Boy and Game Boy Advance</p>
-          <h2>Bottom-screen <span class="grad">companions</span></h2>
-          <p class="muted">While the game plays on top, a companion fills the bottom screen with your party, items or map. It only reads from the game and never changes it.</p>
-        </div>
-        <div class="shots" id="companionShots"></div>
-        <div class="comp-grid" id="companionGrid"></div>
-        <p class="muted comp-note" id="companionNote"></p>
-        <a class="btn" href="guide.html#companions">Companions in the guide <span aria-hidden="true">→</span></a>
-        <p class="disclaimer" data-disclaimer="companions"></p>
-      </div>
-    </section>
-
-    <section class="block" id="apps">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Luma Core</p>
-          <h2><span class="grad">Luma</span> apps and features</h2>
-          <p class="muted">The pieces that make up the Luma Core home experience.</p>
-        </div>
-        <nav class="dock" id="appDock" aria-label="Luma apps"></nav>
-        <a class="ribbon" id="badgeRibbon" href="project.html?id=achievements"></a>
-        <div class="grid" id="appGrid"></div>
-        <p class="disclaimer" data-disclaimer="app"></p>
-      </div>
-    </section>
-
-    <section class="block" id="progress">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">In the workshop</p>
-          <h2>Project <span class="grad">progress</span></h2>
-          <p class="muted">Where everything stands right now. Every feature is a continuous work in progress.</p>
-        </div>
-        <div class="tabs" role="group" aria-label="Filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">Everything</button>
-          <button type="button" data-filter="texture" aria-pressed="false">3DS packs</button>
-          <button type="button" data-filter="ds" aria-pressed="false">DS games</button>
-          <button type="button" data-filter="app" aria-pressed="false">Apps and features</button>
-        </div>
-        <div class="tally" id="tally"></div>
-        <div class="rows" id="progressRows"></div>
-      </div>
-    </section>
-
-    <section class="block" id="news">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Latest</p>
-          <h2>Recent <span class="grad">updates</span></h2>
-        </div>
-        <div class="news" id="newsList"></div>
-      </div>
-    </section>
-
-    <section class="block" id="next">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Always in development</p>
-          <h2>What's <span class="grad">next</span></h2>
-          <p class="muted" id="wipLine"></p>
-        </div>
-        <div class="next-grid" id="nextGrid"></div>
-      </div>
-    </section>
-
-    <section class="block" id="guide">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">User guide</p>
-          <h2>Learn your way around <span class="grad">Luma Core</span></h2>
-          <p class="muted">The full guide that ships with the app: every feature, how to use it with the controller, and tips.</p>
-        </div>
-        <a class="btn primary" href="guide.html">Read the guide <span aria-hidden="true">→</span></a>
-        <div class="topics" id="guideTopics"></div>
-      </div>
-    </section>
-
-    <section class="block" id="support">
-      <div class="wrap">
-        <div class="support-card" id="supportCard"></div>
-      </div>
-    </section>
-
-    <section class="block" id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">About</p>
-          <h2>What is <span class="grad">Luma Core</span>?</h2>
-        </div>
-        <div class="about">
-          <div>
-            <p id="aboutText"></p>
-            <p class="disclaimer" data-ai></p>
-            <div class="hero-actions" id="aboutLinks" style="margin-top:22px"></div>
-            <a class="btn" href="credits.html" style="margin-top:14px">Credits and thanks <span aria-hidden="true">→</span></a>
-          </div>
-          <div><div class="about-logo" id="aboutLogo"></div><div class="facts" id="facts"></div></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>© <span data-year></span> <span data-site-name></span>. A fan project, and a continuous work in progress. Texture packs are for emulators and do nothing on a real 3DS. Not affiliated with or endorsed by Nintendo or any game publisher.</p>
-      <p>All game names and artwork belong to their respective owners. You need your own legally obtained copies of the games.</p>
+<section class="white" id="shop">
+  <div class="wrap shop">
+    <div>
+      <h2>Free extras for your games</h2>
+      <p class="lead" style="margin-top:18px">Get them in the Luma Shop, the store inside Luma Core. Pick one and press Install. Mods are already built in, so you only turn them on.</p>
+      <ul class="kinds">
+        <li><span class="label" style="--c:var(--violet)"><img loading="lazy" src="img/ui/w_texture.webp" alt="" width="96" height="96">Texture packs</span>Redrawn pictures that make 3DS and DS games look sharper</li>
+        <li><span class="label" style="--c:var(--blue)"><img loading="lazy" src="img/ui/w_screens.webp" alt="" width="96" height="96">Companions</span>A map, your party or your items on the second screen while you play</li>
+        <li><span class="label" style="--c:var(--orange)"><img loading="lazy" src="img/ui/w_gauge.webp" alt="" width="96" height="96">Mods</span>Small changes to a 3DS game, like smoother motion or a free camera</li>
+        <li><span class="label" style="--c:var(--pink)"><img loading="lazy" src="img/ui/w_app_homebrew.webp" alt="" width="96" height="96">Homebrew</span>3DS apps made by fans, and old games rebuilt for the 3DS</li>
+        <li><span class="label" style="--c:var(--green)"><img loading="lazy" src="img/ui/w_globe.webp" alt="" width="96" height="96">Translations</span>Dragon Quest XI for the 3DS in English. It only came out in Japanese</li>
+      </ul>
+      <p style="margin-top:30px"><a class="btn" href="shop.html"><img loading="lazy" src="img/ui/k_shop.webp" alt="" width="34" height="34">See the Luma Shop</a></p>
     </div>
-  </footer>
+    <div class="screens"><div class="glass"><img loading="lazy" src="img/ui/shop_t.webp" alt="The Luma Shop's top screen" width="1200" height="675"></div><div class="glass"><img loading="lazy" src="img/ui/shop_b.webp" alt="The Luma Shop's bottom screen" width="1000" height="871"></div></div>
+  </div>
+</section>
 
-  <script src="js/data.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/app.js"></script>
+<section class="world packs-w" id="packs">
+  <div class="wrap g">
+    <div><div class="ba" style="aspect-ratio:5/3"><img src="img/games/dqxi-after.webp" alt="Dragon Quest XI with the pack" loading="lazy" width="1200" height="720"><img class="old px" src="img/games/dqxi-before.webp" alt="The same place as on the 3DS" loading="lazy" width="400" height="240"><span class="knob" aria-hidden="true">‹ ›</span><span class="tag l">Original</span><span class="tag r">With the pack</span><input type="range" min="0" max="100" value="46" aria-label="Dragon Quest XI: compare the original with the pack"></div><p class="small vs">Left: the 3DS’s own picture. Right: the same place with the pack.</p></div>
+    <div>
+      <h2>Make old games look sharp</h2>
+      <p class="lead">A texture pack gives a game sharper pictures, and changes nothing else. Slide to compare Dragon Quest XI: Echoes of an Elusive Age.</p>
+      <ul class="facts"><li><b data-count="ours">13</b>packs made by us</li><li><b data-count="others">17</b>by other creators</li><li><b>2</b>systems: DS and 3DS</li></ul>
+      <a class="btn" href="shop.html#packs"><img loading="lazy" src="img/ui/s_packs.webp" alt="" width="256" height="256"><span>See <span data-count="all">30</span> packs</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="more">
+  <div class="wrap">
+    <div class="head row"><h2>What else it can do</h2><a class="btn" href="features.html"><img loading="lazy" src="img/ui/s_star.webp" alt="" width="192" height="192">All features</a></div>
+    <div class="bento">
+      <div class="bx w8 pic dark" style="--a:#C9F2A0;--z:#8FD54A"><div><h3><a href="mii.html">Mii Maker</a></h3><p>A Mii is a small cartoon person that stands for you in Nintendo games. Make yours, and send it to a friend nearby.</p></div><div class="glass"><img loading="lazy" class="wide" src="img/ui/mii_menu.webp" alt="Mii Maker" width="1100" height="887"></div><img loading="lazy" class="big" src="img/ui/k_miimaker.webp" alt="" style="right:auto;left:14px" width="320" height="320"></div>
+      <div class="bx dark" style="--a:#FFD0DA;--z:#F98FA7"><h3>Up to 120 frames a second</h3><p>in some 3DS games, with mods by <a href="https://github.com/rfandango/azahar-rf">rfandango</a>.</p><div class="fps"><i>30</i><span aria-hidden="true">→</span><b>120</b></div><p class="small" style="font-size:14.500px;margin-top:18px">The Legend of Zelda: Ocarina of Time 3D shows 30 pictures a second on a 3DS, and 120 on an AYN Thor. It moves more smoothly, at the same speed.</p></div>
+      <div class="bx w12 swc real dark" style="--a:#FFD9BC;--z:#FFA973"><div><h3><a href="switch.html">Switch games, two ways</a></h3><p>Start right away, or let your handheld prepare the game first so it runs better.</p></div><a class="wp" href="switch.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/real/mk8b_t.webp" alt="" width="1080" height="608"></a><a class="wy" href="switch.html" style="--c:#5B63EA"><b>Emulate</b><span>Press A and the game starts right away. Some games may run slower this way.</span></a><a class="wy" href="switch.html" style="--c:#0A7D5B"><b>Native</b><span>Your handheld turns the game into an Android version first. That takes 5 to 40 minutes, once. After that it runs best.</span></a></div>
+      <div class="bx w8 pic dark" style="--a:#C4E1FF;--z:#74B4F4"><div><h3><a href="features.html#screens">Use the second screen</a></h3><p>See the map, your party or your achievements while you play. It depends on the game.</p></div><div class="glass"><img loading="lazy" src="img/real/mk8a_b.webp" alt="The race map of Mario Kart 8 Deluxe on the bottom screen" width="744" height="648"></div></div>
+      <div class="bx dark" style="--a:#FFDA6E;--z:#F7AE1E"><h3><a href="achievements.html">Achievements</a></h3><p>Goals to reach while you play. Luma Core has 44 of its own, and some games have more.</p><img loading="lazy" class="big" src="img/ui/k_achievements.webp" alt="" width="320" height="320"></div>
+    </div>
+    <nav class="tray" aria-label="All apps"><a href="shop.html"><img src="img/ui/t_shop.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Shop</span></a><a href="saves.html"><img src="img/ui/t_saves.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Saves</span></a><a href="dex.html"><img src="img/ui/t_dex.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Dex</span></a><a href="themes.html"><img src="img/ui/t_themes.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Themes</span></a><a href="connect.html"><img src="img/ui/t_connect.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Connect</span></a><a href="mii.html"><img src="img/ui/t_mii.webp" alt="" width="80" height="80" loading="lazy"><span>Mii Maker</span></a><a href="log.html"><img src="img/ui/t_log.webp" alt="" width="80" height="80" loading="lazy"><span>Activity Log</span></a><a href="achievements.html"><img src="img/ui/t_ach.webp" alt="" width="80" height="80" loading="lazy"><span>Achieve&shy;ments</span></a><a href="lumiibo.html"><img src="img/ui/t_amiibo.webp" alt="" width="80" height="80" loading="lazy"><span>Lumiibo</span></a><a href="homebrew.html"><img src="img/ui/t_homebrew.webp" alt="" width="80" height="80" loading="lazy"><span>Homebrew</span></a><a href="manuals.html"><img src="img/ui/t_guide.webp" alt="" width="80" height="80" loading="lazy"><span>Manuals</span></a><a href="gallery.html"><img src="img/ui/t_gallery.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Gallery</span></a><a href="play.html"><img src="img/ui/t_play.webp" alt="" width="80" height="80" loading="lazy"><span>Luma Play</span></a><a href="switch.html"><img src="img/ui/t_switchmgr.webp" alt="" width="80" height="80" loading="lazy"><span>Switch games</span></a></nav>
+  </div>
+</section>
+
+<section class="world sky" id="devices" style="--hero-a:#A5DCFF;--hero-b:#6DB6EE;color:#06294A">
+  <div class="wrap">
+    <div class="head"><h2>Works with two screens or one</h2><p class="lead" style="color:#0C3A63">Luma Core fits itself to your handheld. On one screen, the picked game is at the top and your games are below. Android phones work, too.</p></div>
+    <div class="hands">
+      <figure><div class="hh" style="--a:154/181"><img loading="lazy" src="img/ui/hh_thor_rainbow.svg" alt=""><img class="p" loading="lazy" src="img/apps/home_prism_dark_t.webp" alt="" style="--x:6.883%;--y:3.564%;--w:86.234%;--h:41.271%" width="1400" height="788"><img class="p" loading="lazy" src="img/ui/home_prism_dark_b.webp" alt="" style="--x:24.838%;--y:55.442%;--w:50.325%;--h:37.293%" width="700" height="610"></div><figcaption>AYN Thor<small>Two screens</small></figcaption></figure>
+      <figure><div class="hh" style="--a:166/182"><img loading="lazy" src="img/ui/hh_duo.svg?v=4" alt=""><img class="p" loading="lazy" src="img/ui/duo_t.webp" alt="" style="--x:13.313%;--y:5.467%;--w:73.373%;--h:37.637%" width="800" height="600"><img class="p" loading="lazy" src="img/ui/duo_b.webp" alt="" style="--x:22.47%;--y:55.604%;--w:55.06%;--h:37.692%" width="800" height="600"></div><figcaption>Retroid Pocket Duo<small>Two screens</small></figcaption></figure>
+      <figure><div class="hh" style="--a:170/179"><img loading="lazy" src="img/ui/hh_dds.svg?v=4" alt=""><img class="p" loading="lazy" src="img/ui/dds_t.webp" alt="" style="--x:19.529%;--y:8.939%;--w:60.941%;--h:34.86%" width="640" height="480"><img class="p" loading="lazy" src="img/ui/dds_b.webp" alt="" style="--x:25.765%;--y:56.76%;--w:48.471%;--h:34.86%" width="800" height="600"></div><figcaption>Anbernic RG DDS<small>Two screens</small></figcaption></figure>
+      <figure><div class="hh" style="--a:209.5/87.5"><img loading="lazy" src="img/ui/hh_rp6.svg?v=4" alt=""><img class="p" loading="lazy" src="img/ui/one.webp" alt="" style="--x:20.883%;--y:12.743%;--w:58.234%;--h:78.629%" width="1000" height="562"></div><figcaption>Retroid Pocket 6<small>One wide screen</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="videos" style="padding-bottom:0"><div class="wrap">
+  <div class="head row"><div><h2>Watch the trailer</h2><p class="lead">See what Luma Core can do, in under two minutes. With music and sound.</p></div><a class="btn" href="videos.html"><img loading="lazy" src="img/ui/s_play.webp" alt="" width="189" height="189">All videos</a></div>
+  <div class="film wide on" id="trailer" data-trailer><video controls playsinline preload="none" poster="video/luma-trailer.webp" width="1600" height="900" aria-label="The Luma Core trailer, 1 minute 47 seconds, with music and sound"><source src="video/luma-trailer-phone.mp4" type="video/mp4" media="(max-width:820px)"><source src="video/luma-trailer.mp4" type="video/mp4"><a href="video/luma-trailer.mp4">Download the trailer</a></video><button type="button" class="tplay" hidden><i aria-hidden="true"></i>Play the trailer</button></div><p class="small tcl"><a href="videos.html#trailer-credits">Who made what you see in the trailer</a><a href="https://youtu.be/-6-dOL3XgCo" target="_blank" rel="noopener">Watch it on YouTube</a></p>
+  
+  <div class="vrow" data-videos="5"></div>
+</div></section>
+
+<section class="white" id="story" style="padding-bottom:0"><div class="wrap"><a class="card syb" href="story.html"><img class="lpx" src="img/ui/lp_read.png" alt="" loading="lazy" width="100" height="83"><span><b>Our story</b>It started with one game in October. See how Luma Core grew, and where it’s going.</span><i class="btn">Read it</i></a></div></section>
+
+<section class="white" id="faq"><div class="wrap">
+    <div class="head"><h2>Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><p>Nothing. Luma Core is a free fan project, with no ads and no account to make. Everything in the Luma Shop is free too.</p></details>
+      <details><summary>When can I try it?</summary><p>It isn’t out yet. A public test (beta) comes first, and we announce it in <a href="news.html">News</a>. Two things are ready now: our <a href="dqxi.html">English patch for Dragon Quest XI</a> on the 3DS, and its <a href="project.html?id=dqxi-texture-pack">texture pack</a>.</p></details>
+      <details id="source" open><summary>Is Luma Core open source?</summary><p>It will be. Nothing has been released yet. When the first beta comes out, all of Luma Core’s source code comes out with it, under the GNU General Public License v3, so anyone can read it, use it and change it. Luma Core builds on the work of other open-source projects, and we name every one of them. <a href="credits.html">See whose work it builds on</a></p></details>
+      <details><summary>Which handhelds does it run on?</summary><p>Android handhelds with two screens or one, and phones. They need Android 8 or newer. Switch games need a fast one. <a href="#devices">See the handhelds</a></p></details>
+      <details><summary>Do I need game files?</summary><p>Yes. Luma Core comes with no games. You bring copies of games you own, and one folder is enough for all of them. Switch games also need two kinds of system files, called keys and firmware, from your own Switch. <a href="guide.html#first-time-setup">How the setup goes</a></p></details>
+      <details><summary>Is my progress safe?</summary><p>Before a game starts, Luma Core backs up its save if it changed. It keeps the newest five, and you can put any of them back. The backups are in the folder named LumaCore in your handheld’s storage, so copy it to a computer now and then. <a href="saves.html">See Luma Saves</a></p></details>
+      <details><summary>How do I update?</summary><p>The Luma Shop shows Update next to a pack when a newer one is out. News tells you about new versions of Luma Core. <a href="news.html">Read the news</a></p></details>
+      <details><summary>Can I go back to my old start screen?</summary><p>Yes. Choose it again in Luma Core’s settings. If you uninstall Luma Core, your Game Boy, DS and 3DS saves stay in the folder named LumaCore in your handheld’s storage. Back up Switch saves in Luma Saves first. <a href="guide.html#troubleshooting-and-faq">More answers in the guide</a></p></details>
+    </div>
+</div></section>
+
+<section class="white" id="now" style="padding-top:0"><div class="wrap"><div class="split" style="margin-top:0"><h2>Latest news</h2><a class="btn" href="news.html">All news</a></div>
+  <div class="ng news0" data-news="3"></div>
+</div></section>
+
+</main>
+<footer class="world"><div class="wrap">
+  <div><span class="sign foot-word" role="img" aria-label="Luma Core"></span><p>One Home for all your games, on Android handhelds.</p><p>Luma Core, its packs and this website are made with the help of AI.</p><p><a href="index.html#source">Luma Core will be open source</a>: its code comes out together with the first beta.</p></div>
+  <div><h2 class="fh">Luma Core</h2><ul><li><a href="features.html">Features</a></li><li><a href="gba.html">Game Boy and GBA</a></li><li><a href="ds.html">Nintendo DS</a></li><li><a href="3ds.html">Nintendo 3DS</a></li><li><a href="switch.html">Switch games</a></li><li><a href="shop.html#packs">Texture packs</a></li><li><a href="videos.html">Videos</a></li><li><a href="guide.html">Guide</a></li><li><a href="news.html">News</a></li></ul></div>
+  <div><h2 class="fh">Apps</h2><ul><li><a href="shop.html">Luma Shop</a></li><li><a href="saves.html">Luma Saves</a></li><li><a href="dex.html">Luma Dex</a></li><li><a href="themes.html">Luma Themes</a></li><li><a href="connect.html">Luma Connect</a></li><li><a href="mii.html">Mii Maker</a></li><li><a href="log.html">Activity Log</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="lumiibo.html">Lumiibo</a></li><li><a href="homebrew.html">Homebrew</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="gallery.html">Luma Gallery</a></li><li><a href="play.html">Luma Play</a></li></ul></div>
+  <div><h2 class="fh">More</h2><ul><li><a href="dqxi.html">Dragon Quest XI English Patch</a></li><li><a href="install.html">Install a pack by hand</a></li><li><a href="story.html">Our story</a></li><li><a href="credits.html">Credits and thanks</a></li><li><a href="index.html?intro">See the intro</a></li><li><button type="button" data-search>Search</button></li><li><button type="button" data-theme-toggle>Light or dark</button></li><li hidden><button type="button" data-lu="show">Show the little helper again</button></li></ul></div>
+</div><div class="legal" role="note"><b>A fan project, not an official one</b><p>Luma Core has no connection to Nintendo or any game publisher, and none of them endorses it. Nintendo, its games, its systems and their names are trademarks of their owners, and so are the other games shown here. We name and show them only to explain what Luma Core does.</p><p>Luma Core comes with no games. You need your own legally obtained copies. The handhelds on this website are our own drawings.</p></div></footer>
+<nav class="bar tabbar" aria-label="Pages"><a href="index.html" aria-current=page><img src="img/ui/s_home.webp" alt="" width="44" height="44">Home</a><a href="features.html"><img src="img/ui/s_star.webp" alt="" width="44" height="44">Features</a><a href="shop.html"><img src="img/ui/k_shop.webp" alt="" width="44" height="44">Shop</a><a href="videos.html"><img src="img/ui/s_play.webp" alt="" width="44" height="44">Videos</a><a href="guide.html"><img src="img/ui/s_guide.webp" alt="" width="44" height="44">Guide</a></nav>
+<script src="js/data.js?v=1230b"></script>
+<script src="js/site.js?v=1230b"></script>
+<script src="js/home.js?v=1230b"></script>
+<script src="js/shapes3d.js?v=1230b"></script>
+<script src="js/thor3d.js?v=1230b"></script>
+<script src="js/luma.js?v=1230b"></script>
 </body>
 </html>

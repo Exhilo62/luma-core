@@ -1,0 +1,20 @@
+<script>(function(){var d=document.documentElement,s=0,ask=/[?&]intro/.test(location.search);try{s=sessionStorage.getItem("luma-intro");sessionStorage.setItem("luma-intro","1")}catch(e){}if(ask||(!s&&!location.hash&&document.referrer.indexOf(location.origin+"/")!==0))d.classList.add("intro-on")})()</script>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Mage's Arcane Gazette presents Luma Core">
+  <div class="in">
+    <div class="gz"><img src="img/ui/gazette.webp" alt="" width="440" height="440"><p><b>Mage's Arcane Gazette</b><span>News, nonsense &amp; questionable engineering</span></p><i>presents</i></div>
+    <div class="fly" aria-hidden="true"><img src="img/ui/fly.webp?v=px4" alt="" width="1019" height="881"></div>
+    <img class="lt" src="img/ui/letters.webp" alt="Luma Core" width="900" height="148">
+    <p class="tg">An Android app that plays your games, from Game Boy to Switch</p>
+    <button class="btn" type="button" id="enter">Enter</button>
+    <a class="also" href="dqxi.html"><img src="img/games/icon-dqxi-stk.webp" alt="" width="52" height="52"><span><small>Also made by us</small><b>Dragon Quest XI English Patch</b></span><em>Beta</em></a>
+    <p class="hn"><span class="k">Click anywhere, or press Enter</span><span class="t">Tap anywhere to go in</span></p>
+  </div>
+</div>
+<script>(function(){var d=document.documentElement,g=document.getElementById("intro"),b=document.getElementById("enter");if(!d.classList.contains("intro-on")){g.remove();return}
+var rest=function(v){[].forEach.call(document.body.children,function(x){if(x!==g&&!/SCRIPT|DIALOG/.test(x.tagName))x.inert=v})};
+document.addEventListener("DOMContentLoaded",function(){if(g.isConnected&&!g.dataset.out)rest(true)});b.focus({preventScroll:true});
+function go(){if(g.dataset.out)return;g.dataset.out=1;rest(false);d.classList.add("intro-out");document.removeEventListener("keydown",key,true);
+setTimeout(function(){d.classList.remove("intro-on","intro-out");g.remove()},matchMedia("(prefers-reduced-motion: reduce)").matches?0:720)}
+function key(e){if(e.key==="Escape"||(e.key==="Enter"&&!(e.target.closest&&e.target.closest("a")))){e.preventDefault();e.stopPropagation();go()}else if(e.key==="/"||((e.ctrlKey||e.metaKey)&&e.key==="k"))e.stopPropagation()}
+document.addEventListener("keydown",key,true);g.addEventListener("click",function(e){if(!e.target.closest("a"))go()})})()</script>
+<script src="js/intro.js?v=V" onerror="var f=document.querySelector('.fly');if(f)f.classList.add('flat')"></script>

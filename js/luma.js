@@ -52,7 +52,7 @@
     check: ["Did my download arrive whole?", "Every download has a code that tells you. The steps for Windows, macOS and Linux are here.", "install.html#verify", "Check a download"],
     remove: ["How do I take a pack out?", "Uninstall it in the Luma Shop, or delete the game's folder in Azahar. Your game and saves stay.", "install.html#remove", "Removing a pack"],
     setup: ["How does the setup go?", "Luma Core walks you through it on the first start: your game folders, a few choices, and you're on Home.", "guide.html#first-time-setup", "Read about the setup"],
-    films: ["Is there a trailer?", site.trailer.file && !site.trailerOff ? "Yes, it's at the top of the videos page." : "Not yet, but three short parts of it are on the videos page. A short video for every app comes later.", "videos.html", "Go to the videos"],
+    films: ["Is there a trailer?", site.trailer.file && !site.trailerOff ? "Yes, it's at the top of the videos page." : "Not yet, but three short parts of it are on the videos page.", "videos.html", "Go to the videos"],
     get: ["How do I get this pack?", openNow ? "Download it on this page, or from the Luma Shop inside Luma Core." : "From the Luma Shop once Luma Core is out. Direct downloads open here when the beta test starts.", `install.html#${by}`, "How to install it"],
     patch: ["How do I get the patch?", "Press Download on this page. It opens the newest release on GitHub, for Android, Windows, Linux and macOS.", "https://github.com/" + ((here && here.github) || ""), "Open it on GitHub"]
   };

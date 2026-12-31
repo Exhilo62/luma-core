@@ -48,8 +48,7 @@ const THEMES = {
   circuit: ["#0E464E", "#E6FFFD", "#12707A", "#fff", "linear-gradient(90deg,#1E9FEA,#3FF5E4)", "#032226", "#1E9FEA", "#3FF5E4", "#3FF5E4", "#3FF5E4", "#3FF5E4", "#23262D"],
   paper_garden: ["#EFE0C4", "#3C3326", "#4F9A62", "#fff", "linear-gradient(90deg,#EFA05E,#F98A80)", "#3A160A", "#E8744E", "#F49A7E", "#AC5943", "#E9785A", "#B65E46", "#fff"],
   midnight: ["#1C2226", "#EAF6F8", "#3A4247", "#fff", "linear-gradient(90deg,#18A0F0,#44F0E8)", "#02222B", "#18A0F0", "#44F0E8", "#44F0E8", "#44F0E8", "#44F0E8", "#23262D"],
-  pixel_den: ["#4A3560", "#FFF2DC", "#B2572F", "#fff", "linear-gradient(90deg,#F2E05E,#FDBB86)", "#3A2008", "#F2C04E", "#FDD686", "#FFD77A", "#FFD77A", "#FFD77A", "#23262D"],
-  float: ["#FBFAFE", "#23262D", "#A9B6EE", "#1D2348", "linear-gradient(90deg,#7F86EE,#9CBEFC)", "#10163C", "#5F63DE", "#85ABF8", "#5F63DE", "#85ABF8", "#5A74A9", "#fff"]
+  pixel_den: ["#4A3560", "#FFF2DC", "#B2572F", "#fff", "linear-gradient(90deg,#F2E05E,#FDBB86)", "#3A2008", "#F2C04E", "#FDD686", "#FFD77A", "#FFD77A", "#FFD77A", "#23262D"]
 };
 const day = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 const time = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
@@ -67,8 +66,8 @@ document.querySelectorAll("[data-dev]").forEach((d) => {
     <span class="ava">${sign("L2")}</span><span class="stat">${sign("R2")}<img src="img/ui/s_bell.webp" alt=""><img src="img/ui/s_wifi.webp" alt=""><img src="img/ui/s_batt.webp" alt=""><span>100%</span>${day}&ensp;${time}</span>
     <div class="show"><img alt=""><div class="plate"></div></div>
     <span class="hint l tabs">${sign("L1")}${sign("R1")}Tabs</span><button type="button" class="hint l close" hidden>${key("B")}Close</button><span class="hint r"><span class="mo">${key("Y")}Move</span><span class="op" hidden>${key("X")}Options</span><i></i>${key("RS")}Page</span></div>
-    <div class="scr b"><img class="art" alt="" hidden><img class="hside l" src="img/ui/s_home.webp" alt=""><i></i>
-      <div class="hbar">${["games", "connect", "web", "opt"].map((s) => `<img src="img/ui/s_${s}.webp" alt="">`).join("")}</div><img class="hside r" src="img/ui/s_drawer.webp" alt="">
+    <div class="scr b"><img class="art" alt="" hidden><img class="hside l" src="img/ui/b_house.webp" alt=""><i></i>
+      <div class="hbar">${["games", "connect", "web", "opt"].map((s) => `<img src="img/ui/s_${s}.webp" alt="">`).join("")}</div><img class="hside r" src="img/ui/b_grid.webp" alt="">
       <div class="tiles">${HOME.map((n) => `<button type="button" tabindex="-1" aria-label="${ITEM[n][1]}" aria-pressed="false" data-n="${n}"><img src="${art(n, "t")}" alt=""></button>`).join("")}</div>
       <div class="sheet" hidden><p><img src="img/ui/k_lumacore.webp" alt="">LumaCore<small>${FOLDER.length} apps</small></p><div>${FOLDER.map((n) => `<button type="button" tabindex="-1" aria-pressed="false" data-n="${n}"><img src="img/ui/k_${APP[n][0]}.webp" alt=""><span>${APP[n][3]}</span></button>`).join("")}</div></div>
       <div class="foot"><b>Options</b><a>Open</a></div></div>`;

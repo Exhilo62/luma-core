@@ -41,25 +41,15 @@ window.LUMA = {
 
     /* VIDEOS. The trailer: with a file here it plays on the home and videos pages (the player is in make/pages.py).
        A video: [app section on the features page, picture, title, line, light color, dark color, file, poster].
-       While "file" is "", the card says Coming soon. */
+       While "file" is "", nothing of it is on the site. */
     trailer: { file: "video/luma-trailer.mp4", poster: "video/luma-trailer.webp" },
-    videos: [
-      ["saves", "k_saves", "Luma Saves", "See all your saves in one list, and get an older one back if something goes wrong.", "#6E8BFA", "#3550D8", "", ""],
-      ["dex", "k_dex", "Luma Dex", "See the Pokémon from all your games together, and find out which ones you’re still missing.", "#FF8A50", "#D94A12", "", ""],
-      ["shop", "k_shop", "Luma Shop", "Find sharper pictures, mods and second screens for your games, and install them with one press.", "#D66BF0", "#9420B8", "", ""],
-      ["themes", "k_themes", "Themes and looks", "Give Home a new look: change its colors, pictures, music and sounds, step by step.", "#9B7BFA", "#5B30C8", "", ""],
-      ["screens", "s_comp_big", "Second screens", "See what the bottom screen can show while you play: a map, your party or your items.", "#4FA6EE", "#155FB4", "", ""],
-      ["connect", "k_connect", "Luma Connect", "See which of your friends are playing right now, and write to them without leaving Luma Core.", "#FF9E4A", "#D9600A", "", ""],
-      ["mii", "k_miimaker", "Mii Maker and Lumiibo", "Make a Mii that looks like you, and keep all your amiibo in one neat place.", "#8CCB46", "#4C8A14", "", ""],
-      ["log", "k_lumalog", "Activity Log and Achievements", "See how long you’ve played each game, on which days, and which goals you’ve reached.", "#7C86F2", "#4549C8", "", ""],
-      ["switchmgr", "k_switchmgr", "Switch games", "Two ways to play a Switch game: start it right away, or let your handheld build an Android version.", "#F2666C", "#B8242E", "", ""],
-      ["start", "k_continue", "Getting started", "From the first start to your first game: choose a folder, and Luma Core finds your games.", "#36BE8A", "#0B7F57", "", ""]
-    ],
+    videos: [],
 
     /* News, newest first: [date, title, text, link, picture, color].
        Picture: "one.webp" (shown whole), ["top.webp", "bottom.webp"] (both screens), or "" for a small update: those get a plain line under the month. */
     news: [
-      ["Dec 29, 2026", "Luma Core will be open source", "All of its source code comes out together with the first beta, for anyone to read, use and change. Nothing has been released yet.", "index.html#source", "img/ui/sign_white.webp?v=px4", "#0B7F57"],
+      ["Dec 30, 2026", "New folders, and a quicker way to Search", "Folders on Home show the covers of their games when you pick one. Hold START to search. The app's main color is blue now.", "features.html#search", ["img/ui/search_t.webp", "img/ui/search_b.webp"], "#2A84F2"],
+      ["Dec 29, 2026", "Luma Core will be open source", "All of its source code comes out together with the first beta, for anyone to read, use and change. Nothing has been released yet.", "index.html#source", "img/ui/sign_white.webp?v=px4", "#1B5FCB"],
       ["Dec 29, 2026", "The Luma Core trailer is here", "See Home, the looks, the Luma Shop and your games on two screens, in under two minutes. With music and sound.", "videos.html#trailer", "video/luma-trailer.webp"],
       ["Dec 28, 2026", "The Alliance Alive: town maps you can read", "Version 2 of our texture pack redraws the 100 names on the town maps. It will be in the Luma Shop.", "project.html?id=alliance-alive", "img/games/alliance-after.webp"],
       ["Dec 28, 2026", "Final Fantasy Explorers: the hero's jacket is back", "Version 3 of our texture pack shows it again, and seven buttons are redrawn. It will be in the Luma Shop.", "project.html?id=final-fantasy-explorers", "img/games/ffe-after.webp"],
@@ -116,7 +106,7 @@ window.LUMA = {
     /* Search: guide sections. */
     guideTopics: [
       ["First-time setup", "Eight short steps to get going", "first-time-setup"],
-      ["Home and the Home bar", "Tabs, buttons and the quick menu", "home-and-the-home-bar"],
+      ["Home and the Home bar", "Tabs, buttons, Search and the quick menu", "home-and-the-home-bar"],
       ["My Home", "Tiles, folders and badges", "my-home"],
       ["Playing games", "In-game menu, save states, suspend", "playing-games"],
       ["Forged games", "Tuned games, companions and texture packs", "forged-games"],

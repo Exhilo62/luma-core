@@ -31,7 +31,7 @@
   if (moved && !document.getElementById(location.hash.slice(1))) { location.replace(moved); return; }
 
   /* Light or dark: the visitor's system decides until they press the button. */
-  const color = () => { const m = $('meta[name="theme-color"]'); if (m) m.content = root.dataset.theme === "dark" ? "#14181C" : "#92F0D2"; };
+  const color = () => { const m = $('meta[name="theme-color"]'); if (m) m.content = root.dataset.theme === "dark" ? "#14181C" : "#A6D6FF"; };
   color();
   document.addEventListener("click", (e) => {
     const one = e.target.closest("[data-mode]"), was = root.dataset.theme === "dark" ? "dark" : "light";
@@ -140,7 +140,7 @@
 
   /* ---------- news ---------- */
   if (site.trailerOff) site.news = site.news.filter((x) => x[3] !== "videos.html#trailer");
-  const TOPIC = { pack: ["Texture packs", "s_packs", "#7A55D8"], patch: ["Dragon Quest XI patch", "k_patch", "#D8438A"], app: ["Luma Core", "s_home", "#0AA67F"] };
+  const TOPIC = { pack: ["Texture packs", "s_packs", "#7A55D8"], patch: ["Dragon Quest XI patch", "k_patch", "#D8438A"], app: ["Luma Core", "b_house", "#1F6FE0"] };
   const kindOf = (link) => /^dqxi\./.test(link) ? "patch" : /^(project|packs|shop\.html#packs)/.test(link) ? "pack" : "app";
   const iconOf = (kind, title, link) => { const about = kind === "pack" && projects.find((p) => link.endsWith("id=" + p.id)); return about ? [about.images.icon, "gi"] : [kind === "patch" ? "img/games/icon-dqxi-stk.webp" : `img/ui/${/^(guide|install)\./.test(link) && !/Azahar/.test(title) ? "s_guide" : TOPIC[kind][1]}.webp`, ""]; };
   function newsLine([date, title, text, link]) {
@@ -177,16 +177,12 @@
 
   /* ---------- videos ---------- */
   const PLAY = `<span class="playbtn" aria-hidden="true"></span>`;
-  const WHERE = { screens: "gba.html#screens", switchmgr: "switch.html", start: "guide.html#first-time-setup" };
-  /* until a film is there, its card shows the app itself: top screen, bottom screen */
-  const SHOWS = { saves: ["img/ui/saves_t.webp"], dex: ["img/apps/dex_t.webp", "img/apps/dex_b.webp"], shop: ["img/ui/shop_t.webp", "img/ui/shop_b.webp"], themes: ["img/apps/themes_app_t.webp", "img/apps/themes_set_b.webp"], screens: ["img/real/ex_gs_t.webp", "img/real/ex_gs_b.webp"], connect: ["img/ui/connect_friends_t.webp", "img/ui/connect_friends_b.webp"], mii: ["img/apps/amiibo_card.webp", "img/apps/amiibo_fav.webp"], log: ["img/apps/log_day_t.webp", "img/apps/log_day_b.webp"], switchmgr: ["img/real/ex_smo_t.webp", "img/real/ex_smo_b.webp"], start: ["img/apps/home_reimagined_t.webp", "img/apps/home_reimagined_b.webp"] };
   function videoCard([sec, img, name, line, a, z, file, poster]) {
-    const two = SHOWS[sec] || [], pic = two.map((p, i) => `<img class="${i ? "xb" : "xt"}" src="${p}" alt="" loading="lazy">`).join("");
-    const th = `<span class="xf" style="--c:${z}">${file ? `<img class="wh" src="${poster}" alt="" loading="lazy">${PLAY}` : pic}</span>`;
+    const th = `<span class="xf" style="--c:${z}"><img class="wh" src="${poster}" alt="" loading="lazy">${PLAY}</span>`;
     const words = `<span class="nt"><h3><img src="img/ui/${img}.webp" alt="" width="42" height="42" loading="lazy">${esc(name)}</h3><p>${esc(line)}</p></span>`;
-    return file ? `<button class="card nc vd" type="button" data-video="${file}" data-poster="${poster}" data-title="${esc(name)}">${th}${words}</button>` : `<a class="card nc vd" href="${WHERE[sec] || sec + ".html"}">${th}${words}</a>`;
+    return `<button class="card nc vd" type="button" data-video="${file}" data-poster="${poster}" data-title="${esc(name)}">${th}${words}</button>`;
   }
-  $$("[data-videos]").forEach((el) => { const n = +el.dataset.videos, ready = site.videos.filter((v) => v[6]); el.hidden = !!n && !ready.length; el.innerHTML = (n ? ready.slice(0, n) : site.videos).map(videoCard).join(""); });
+  $$("[data-videos]").forEach((el) => { const n = +el.dataset.videos, ready = site.videos.filter((v) => v[6]); el.hidden = !ready.length; el.innerHTML = (n ? ready.slice(0, n) : ready).map(videoCard).join(""); });
   /* The trailer: one large button first; the usual controls come when it plays, and the still comes back at the end. */
   $$("[data-trailer]").forEach((el) => {
     const v = $("video", el), b = $(".tplay", el);

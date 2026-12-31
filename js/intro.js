@@ -54,7 +54,7 @@
     const c = CELL * s.z, k = g.getTransform().a;
     if (s.up !== undefined) {                                                      // his shadow on the planet, smaller the higher he hops
       const far = 1 / (1 + s.up / 6); g.save(); g.beginPath(); g.arc(R.x, R.y, 23.1, 0, 7); g.clip(); g.translate(FOOT[0], FOOT[1] + .6); g.scale(1, .27);
-      const l = g.createRadialGradient(0, 0, 3 * far, 0, 0, 15 * far); l.addColorStop(0, `rgba(0,66,60,${.52 * far})`); l.addColorStop(.6, `rgba(0,66,60,${.4 * far})`); l.addColorStop(1, "rgba(0,66,60,0)"); g.fillStyle = l; g.fillRect(-16, -16, 32, 32); g.restore();
+      const l = g.createRadialGradient(0, 0, 3 * far, 0, 0, 15 * far); l.addColorStop(0, `rgba(6,34,92,${.52 * far})`); l.addColorStop(.6, `rgba(6,34,92,${.4 * far})`); l.addColorStop(1, "rgba(6,34,92,0)"); g.fillStyle = l; g.fillRect(-16, -16, 32, 32); g.restore();
     }
     g.save(); g.translate(s.x, s.y); if (s.flip) g.scale(-1, 1);
     g.shadowColor = "rgba(14,10,46,.34)"; g.shadowBlur = 2.2 * k * s.z; g.shadowOffsetY = (s.up === 0 ? .4 : 1.1) * k * s.z;

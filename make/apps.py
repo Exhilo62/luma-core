@@ -4,7 +4,7 @@ P = lambda f, alt: ('img/apps/' + f + '.webp', alt)
 Q = lambda f, alt: ('img/ui/' + f + '.webp', alt)
 A = lambda url, text: f'<a href="{url}">{text}</a>'
 LOOKS = [('reimagined', 'Reimagined'), ('glass', 'Glass'), ('prism', 'Prism'), ('soft', 'Soft')]
-THEMES = [('paper_garden', 'Paper Garden'), ('pixel_den', 'Pixel Den'), ('circuit', 'Circuit'), ('float', 'Float'), ('aurora', 'Aurora'), ('midnight', 'Midnight')]
+THEMES = [('paper_garden', 'Paper Garden'), ('pixel_den', 'Pixel Den'), ('circuit', 'Circuit'), ('aurora', 'Aurora'), ('midnight', 'Midnight')]
 
 # color pairs for cards and sections; a 1 at the end means dark letters
 BLUE, PINK, VIOLET, TEAL, GREEN = ('#1B88E2', '#155FB4'), ('#EC4181', '#BE2A62'), ('#7A55EA', '#4B28B4'), ('#269482', '#0A7467'), ('#609229', '#3F7311')
@@ -57,9 +57,9 @@ APPS['dex'] = dict(tray='dex', icon='k_dex', name='Luma Dex', c=('#EB4E00', '#B7
 
 APPS['themes'] = dict(tray='themes', icon='k_themes', name='Luma Themes', c=('#8F6BF9', '#5B30C8'), video='themes', guide='luma-themes',
     lead='Change the colors, pictures, music and sounds of Home, the main screen of Luma Core.',
-    desc='Luma Themes in Luma Core: six themes of our own, four looks in light and dark, and 3DS HOME Menu themes.',
+    desc='Luma Themes in Luma Core: themes of our own, four looks in light and dark, and 3DS HOME Menu themes.',
     parts=[
-        ('pair', 'Six themes to start with', 'Each changes the pictures, icons, music and sounds. Try them:', [
+        ('pair', 'Themes to start with', 'Each changes the pictures, icons, music and sounds. Try them:', [
             (i, n, P(f'home_{i}_t', f'Home in the {n} theme, top screen'), P(f'home_{i}_b', f'Home in the {n} theme, bottom screen'), '') for i, n in THEMES], [], ('My Home', 'Luma Themes'), 'Real pictures from an AYN Thor.||The games in the pictures are made up.', ()),
         ('pair', 'Four looks, light and dark', 'A theme changes Home. A look changes every page of Luma Core.', [
             (i + d, n + (' Dark' if d else ''), P(f'home_{i}{d}_t', f'Home in {n}{" Dark" if d else ""}, top screen'), P(f'home_{i}{d}_b', f'Home in {n}{" Dark" if d else ""}, bottom screen'), '') for i, n in LOOKS for d in ('', '_dark')], [], ('Luma Themes', 'Settings', 'Look'), 'Real pictures from an AYN Thor.||The games in the pictures are made up.', ()),
@@ -75,18 +75,18 @@ APPS['themes'] = dict(tray='themes', icon='k_themes', name='Luma Themes', c=('#8
 
 APPS['connect'] = dict(tray='connect', icon='k_connect', name='Luma Connect', c=RUST, video='connect', guide='luma-connect',
     lead='See which of your friends are playing, and write to them without leaving Luma Core.',
-    desc='Luma Connect in Luma Core: Steam, Discord, RetroAchievements and Luma friends together, messages, and friend cards.',
+    desc='Luma Connect in Luma Core: Steam, RetroAchievements and Luma friends together, messages, and friend cards.',
     parts=[
         ('pair', 'See who’s playing right now', 'All your friends are in one list on the bottom screen. Pick one, and their friend card opens on top.', [
             ('scrap', 'Scrapbook', Q('connect_friends_t', 'Luma Connect, a friend’s card in the Scrapbook style'), Q('connect_friends_b', 'Luma Connect, the list of friends'), 'Friend cards come in three styles. This one looks like a page out of a scrapbook.'),
             ('coll', 'Collector', P('card_collector_t', 'The same friend’s card in the Collector style'), P('card_collector_b', 'Luma Connect, the list of friends'), 'The Collector style looks like a shiny trading card.'),
-            ('post', 'Poster', P('card_poster_t', 'The same friend’s card in the Poster style'), P('card_poster_b', 'Luma Connect, the list of friends'), 'The Poster style puts the game your friend plays behind the card.')], ['Friends from Steam, Discord and RetroAchievements', 'Luma friends: other Luma Core players you added', 'The game they’re playing, and whether you have it too', 'Press Start to open the same game yourself'], ('Home', 'The smiley in the bar'), 'The people and games in the pictures are made up.', ()),
+            ('post', 'Poster', P('card_poster_t', 'The same friend’s card in the Poster style'), P('card_poster_b', 'Luma Connect, the list of friends'), 'The Poster style puts the game your friend plays behind the card.')], ['Friends from Steam and RetroAchievements', 'Luma friends: other Luma Core players you added', 'The game they’re playing, and whether you have it too', 'Press Start to open the same game yourself'], ('Home', 'The smiley in the bar'), 'The people and games in the pictures are made up.', ()),
         ('ink', 'Design your own friend card', 'This is the card your friends see. Pick a style, then decorate it until it looks like you.', ['Eight borders to put around it, from gold to candy stripes', 'Up to eight stickers: move, turn and size each one', 'A picture from a game, your own photo or a color behind it', 'Your three favorite games, so friends see what you like'], [P('card_border', 'My card: eight borders and three styles to pick from'), P('card_stickers', 'My card: the page with the stickers')], 'Your friends get the new card the next time you swap on the same Wi-Fi.', (), PINK),
         ('ink', 'Read and answer messages', 'You don’t have to leave Luma Core. Pick a message on the bottom screen, read it on top, and press A to answer.', ['From the apps you turn on, such as Discord', 'It’s all off until you turn an app on yourself', 'Messages stay on your handheld and aren’t sent to us'], [P('connect_msg_t', 'A conversation, on the top screen'), P('connect_msg_b', 'The list of conversations on the bottom screen')], 'The people and the chat app in the picture are made up.', (), VIOLET),
         ('ink', 'Draw together', 'Luma Sketch is a drawing board you share with friends in the same room.', ['Draw, add a line of text and send it as a card', 'Take a card somebody sent you and draw on it too', 'Nothing is kept: the cards are gone once you leave'], [P('sketch_t', 'Luma Sketch: three cards with drawings, on the top screen'), P('sketch_b', 'Luma Sketch: the drawing board on the bottom screen')], 'Everybody has to be on the same Wi-Fi. The people in the picture are made up.', (), None),
-        ('ink', 'Add a friend who’s with you', 'Two handhelds on the same Wi-Fi find each other, and you swap friend cards.', ['Both handhelds show a 4-digit number: if it’s the same, it’s really your friend', 'You both say yes, and each of you gets the other’s card', 'Your card is locked while it’s sent, so nobody else can read it'], [P('connect_near_b', 'Luma Connect, Nearby'), P('connect_num', 'The number to check: 7268')], '', (), None)],
+        ('ink', 'Add a friend who’s with you', 'Two handhelds on the same Wi-Fi find each other, and you swap friend cards.', ['Both handhelds show a 4-digit number: if it’s the same, it’s really your friend', 'You both say yes, and each of you gets the other’s card', 'Your card is locked while it’s sent, so nobody else can read it'], [P('connect_near_b', 'Luma Connect, Nearby'), P('connect_num', 'The number to check: 7155')], '', (), None)],
     cards=[('You choose what friends see', 'Your friend card has your name and picture. Favorite games, achievements and play time are on it only if you turn them on.', 'x_idcard', VIOLET), ('Add a friend who’s far away', 'Send your card as a file through any chat app, or show it as a QR code. Your friend opens it, and you’re on their list.', 'x_qr', GREEN), ('Get StreetPass Miis from friends', 'StreetPass let two 3DS systems swap Miis when you passed each other. With Luma Pass you send a file instead, and your friend’s Mii shows up in your 3DS games.', 'x_swap', BLUE, ('guide.html#luma-pass', 'In the guide'))],
-    bring='Your own accounts, if you want Steam, Discord or RetroAchievements.')
+    bring='Your own accounts, if you want Steam or RetroAchievements.')
 
 APPS['mii'] = dict(tray='mii', icon='k_miimaker', name='Mii Maker', c=GREEN, video='mii', guide='',
     lead='A Mii is a small cartoon person that stands for you in Nintendo games. Make yours here, and use it in your 3DS and Switch games. You need system files from your own Switch: they hold the Mii parts.',

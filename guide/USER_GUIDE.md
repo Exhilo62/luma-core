@@ -8,7 +8,7 @@ It's written for the **AYN Thor** (two screens: the big top screen and the small
 such as the Retroid, work differently, it says so. 
 
 **Buttons in this guide:** **A** chooses, **B** goes back, **X** opens a menu for the highlighted item, **Y** does that screen's extra
-action, **L1 / R1** switch tabs, **L2 / R2** page through long lists (on Home they open the panels), **Start** opens Home's quick menu. Touch works on the bottom screen
+action, **L1 / R1** switch tabs, **L2 / R2** page through long lists (on Home they open the panels), **Start** opens Home's quick menu and closes it again. Touch works on the bottom screen
 too.
 
 ## Contents
@@ -112,11 +112,13 @@ Home and Games are always there; turn the others on or off and change the order 
   Luma app in one place), *Luma Shop*, *Search*, *Series & collections*, *Top screen widgets* and *Game folders* (plus
   *Resume* / *Close* while a game waits behind Home). By touch: tap the house with the wrench while you're on My Home, or
   the gear in Notifications.
-- **L1 and R1 together** open Search.
+- **Start, held** for a moment, opens Search.
 
 **Tips:**
 
-- **Search** (L1 and R1 together, or the quick menu) finds a game by name, code, genre, developer or year. B clears it.
+- **Search** (hold Start, or pick it in the quick menu) finds a game by name, code, genre, developer or year. B clears it.
+- **The keyboard** looks the same wherever you write a name or a message: A types, Y is a space, B deletes, Start is *Done*,
+  and X closes it.
 - **Grid size:** 1 to 6 rows, kept for each tab and folder. Change it with the small button at the top right of the
   bottom screen; the sort button is beside it (A - Z, Playtime, Last played, Recently added, Release date, Genre). The
   two buttons are grayed where they don't apply: on the console cards of the Games and Forged tabs, and in the
@@ -145,7 +147,8 @@ own; it stays in the folder too. If you take the folder off My Home, the same ap
 
 **Folders:** X on an empty space > *Create a folder here* (A does it too); it asks for a name. A new folder is called
 *New Folder* and shows a number until you name it, then the name's first letter. X on a folder: *Open*, *Rename*, *Put a
-badge on it…*, *Picture*, *Size*, *Color*, *Move*, *Unpack the folder*. B closes an open folder.
+badge on it…*, *Picture*, *Size*, *Color*, *Move*, *Unpack the folder*. When you pick a folder,
+its front slides down and shows the covers of the games in it. B closes an open folder.
 
 **A picture over a folder:** *Picture* in the folder's options. It can be one of its games' pictures, one on this device, or
 any game's: **Search** starts with the folder's name, and **START** opens the keyboard for other words. It asks the
@@ -266,7 +269,7 @@ While one of them is off, its badge is gray and says so: *Luma Optimized: Off*.
 A Switch game that is only built for your device isn't Forged; it's *Native* (see [Switch games](#switch-games)).
 
 The tab opens on a tile for each console with such games (GB, GBC, GBA, DS, 3DS, Switch), each with the shield. **A** opens
-that console's games, **B** comes back.
+that console's games, **B** comes back. A folder has the shield only once, always at the same place.
 
 Which games are Forged:
 
@@ -590,8 +593,8 @@ too.
 
 ## Luma Connect
 
-All your friends are in one place: your Luma Core friends, Steam friends, who you follow on RetroAchievements, and
-Discord. Open it with the smiley on Home's bar (touch it, or put the cursor on it and press A) or with the **Luma Connect**
+All your friends are in one place: your Luma Core friends, Steam friends, and who you follow on
+RetroAchievements. Open it with the smiley on Home's bar (touch it, or put the cursor on it and press A) or with the **Luma Connect**
 tile. B brings you back to where you were on Home. L1 / R1 on Home go past the smiley, so you never land in it by accident.
 
 The number on the smiley is your unread messages.
@@ -609,7 +612,7 @@ The number on the smiley is your unread messages.
 - **Messages:** messages from the apps you turn on, to read and answer without leaving Luma.
 - **Sketch:** draw and write with up to three friends on the same Wi-Fi.
 - **Pass:** [Luma Pass](#luma-pass).
-- **Accounts:** connect or disconnect Discord, Steam and RetroAchievements, open Discord's or Steam's own app or web page,
+- **Accounts:** connect or disconnect Steam and RetroAchievements, open Discord's or Steam's own app or web page,
   *Blocked players*, *New friend code* and *Delete my Luma friends*.
 
 ### Luma friends

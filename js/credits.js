@@ -51,7 +51,7 @@ window.LUMA_CREDITS = {
     },
     {
       title: "The Home screen, Luma apps and extras",
-      icon: "ui/s_home",
+      icon: "ui/b_house",
       intro: "Projects and references behind the launcher and its features.",
       items: [
         ["SPICA", "gdkchan", "Showed us how the moving 3D pictures of 3DS games are made, so Home can play them", "https://github.com/gdkchan/SPICA"],
